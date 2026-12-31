@@ -140,6 +140,15 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   #done h2{font:400 18px/1.5 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:14px 0 4px}
   #done ul{margin:0 0 16px;padding-left:1.3em}
   #score{white-space:nowrap;margin-left:-.4em!important;font:400 22px/1.3 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 4px}
+  p,li,button,label{word-break:auto-phrase} /* 決めた所以外で折り返す時も、言葉の区切りにする */
+  @media (max-width:359px){
+    #msg,#step{font-size:14px}
+    #done li{font-size:13px}
+    button,#row button{font-size:14px}
+    #row.many button{font-size:13px}
+    #row .terms{font-size:12px;padding:8px}
+    #row .tiny,#row .fine{font-size:10px}
+  }
   @media (max-height:639px){
     main:has(#done:not([hidden])){padding-top:8px;padding-bottom:8px}
     #done{padding:12px 20px 14px;line-height:1.5}
@@ -223,7 +232,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     "昼寝が夕方まで続きます",
     "目覚ましを止めた記憶は残りません",
     "充電は寝る前に限って忘れます",
-    "スマホの置き場所は今年も不明です",
+    "スマホの場所は今年も不明です",
     "リモコンはソファの下にあります",
     "靴下は片方だけなくなります",
     "傘は電車に置いてきます",
@@ -296,7 +305,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     "体重を引き継ぎました。増えています", "貯金を引き継ぎました。0件です", "除夜の鐘、残り107回",
     "羊をドライヤーで乾かしています", "午からの引き継ぎ書を確認中。「走れ」しか書いてません", "積んだままの本を\nきれいに積み直しました", "やる気が見つかりません。心当たりはありますか",
     "開いたタブを数えています。84個目です", "福袋に去年の福袋を詰めています", "雑煮の餅は丸か四角かで\n作業が止まっています",
-    "初もうでの列に並びました。最後尾は駅です", "冬休みを圧縮したら2日になりました", "未読999件を、なかったことにしました",
+    "初もうでの列に並びました。最後尾は駅です", "冬休みを圧縮したら2日になりました", "未読999件を消しました。見ていません",
     "このロードに意味はありません", "バーだけ先に進めておきました", "さっきの「いいえ」は\n額に入れて飾ります",
   ];
   // 途中で起きる事件。1回のロードに1つ出る。[%, 言葉]
@@ -548,7 +557,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 
   const $ = id => document.getElementById(id), row = $("row"), body = document.body;
   const rnd = k => Math.floor(Math.random() * k), pick = a => a[rnd(a.length)];
-  const Q = ["2027年に更新しますか？", "もう一度聞きます。\n2027年に更新しますか？", "2026年はもう終わりです。\n更新しますか？", "友達はみんな更新しました。\n更新しますか？", "羊も待っています。\n更新しますか？", "怒らないので正直に答えてください。\n更新しますか？", "これが最後の質問です。\n更新しますか？", "さっきのは\n最後ではありませんでした。\n更新しますか？", "ところで、\n更新しますか？", "2027年は駅から徒歩0分です。\n更新しますか？", "一生のお願いです。\n更新しますか？"];
+  const Q = ["2027年に更新しますか？", "もう一度聞きます。\n2027年に更新しますか？", "2026年はもう終わりです。\n更新しますか？", "友達はみんな更新しました。\n更新しますか？", "羊も待っています。\n更新しますか？", "怒らないので正直に答えてください。\n更新しますか？", "これが最後の質問です。\n更新しますか？", "さっきのは嘘でした。\n更新しますか？", "ところで、\n更新しますか？", "2027年は駅から徒歩0分です。\n更新しますか？", "一生のお願いです。\n更新しますか？"];
   let n = 0, timers = [], shown = 0, seen = false, dead = false;
   addEventListener("pointerdown", () => dead = false, true); // ボタンが動いた瞬間のタップは数えない
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -842,7 +851,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // ちょうどの回数だけ押す
     () => {
       const k = 3 + rnd(5); let c = 0;
-      const [go, no] = ask(`「いいえ」をちょうど${k}回押してから\n「決定」を押してください。`, [["決定", false], ["いいえ", () => { c++; go.ok = c === k; no.textContent = c > k ? "押しすぎ" : "いいえ"; if (c > k) { c = 0; later(() => no.textContent = "いいえ（最初から）", 500); } }]]);
+      const [go, no] = ask(`「いいえ」をちょうど${k}回押してから\n「決定」を押してください。`, [["決定", false], ["いいえ", () => { c++; go.ok = c === k; no.textContent = c > k ? "押しすぎ" : "いいえ"; if (c > k) { c = 0; later(() => no.textContent = "最初から", 500); } }]]);
     },
     // 一文字ずつ順番に押す
     () => {
@@ -1104,7 +1113,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     play(seen ? [[20, "また来たんですか。急ぎますね"], [45, text()], [80, text()], [100, "完了！"]] : load(5));
     seen = true;
   };
-  $("abort").onclick = () => { $("abort").textContent = "中止を中止しました"; };
+  $("abort").onclick = () => { $("abort").textContent = "中止を中止"; };
   $("skip").onclick = () => {
     timers.forEach(clearTimeout); timers = [];
     if (skips++) return finish();
