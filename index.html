@@ -149,7 +149,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     <div class="bun">
       <h1>あけまして<br>おめでとう！</h1>
       <div>
-        <p>今年もよろしく。<span id="from"></span></p>
+        <p>今年もよろしく。<span id="from" style="display:block"></span></p>
         <p id="score"></p>
         <p id="best"></p>
         <p id="rank" aria-live="polite" hidden></p>
@@ -172,7 +172,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 <script>
 {
   // ▼ 書きかえるところ ▼
-  const NAME = "";  // 差出人。例: "たろう"
+  const NAME = "あきのぶ";  // 差出人。例: "たろう"
   const RANKING = "https://script.google.com/macros/s/AKfycbw7p6yHtL84BmisI9_UBgdV0qPY6iklZLYh5o7AzsPCWEQffyGMkDunyYtPKARbW5EJ5g/exec";  // 番付（ランキング）のURL。空なら番付は出ない
   const HITSUJI = [];  // 羊の絵を別のものに替える時に書く。例: ["hitsuji.png"]  3枚まで書くと1匹ずつ別の絵になる
   // 2027年の変更点。この中から毎回3つ出る。1行16文字くらいまで
@@ -1161,7 +1161,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     catch { $("copy").textContent = "失敗しました"; }
   };
   $("again").onclick = () => { turnNo++; n = 0; next(); };
-  $("from").textContent = NAME && ` ${NAME}より`;
+  $("from").textContent = NAME && `${NAME}より`;
   // お年玉くじ。1番違いで必ずはずれる
   const kuji = 100000 + rnd(899998), cards = document.querySelectorAll(".kuji");
   for (const c of cards) c.innerHTML = `<span>お年玉くじ</span><span>B2027組 ${kuji}</span>`;
