@@ -136,11 +136,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   .hizuke{display:flex;align-items:center;gap:8px}
   .hizuke svg{flex:none;width:44px;transform:rotate(-5deg)}
   #rank{color:var(--shu);font:400 18px/1.4 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;-webkit-text-stroke:0;white-space:nowrap}
-  #banzuke{margin-top:20px}
-  #top{list-style:none;margin:0 0 12px;padding:0}
-  #top li{display:grid;grid-template-columns:3em 1fr auto;gap:8px;padding:4px 0;border-bottom:1px solid var(--ink)}
-  #top li.me{color:var(--shu);font-weight:700}
-  #said{margin:8px 0 0;font-size:14px}
+  main:has(#done:not([hidden])){padding-top:20px;padding-bottom:36px}
   #done h2{font:400 18px/1.5 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:14px 0 4px}
   #done ul{margin:0 0 16px;padding-left:1.3em}
   #score{white-space:nowrap;margin-left:-.4em!important;font:400 22px/1.3 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 4px}
@@ -160,11 +156,6 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     <h2>2027年の変更点</h2>
     <ul id="notes"></ul>
     <div class="two"><button class="main" id="copy">結果をコピー</button><button id="again">もう一回</button></div>
-    <div id="banzuke" hidden>
-      <h2>断り番付</h2>
-      <ol id="top"></ol>
-      <p id="said">記録は自動で番付にのります。<br>名前はのりません。</p>
-    </div>
     <p class="kuji"></p>
   </section>
 </main>
@@ -1133,27 +1124,17 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     try { const r = await (await fetch(url, { ...opt, signal: stop.signal })).json(); if (!r.ok) throw Error("refused"); return r; }
     finally { clearTimeout(t); }
   };
-  const drawTop = r => {
-    $("top").replaceChildren(...r.top.map(p => {
-      const li = document.createElement("li");
-      li.className = p.me ? "me" : "";
-      for (const t of [p.rank + "位", p.me ? "あなた" : "", p.n + "回"]) { const e = document.createElement("span"); e.textContent = t; li.append(e); }
-      return li;
-    }));
-    $("banzuke").hidden = false;
-  };
-  // 終わったら自動でのせる。1回も断っていない時は見るだけ
+  // 終わったら自動でのせる。1回も断っていない時は何もしない
   const lookup = async () => {
     const me = ++turnNo;
-    $("banzuke").hidden = $("rank").hidden = true;
-    if (!RANKING) return;
+    $("rank").hidden = true;
+    if (!RANKING || !n) return;
     $("rank").hidden = false; $("rank").textContent = "番付を確認中";
     try {
       // Content-Type を付けない（文字として送る）と、スプレッドシート側がそのまま受け取れる
-      const r = await talkTo(RANKING, n ? { method: "POST", body: JSON.stringify({ id: myId(), n }) } : {});
+      const r = await talkTo(RANKING, { method: "POST", body: JSON.stringify({ id: myId(), n }) });
       if (me !== turnNo) return;
-      drawTop(r); $("banzuke").hidden = !r.total;
-      $("rank").textContent = `${r.total}人中 ${r.rank}位`; $("rank").hidden = !n;
+      $("rank").textContent = `${r.total}人中 ${r.rank}位`;
     } catch { if (me === turnNo) $("rank").hidden = true; }
   };
   $("copy").onclick = async () => {
