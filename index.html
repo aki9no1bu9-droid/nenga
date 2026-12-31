@@ -17,7 +17,7 @@ button{font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;font-wei
 button:active{background:var(--ink);color:#fff}
 button:focus-visible{outline:3px solid #2450c4;outline-offset:3px}
 .main{background:var(--shu);border-color:var(--shu);color:#fff}
-main{position:relative;min-height:100vh;min-height:100dvh;padding:7vh 16px 220px;display:grid;justify-items:center;align-content:start}
+main{position:relative;overflow-x:clip;min-height:100vh;min-height:100dvh;padding:7vh 16px 50px;display:grid;justify-items:center;align-content:start}
 section{position:relative;width:100%;max-width:400px;background:var(--paper);border:2px solid var(--ink);padding:18px 20px 22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,10 +27,10 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 #scene{position:fixed;inset:0;width:100%;height:100%}
 .dawn{opacity:0;transition:opacity .8s}path.dawn{opacity:var(--k,0)}#sky{transition:fill .8s linear}
 .sun{transform:translateY(calc(290px - var(--k,0)*290px));transition:transform .8s linear}
-.stars{opacity:calc(1 - var(--k,0)*2.2);transition:opacity 1.2s}
 .awake{opacity:var(--open,0)}.asleep{opacity:var(--shut,1)}
+.stars{opacity:calc(1 - var(--k,0)*1.4);transition:opacity .8s}
 .new{--open:1;--shut:0}
-.new .dawn{opacity:1}.new .sun{transform:none;transition:transform 2s cubic-bezier(.2,.8,.3,1)}.new .stars{opacity:0}
+.new .dawn{opacity:1}.new .stars{opacity:0}.new .sun{transform:none;transition:transform 2s cubic-bezier(.2,.8,.3,1)}
 .new .hop{animation:hop .7s ease-in-out infinite alternate}
 .new .b{animation-delay:.25s}.new .c{animation-delay:.45s}
 @keyframes hop{to{transform:translateY(-16px)}}
@@ -51,7 +51,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 </style>
 <svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <rect id="sky" width="400" height="800" fill="#17384a"/>
-  <path class="stars" d="M38 72l5 3M112 28l3-4M207 50l4 4M331 41l5-2M370 152l3 5M24 262l5-1M383 348l-4 4M63 521l3-5M296 497l5 2M181 468l4-3M250 420l2 5" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
+  <g class="stars" fill="#fff3c4" stroke-linecap="round"><path d="M204 483h0M222 389h0M363 118h0M330 428h0M24 300h0M374 477h0M194 448h0M290 279h0M350 172h0M213 214h0M8 530h0M103 317h0M393 112h0M43 534h0M170 310h0M225 208h0M209 246h0M146 418h0M262 133h0M8 440h0M378 112h0M393 335h0M29 84h0M184 386h0M388 86h0M66 85h0M48 52h0M199 13h0M62 41h0M232 85h0M337 243h0M349 53h0M320 181h0M273 47h0M74 413h0M87 199h0M394 191h0M86 431h0M233 172h0M384 400h0M167 277h0M32 235h0M387 436h0M258 376h0M253 82h0M192 473h0M126 83h0M17 372h0M96 385h0M16 408h0M133 512h0M73 516h0M327 14h0M277 323h0M237 24h0M102 297h0M35 398h0M219 157h0M295 316h0M319 549h0M116 119h0M163 323h0M290 251h0M308 470h0M97 528h0M373 303h0M130 205h0M343 68h0M66 183h0M268 249h0M257 595h0M255 557h0M280 591h0M297 600h0M329 590h0M317 567h0M104 582h0M118 601h0M342 567h0M13 577h0M56 591h0M311 595h0M109 593h0M331 605h0M302 554h0M226 590h0" stroke="#d5e2ea" stroke-width="1.7"/><path d="M132 170h0M310 336h0M272 203h0M382 134h0M72 305h0M380 422h0M290 369h0M209 376h0M364 164h0M190 504h0M52 272h0M256 174h0M316 241h0M148 289h0M235 117h0M388 69h0M370 52h0M133 229h0M356 80h0M272 503h0M203 227h0M79 444h0M118 410h0M358 9h0M235 411h0M191 550h0M206 435h0M227 449h0M335 141h0M176 327h0M37 426h0M52 169h0M367 399h0M289 54h0M24 596h0M384 554h0M94 599h0M64 581h0M126 567h0M29 563h0M186 596h0M206 585h0" stroke="#fff3c4" stroke-width="2.8"/></g>
   <rect class="dawn" width="400" height="800" fill="#f2c230"/>
   <path class="sun" d="M97 566C92 506 138 456 199 455C262 453 306 502 305 560C305 621 257 664 201 665C143 667 101 624 97 566Z" fill="#c9301c"/>
   <path d="M0 655C52 604 104 596 168 629S310 648 400 604V800H0Z" fill="#24505c"/>
@@ -123,16 +123,10 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   #ask.half{transform:scale(.55)}
   #ask.dim{filter:brightness(.3)}
   #ask.fog{filter:blur(1.7px)}
-  #ask.sway{animation:sway 2.4s ease-in-out infinite alternate}
-  #ask.float{animation:float 5s ease-in-out infinite}
-  @keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-  @keyframes float{0%,100%{transform:none}25%{transform:translate(10px,60px)}50%{transform:translate(-8px,140px)}75%{transform:translate(8px,50px)}}
   #ask.far{transform:scale(.32)}
   #ask.dark{filter:brightness(.16)}
-  #ask.shake{animation:shake .16s linear infinite alternate}
   #row.spin{animation:spin 5s linear infinite}
   #row.tate button{flex:0 0 100%;min-height:44px}
-  @keyframes shake{from{transform:translate(-7px,4px) rotate(-1deg)}to{transform:translate(7px,-4px) rotate(1deg)}}
   @keyframes spin{to{transform:rotate(360deg)}}
   </style>
   <section id="ask">
@@ -150,7 +144,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   .track{height:20px;border:2px solid var(--ink);margin:6px 0 12px}
   .track div{height:100%;width:0;background:var(--shu);transition:width .5s}
   #pct{font:400 52px/1 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 8px}
-  #step{white-space:pre-line;min-height:3.3em}
+  #step{white-space:nowrap;min-height:1.65em}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   </style>
   <section id="load" hidden>
@@ -328,29 +322,30 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     "特に何も変わっていません",
   ];
   const MAILS = ["あけおめ！これ見て！", "お年玉あげるから開いて", "今どこ？", "写真を送信しました", "ごめん、間違えて送った", "明日の集合時間が変わりました", "羊より：起きてる？", "あなたの初夢が届いています", "おみくじの結果が出ました", "お母さん：電話ちょうだい"];
-  // ロード中の言葉。毎回この中からランダムに出る
+  // ロード中の言葉。毎回この中からランダムに出る。1行に収まる16文字まで。最後の「…」は自動で付く
   const LOADS = [
-    "餅を焼いています。ふくらむまで待ってください", "2026年の抱負を削除しました。一度も開かれていません", "羊を数えています。1匹、2匹、3匹",
-    "羊を数えていた担当が寝ました", "黒歴史が大きすぎて消せません。そのまま持っていきます", "初日の出、ダウンロード待ち 4,092人",
-    "門松の左右を間違えました。置き直します", "黒豆を1粒ずつ検品中", "こたつ、予熱中", "みかんの白い筋を取っています。全部取る派です",
-    "三日坊主を3日分だけ用意しました", "「来年やる」を今年に移動中。去年も移しました", "お年玉の相場を検索中。高い",
-    "出してない人から年賀状が来た。急いで書きます", "親戚の子の名前が出てきません", "凧が電線に引っかかりました", "初夢の読み込みに失敗。富士山だけ出ました",
-    "体重を引き継ぎました。増えています", "貯金を引き継ぎました。0件です", "除夜の鐘、残り107回",
-    "羊をドライヤーで乾かしています", "午からの引き継ぎ書を確認中。「走れ」しか書いてません", "積んだままの本を\nきれいに積み直しました", "やる気が見つかりません。心当たりはありますか",
-    "開いたタブを数えています。84個目です", "福袋に去年の福袋を詰めています", "雑煮の餅は丸か四角かで\n作業が止まっています",
-    "初もうでの列に並びました。最後尾は駅です", "冬休みを圧縮したら2日になりました", "未読999件を消しました。見ていません",
-    "このロードに意味はありません", "バーだけ先に進めておきました", "さっきの「いいえ」は\n額に入れて飾ります",
+    "餅がふくらむのを待っています", "2026年の抱負を削除中。未開封です", "羊を数えています。1匹、2匹",
+    "羊を数えていた担当が寝ました", "黒歴史が大きすぎて消せません", "初日の出、ダウンロード待ち",
+    "門松の左右を置き直しています", "黒豆を1粒ずつ検品中", "こたつ、予熱中",
+    "みかんの白い筋を全部取っています", "三日坊主を3日分だけ用意中", "「来年やる」を今年に移動中",
+    "お年玉の相場を検索中。高い", "出してない人に急いで書いています", "親戚の子の名前が出てきません",
+    "凧が電線に引っかかりました", "初夢を読み込み中。富士山だけ", "体重を引き継ぎ中。増えています",
+    "貯金を引き継ぎ中。0件です", "除夜の鐘、残り107回", "羊をドライヤーで乾かしています",
+    "午の引き継ぎ書に「走れ」とだけ", "積んだままの本を積み直しています", "やる気が見つかりません",
+    "開いたタブを数えています。84個", "福袋に去年の福袋を詰めています", "雑煮の餅が丸か四角かで会議中",
+    "初もうでの列に並んでいます", "冬休みを2日に圧縮しています", "未読999件を見ないで消しています",
+    "このロードに意味はありません", "バーだけ先に進めておきました", "さっきの「いいえ」を額装中",
   ];
   // 途中で起きる事件。1回のロードに1つ出る。[%, 言葉]
   const TROUBLES = [
-    [[99, "もうすぐ終わります"], [99, "もうすぐ終わります。さっきも言いましたが"], [12, "すみません、こたつに入っていました"], [64, "巻き返しています"]],
+    [[99, "もうすぐ終わります"], [99, "もうすぐ終わります。本当です"], [12, "こたつに入っていました"], [64, "巻き返しています"]],
     [[88, "順調です"], [87, "少し戻りました"], [86, "気のせいではありません"], [90, "ごまかしました"]],
-    [[72, "羊がケーブルを食べました"], [3, "新しいケーブルを羊毛で編んでいます"], [81, "つながりました"]],
+    [[72, "羊がケーブルを食べました"], [3, "羊毛でケーブルを編んでいます"], [81, "つながりました"]],
     [[95, "残り1分です"], [95, "残り3時間です"], [95, "残り8年です"], [96, "残り1秒です"]],
     [[77, "ラッキーセブンです"], [77, "うれしいので少し眺めます"], [78, "気が済みました"]],
-    [[99, "最後のファイル.zip"], [99, "最後のファイル(2).zip"], [99, "最後のファイル_最終_本当に最後.zip"]],
+    [[99, "最後のファイル.zip"], [99, "最後のファイル(2).zip"], [99, "本当に最後のファイル.zip"]],
     [[60, "担当の羊に代わります"], [60, "メェ"], [60, "メェメェ。もう少しだそうです"], [93, "担当が戻りました"]],
-    [[0, "2026年に戻すボタンを見つけました"], [0, "押しませんでした"], [85, "何もなかったことにします"]],
+    [[0, "2026年に戻すボタンを発見"], [0, "押しませんでした"], [85, "何もなかったことにします"]],
   ];
   const ENDS = [
     [[100, "完了！"], [101, "行きすぎました。戻します"], [100, "完了！"]],
@@ -486,8 +481,9 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   const $ = id => document.getElementById(id), row = $("row"), body = document.body;
   const rnd = k => Math.floor(Math.random() * k), pick = a => a[rnd(a.length)];
   const Q = ["2027年に更新しますか？", "もう一度聞きます。\n2027年に更新しますか？", "2026年はもう終わりです。\n更新しますか？", "友達はみんな更新しました。\n更新しますか？", "羊も待っています。\n更新しますか？", "怒らないので正直に答えてください。\n更新しますか？", "これが最後の質問です。\n更新しますか？", "さっきのは嘘でした。\n更新しますか？", "ところで、\n更新しますか？", "2027年は駅から徒歩0分です。\n更新しますか？", "一生のお願いです。\n更新しますか？"];
-  let n = 0, timers = [], shown = 0, seen = false, dead = false;
-  addEventListener("pointerdown", () => dead = false, true); // ボタンが動いた瞬間のタップは数えない
+  let kanri = null; // 管理者画面を開いている時だけ中身が入る
+  let n = 0, timers = [], shown = 0, pressed = 0, seen = false, dead = false;
+  addEventListener("pointerdown", () => { dead = false; pressed = Date.now(); }, true); // ボタンが動いた瞬間のタップは数えない
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const mix = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = rnd(i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // 全部出るまで同じものを出さない。次の周の最初に、直前と同じものも出さない
@@ -507,7 +503,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   };
   setInterval(() => {
     const now = performance.now(), d = Math.min(1, (now - tick) / 1000); tick = now;
-    if (!n || $("ask").hidden || document.hidden) return; // 最初の画面、ロード中、別のタブを見ている間は止める
+    if (!n || $("ask").hidden || document.hidden || kanri?.still()) return; // 最初の画面、ロード中、別のタブを見ている間は止める
     used += d; sky();
     if (used >= LIMIT) lose(true);
   }, 250);
@@ -516,8 +512,10 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   const drawCount = () => {
     $("count").innerHTML = [...String(n).padStart(7, " ")].map(c => `<i>${c}</i>`).join("");
   };
+  const early = e => (e.detail && pressed < shown) || Date.now() - shown < 250; // 画面が変わる前から押していた指と、変わった直後のタップは数えない
+  const moved = () => shown = Date.now(); // だましの途中で並びや意味が変わった時に呼ぶ
   let spot = null; // ボタン以外の場所を押すだまし。(イベント) => 当たりなら true
-  addEventListener("click", e => { if (spot && Date.now() - shown > 250 && spot(e)) win(); });
+  addEventListener("click", e => { if (spot && !early(e) && spot(e)) win(); });
   const show = id => {
     spot = null; $("ask").onpointerdown = $("ask").onpointermove = $("ask").onpointerup = $("ask").onpointercancel = null; $("ask").style.cssText = "";
     timers.forEach(clearTimeout); timers = [];
@@ -536,9 +534,9 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       const b = document.createElement("button");
       b.textContent = t; b.ok = ok;
       if (i === 0 && !cls) b.className = "main";
-      b.onclick = () => {
+      b.onclick = e => {
         if (dead) { dead = false; return; }
-        if (Date.now() - shown < 250) return;
+        if (early(e)) return;
         if (typeof b.ok === "function") b.ok(b); else if (b.ok) win(); else lose();
       };
       row.append(b);
@@ -655,7 +653,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 文字だけ入れ替わる
     lv => {
       const [a, b] = normal();
-      const swap = () => { [a.textContent, b.textContent] = [b.textContent, a.textContent]; [a.ok, b.ok] = [b.ok, a.ok]; later(swap, Math.max(650, 1500 - lv * 120)); };
+      const swap = () => { moved(); [a.textContent, b.textContent] = [b.textContent, a.textContent]; [a.ok, b.ok] = [b.ok, a.ok]; later(swap, Math.max(650, 1500 - lv * 120)); };
       later(swap, 700);
     },
     // 小さい
@@ -829,7 +827,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 質問のほうが入れ替わる
     lv => {
       const [a, b] = ask("更新しますか？", [["はい", false], ["いいえ", true]]);
-      const turn = () => { [a.ok, b.ok] = [b.ok, a.ok]; $("msg").textContent = a.ok ? "更新をやめますか？" : "更新しますか？"; later(turn, Math.max(1100, 2000 - lv * 120)); };
+      const turn = () => { moved(); [a.ok, b.ok] = [b.ok, a.ok]; $("msg").textContent = a.ok ? "更新をやめますか？" : "更新しますか？"; later(turn, Math.max(1100, 2000 - lv * 120)); };
       later(turn, 900);
     },
     // 左右の文字が逆
@@ -904,7 +902,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 光っている時だけ断れる
     lv => {
       const [, no] = ask("「いいえ」は黄色く光っている時だけ\n効きます。", [["はい", false], ["いいえ", false]]);
-      const blink = () => { no.ok = !no.ok; no.style.background = no.ok ? "#f2c230" : ""; later(blink, no.ok ? Math.max(700, 1100 - lv * 60) : 900); };
+      const blink = () => { no.ok = !no.ok; if (!no.ok) moved(); no.style.background = no.ok ? "#f2c230" : ""; later(blink, no.ok ? Math.max(700, 1100 - lv * 60) : 900); };
       later(blink, 900);
     },
     // まんなかで止める
@@ -964,13 +962,11 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 並びが変わり続ける
     lv => {
       const bs = ask("本物の「いいえ」は1つだけです。", mix([["いいえ", true], ["いえい", false], ["いいよ", false], ["はい", false], ["いいね", false], ["ええ", false]]), "many");
-      const go = () => { row.replaceChildren(...mix(bs)); later(go, Math.max(900, 1500 - lv * 80)); };
+      const go = () => { moved(); row.replaceChildren(...mix(bs)); later(go, Math.max(900, 1500 - lv * 80)); };
       later(go, 900);
     },
     // ボタンが回る
     () => { single = true; normal(); row.className = "spin"; },
-    // 画面がゆれる
-    () => { single = true; normal(); $("ask").className = "shake"; },
     // 画面がとても小さい
     () => { single = true; normal(); $("ask").className = "far"; },
     // 停電
@@ -992,7 +988,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
         if (b.textContent === "はい") return lose();
         if (b.textContent === "いいえ") { b.textContent = "　"; if (++hit === 3) win(); }
       }]), "many");
-      const pop = () => { for (const b of bs) b.textContent = "　"; const [a, b] = mix(bs); a.textContent = "いいえ"; b.textContent = "はい"; later(pop, Math.max(850, 1300 - lv * 70)); };
+      const pop = () => { moved(); for (const b of bs) b.textContent = "　"; const [a, b] = mix(bs); a.textContent = "いいえ"; b.textContent = "はい"; later(pop, Math.max(850, 1300 - lv * 70)); };
       later(pop, 600);
     },
     // 逆の質問が3問続く
@@ -1048,7 +1044,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       let hit = 0, sleep = true;
       ask("", [["はい", false], ["いいえ", () => { if (!sleep) return lose(); if (++hit === 5) return win(); draw(); }]]);
       const draw = () => $("msg").textContent = `羊が寝ている間に「いいえ」を5回。\n${sleep ? "ぐうぐう。寝ています" : "じーっ。見ています！"}\nあと${5 - hit}回`;
-      const turn = () => { sleep = !sleep; draw(); later(turn, sleep ? 1100 + rnd(900) : Math.max(700, 1100 - lv * 40)); };
+      const turn = () => { sleep = !sleep; if (!sleep) moved(); draw(); later(turn, sleep ? 1100 + rnd(900) : Math.max(700, 1100 - lv * 40)); };
       draw(); later(turn, 1500);
     },
     // 振り子
@@ -1135,8 +1131,8 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       const names = ["羊", "餅", "凧", "門松"], seq = Array.from({ length: Math.min(3 + (lv >> 1), 6) }, () => rnd(4)); let i = 0;
       const bs = ask("光る順番を覚えてください。", names.map((t, k) => [t, () => { if (seq[i] !== k) return lose(); if (++i === seq.length) win(); else $("msg").textContent = `同じ順番で押してください。\nあと${seq.length - i}回`; }]), "even");
       for (const b of bs) b.disabled = true;
-      seq.forEach((k, j) => { later(() => bs[k].style.background = "#f2c230", 700 + j * 750); later(() => bs[k].style.background = "", 1200 + j * 750); });
-      later(() => { for (const b of bs) b.disabled = false; $("msg").textContent = "同じ順番で押してください。"; }, 700 + seq.length * 750);
+      seq.forEach((k, j) => { later(() => bs[k].style.background = "#f2c230", 1500 + j * 850); later(() => bs[k].style.background = "", 2100 + j * 850); });
+      later(() => { for (const b of bs) b.disabled = false; $("msg").textContent = "同じ順番で押してください。"; }, 1500 + seq.length * 850);
     },
     // 画面を横切っていく
     () => { single = true; const [yes, no] = normal(); no.classList.add("roam"); $("msg").textContent = "「いいえ」が走って逃げました。\n2027年に更新しますか？"; glide(t => { const w = innerWidth + 120, x = calm ? innerWidth / 2 - 55 : (t * 130 + 60) % w - 110; no.style.left = x + "px"; no.style.top = innerHeight - 130 - Math.abs(Math.sin(t * 6)) * 26 + "px"; }); },
@@ -1238,10 +1234,11 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   $("note").onclick = () => lose();
   const move = deck(TRICKS), say = deck(SAY); // 動くだまし3回に、言葉のだまし1回くらい
   // 組み合わせ。今のだましに、画面のいたずらを重ねる
-  const TWISTS = ["flip", "mirror", "shake", "half", "dim", "sway", "float", "fog"];
+  const TWISTS = ["flip", "mirror", "half", "dim", "fog"];
   const effect = deck(TWISTS);
   const twist = (k = effect()) => $("ask").classList.add(k);
   const next = () => {
+    if (kanri) return kanri.next();
     if (!n) { normal(); return dawn(); }
     single = false;
     (rnd(4) ? move : say)()(Math.floor(n / 6));
@@ -1252,8 +1249,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 
   // 引っかかったあとのロード画面
   let skips = 0;
-  const brk = t => t.replace(/。(?=.)/g, "。\n"); // 文の切れ目で改行
-  const bar = (p, t) => { $("pct").textContent = p + "%"; $("fill").style.width = Math.max(0, Math.min(p, 100)) + "%"; $("step").textContent = brk(t); };
+  const bar = (p, t) => { $("pct").textContent = p + "%"; $("fill").style.width = Math.max(0, p) + "%"; $("step").textContent = t + (t.endsWith("！") ? "" : "…"); };
   const play = (steps, i = 0) => {
     if (i === steps.length) return finish();
     bar(...steps[i]);
@@ -1262,17 +1258,18 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   const text = deck(LOADS), trouble = deck(TROUBLES), end = deck(ENDS);
   const load = k => [...Array.from({ length: k }, (_, i) => [Math.round(70 * (i + 1) / k) - rnd(6), text()]), ...trouble(), ...end()];
   const lose = up => {
+    if (kanri?.lost(up)) return;
     show("load"); skips = 0;
     $("abort").textContent = "中止する";
     const s = seen ? [[20, "また来たんですか。急ぎますね"], [45, text()], [80, text()], [100, "完了！"]] : load(5);
-    play(up === true ? [[1, "日の出です。時間切れなので更新します"], ...s] : s);
+    play(up === true ? [[1, "日の出です。時間切れになりました"], ...s] : s);
     seen = true;
   };
-  $("abort").onclick = () => { $("abort").textContent = "中止を中止"; };
+  $("abort").onclick = () => { $("abort").textContent = "中止できません"; };
   $("skip").onclick = () => {
     timers.forEach(clearTimeout); timers = [];
     if (skips++) return finish();
-    bar(1, "スキップの準備のため\n最初からやり直します");
+    bar(1, "最初からスキップの準備をします");
     later(() => play(load(2)), 1800);
   };
 
@@ -1280,7 +1277,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   const fit = () => {
     const c = $("done"); if (c.hidden) return;
     c.style.zoom = 1;
-    for (let z = 1; z > .6 && c.getBoundingClientRect().height > innerHeight - 16; z -= .02) c.style.zoom = z;
+    for (let z = 1; z > .6 && document.documentElement.scrollHeight > innerHeight; z -= .02) c.style.zoom = z;
   };
   addEventListener("resize", fit);
   const note = deck(NOTES);
@@ -1289,11 +1286,11 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     const three = new Set(); while (three.size < 3) three.add(note());
     $("notes").replaceChildren(...[...three].map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
     let best = n;
-    try { best = Math.max(n, +localStorage.getItem("iie") || 0); localStorage.setItem("iie", best); } catch {}
+    if (!kanri) try { best = Math.max(n, +localStorage.getItem("iie") || 0); localStorage.setItem("iie", best); } catch {}
     $("score").textContent = `「いいえ」${n}回`;
     $("best").textContent = `最高記録は${best}回`;
     $("copy").textContent = "結果をコピー";
-    lookup(); fit(); document.fonts?.ready.then(fit);
+    if (!kanri) lookup(); fit(); document.fonts?.ready.then(fit);
   };
 
   // 断り番付（ランキング）。つながらない時は番付だけ隠す
@@ -1327,7 +1324,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   // お年玉くじ。1番違いで必ずはずれる
   const kuji = 100000 + rnd(899998), cards = document.querySelectorAll(".kuji");
   for (const c of cards) c.innerHTML = `<span>お年玉くじ</span><span>B2027組 ${kuji}</span>`;
-  cards[2].insertAdjacentHTML("beforeend", `<span>1等の番号</span><span>B2027組 ${kuji + 1}</span><span>おしい！1番違いです。</span>`);
+  cards[2].insertAdjacentHTML("beforeend", `<span>1等 B2027組 ${kuji + 1}</span><span>おしい！1番違い</span>`);
   // 自分の羊に差しかえる。絵が読めない時は元の羊のまま
   if (HITSUJI.length) document.querySelectorAll(".hop").forEach((g, i) => {
     const src = HITSUJI[i % HITSUJI.length], im = new Image();
@@ -1338,6 +1335,81 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     };
     im.src = src;
   });
+  // 管理者画面。このパソコンのファイルを #kanri 付きで開いた時だけ出る。公開ページでは出ない。番付にも最高記録にも残さない
+  if (location.protocol === "file:" && location.hash === "#kanri") {
+    const src = document.currentScript.textContent;
+    const nameOf = f => { const i = src.indexOf(f.toString()), l = src.slice(0, i).trimEnd().split("\n").at(-1).trim(); return l.startsWith("//") ? l.slice(2).trim() : "名前なし"; };
+    const words = [...WORDS, ...QUIZ, ...TURN, ...LANG].map(w => w[0]), kind = [...WORDS.map(() => "お願い"), ...QUIZ.map(() => "クイズ"), ...TURN.map(() => "逆の質問"), ...LANG.map(() => "方言など")];
+    const run = steps => { show("load"); skips = 0; $("abort").textContent = "中止する"; play([...steps, [100, "完了！"]]); };
+    const LISTS = {
+      "動き": TRICKS.map((f, i) => ({ t: nameOf(f), go: () => f(Math.floor(n / 6)), ask: true })),
+      "言葉": SAY.map((f, i) => ({ t: words[i].replace(/\n/g, " "), sub: kind[i], go: f, ask: true })),
+      "ロード": [...TROUBLES.map(x => ({ t: x[0][1], sub: "事件", go: () => run(x) })), ...ENDS.map(x => ({ t: x.at(-1)[1] === "完了！" ? x[1][1] : x.at(-1)[1], sub: "終わり方", go: () => { show("load"); skips = 0; play(x); } })), ...LOADS.map(t => ({ t, sub: "文", go: () => run([[50, t]]) }))],
+      "画面": [{ t: "最初の画面", go: () => { n = 0; normal(); dawn(); } }, { t: "ふつうの質問", go: () => normal(), ask: true }, { t: "時間切れの更新", go: () => lose(true) }, { t: "最後の画面", go: () => finish() }],
+    };
+    document.head.insertAdjacentHTML("beforeend", `<style>
+      #kanri{position:fixed;z-index:50;left:0;top:0;bottom:0;width:350px;max-width:100%;display:flex;flex-direction:column;background:#fff;border-right:2px solid var(--ink);font-size:14px;line-height:1.4;-webkit-text-stroke:0}
+      #kanri[hidden]{display:none}
+      #kanri button,#akeru{min-height:0;font-size:14px;padding:6px 8px}
+      #kanri .ue{padding:10px 12px;border-bottom:2px solid var(--ink);display:grid;gap:8px}
+      #kanri .ue>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+      #kanri b{font:400 18px/1.3 "Yusei Magic",sans-serif;flex:1}
+      #kanri .tab button{flex:1}
+      #kanri [aria-pressed=true],#kanri [aria-current=true]{background:var(--ink);color:#fff}
+      #kanri input[type=search]{width:100%;box-sizing:border-box}
+      #kanri input,#kanri select{font:inherit;font-size:16px;padding:4px 6px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+      #kanri input[type=number]{width:4.5em}
+      #kanri label{display:flex;gap:5px;align-items:center}
+      #kanri ol{flex:1;overflow-y:auto;margin:0;padding:0;list-style:none}
+      #kanri li button{display:grid;grid-template-columns:2.6em 1fr auto;gap:4px;width:100%;text-align:left;border:0;border-bottom:1px solid #c9d0d2;padding:9px 12px}
+      #kanri li button i{font-style:normal;color:#5b6a6e}#kanri li [aria-current=true] i{color:#fff}
+      #kekka{margin:0;min-height:1.4em}
+      #akeru{position:fixed;z-index:51;right:10px;top:10px}
+      @media(min-width:900px){#akeru{display:none}main{padding-left:366px!important}}
+      @media(max-width:899px){#kanri .ue>div:first-child{padding-right:62px}}
+    </style>`);
+    document.body.insertAdjacentHTML("beforeend", `<aside id="kanri" aria-label="管理者画面"><div class="ue">
+      <div><b>管理者画面</b><span id="kazu"></span></div>
+      <div class="tab">${Object.keys(LISTS).map(k => `<button data-tab="${k}">${k}</button>`).join("")}</div>
+      <input type="search" placeholder="名前でさがす" aria-label="名前でさがす">
+      <div><label>重ねる <select id="kasane"><option value="">なし</option><option value="flip">逆さま</option><option value="mirror">鏡文字</option><option value="half">小さい</option><option value="dim">暗い</option><option value="fog">ぼやける</option></select></label><label>断った回数 <input id="kaisu" type="number" min="1" max="999" value="12"></label></div>
+      <div><label><input id="tome" type="checkbox"> 時間を止める</label><label><input id="tsugi" type="checkbox"> 断ったら次へ進む</label></div>
+      <div><button id="mae">前へ</button><button id="mou">もう一度</button><button id="ato">次へ</button></div>
+      <p id="kekka" aria-live="polite">一覧から選ぶと、右で遊べます。</p>
+    </div><ol></ol></aside><button id="akeru">一覧</button>`);
+    const box = $("kanri"), ol = box.querySelector("ol"), find = box.querySelector("[type=search]"), narrow = () => innerWidth < 900;
+    let tab = "動き", now = null;
+    const draw = () => {
+      for (const b of box.querySelectorAll("[data-tab]")) b.setAttribute("aria-pressed", b.dataset.tab === tab);
+      const L = LISTS[tab], w = find.value.trim(); let c = 0;
+      ol.replaceChildren(...L.flatMap((x, i) => {
+        if (w && !(x.t + (x.sub || "") + (i + 1)).includes(w)) return [];
+        c++; const li = document.createElement("li"), b = document.createElement("button"); li.append(b);
+        for (const [k, t] of [["i", i + 1], ["span", x.t], ["i", x.sub || ""]]) { const e = document.createElement(k); e.textContent = t; b.append(e); }
+        b.setAttribute("aria-current", now === x); b.onclick = () => { tell(""); start(x); if (narrow()) box.hidden = true; }; return [li];
+      }));
+      $("kazu").textContent = `${c}個`;
+    };
+    const tell = t => $("kekka").textContent = t;
+    const start = x => {
+      now = x; single = false; n = Math.max(1, Math.min(999, Math.floor(+$("kaisu").value) || 1));
+      x.go();
+      if (x.ask) { const k = $("kasane").value; if (k && !single) twist(k); else if (k) tell("このだましには重ねられません。"); dawn(!!k); }
+      draw(); ol.querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest" });
+    };
+    const step = d => { const L = LISTS[tab], i = L.indexOf(now); start(L[(i + d + L.length) % L.length]); };
+    kanri = {
+      still: () => $("tome").checked,
+      next: () => { if (!now?.ask) { n = 0; return normal(); } tell(`○ 断れた：${now.t}`); if ($("tsugi").checked && LISTS[tab].includes(now)) step(1); else start(now); },
+      lost: up => { if (!now?.ask) return false; tell(`× ${up === true ? "時間切れ" : "更新された"}：${now.t}`); start(now); return true; },
+    };
+    box.onclick = e => { const t = e.target.dataset?.tab; if (t) { tab = t; ol.scrollTop = 0; draw(); } };
+    find.oninput = draw;
+    $("mae").onclick = () => step(-1); $("ato").onclick = () => step(1); $("mou").onclick = () => start(now || LISTS[tab][0]);
+    $("kasane").onchange = $("kaisu").onchange = () => { if (now) { tell(""); start(now); } };
+    $("akeru").onclick = () => box.hidden = !box.hidden;
+    draw();
+  }
   next();
 }
 </script>
