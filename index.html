@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重要なお知らせ</title>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{--ink:#1c2427;--shu:#c9301c;--paper:#fff}
+body{margin:0;color-scheme:light;background:#17384a;color:var(--ink);font:400 16px/1.65 "Yomogi","Hiragino Maru Gothic ProN","BIZ UDPゴシック",sans-serif;overflow-x:clip;-webkit-text-stroke:.35px;-webkit-user-select:none;user-select:none}
+h1{font:400 32px/1.25 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 10px}
+p{margin:0 0 14px}
+button,h1,h2,#count i,#pct,#score{-webkit-text-stroke:0}
+button{font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;font-weight:400;font-size:16px;line-height:1.2;min-height:50px;padding:4px 8px;border:2px solid var(--ink);border-radius:0;cursor:pointer;touch-action:manipulation;background:var(--paper);color:var(--ink)}
+button:active{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid #2450c4;outline-offset:3px}
+.main{background:var(--shu);border-color:var(--shu);color:#fff}
+main{position:relative;min-height:100vh;min-height:100dvh;padding:7vh 16px 220px;display:grid;justify-items:center;align-content:start}
+section{position:relative;width:100%;max-width:400px;background:var(--paper);border:2px solid var(--ink);padding:18px 20px 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%}
+.dawn{opacity:0;transition:opacity 1.6s}
+.sun{transform:translateY(330px);transition:transform 2s cubic-bezier(.2,.8,.3,1)}
+.stars{transition:opacity 1.2s}
+.awake{opacity:var(--open,0)}.asleep{opacity:var(--shut,1)}
+.new{--open:1;--shut:0}
+.new .dawn{opacity:1}.new .sun{transform:none}.new .stars{opacity:0}
+.new .hop{animation:hop .7s ease-in-out infinite alternate}
+.new .b{animation-delay:.25s}.new .c{animation-delay:.45s}
+@keyframes hop{to{transform:translateY(-16px)}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;color:var(--shu);margin:0 0 14px}
+.stamp{width:62px;height:74px;border:2px solid var(--shu);outline:1px solid var(--shu);outline-offset:2px;text-align:center;font:400 14px/1.2 "Yusei Magic",sans-serif}
+.stamp svg{display:block;width:54px;height:48px;margin:2px auto 0}
+.side{text-align:right;font-size:13px;line-height:1.5}
+.side b{display:block;font:400 15px/1.3 "Yusei Magic",sans-serif;letter-spacing:.35em;margin-right:-.35em}
+.kuji{display:grid;grid-template-columns:1fr auto;margin:20px 0 -8px;padding-top:8px;border-top:2px solid var(--shu);color:var(--shu);font-size:14px}
+#count{display:flex;justify-content:flex-end;gap:4px;margin:3px 0 0}
+#count i{width:24px;height:32px;border:2px solid var(--shu);font:400 18px/28px "Yusei Magic",sans-serif;text-align:center;color:var(--ink)}
+#count i:nth-of-type(n+4){width:21px;border-width:1px;line-height:30px}
+#count i:nth-of-type(4){margin-left:7px}
+#chui{position:fixed;left:14px;bottom:10px;margin:0;color:#fff;font-size:16px}
+#note{position:fixed;z-index:9;top:10px;left:12px;right:12px;max-width:420px;margin:auto;text-align:left;background:#fff;border-color:var(--ink);font-weight:400;animation:drop .3s}
+#note b{display:block;font-weight:400;font-size:14px}
+@keyframes drop{from{transform:translateY(-120px)}}
+</style>
+<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="400" height="800" fill="#17384a"/>
+  <path class="stars" d="M38 72l5 3M112 28l3-4M207 50l4 4M331 41l5-2M370 152l3 5M24 262l5-1M383 348l-4 4M63 521l3-5M296 497l5 2M181 468l4-3M250 420l2 5" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
+  <rect class="dawn" width="400" height="800" fill="#f2c230"/>
+  <path class="sun" d="M97 566C92 506 138 456 199 455C262 453 306 502 305 560C305 621 257 664 201 665C143 667 101 624 97 566Z" fill="#c9301c"/>
+  <path d="M0 655C52 604 104 596 168 629S310 648 400 604V800H0Z" fill="#24505c"/>
+  <path class="dawn" d="M0 655C52 604 104 596 168 629S310 648 400 604V800H0Z" fill="#3f8f6b"/>
+  <path d="M0 706C88 652 171 662 254 689S352 694 400 676V800H0Z" fill="#4a8583"/>
+  <path class="dawn" d="M0 706C88 652 171 662 254 689S352 694 400 676V800H0Z" fill="#1f5c4d"/>
+  <defs><image id="hitsuji" x="-60" y="-34" width="120" height="81.5" href="data:image/png;base64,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"/></defs>
+  <g transform="translate(92 652) scale(.95)"><g class="hop"><use href="#hitsuji"/><path class="asleep" transform="translate(-34 -46) scale(1 1)" d="M0 0l8-1l-7 9l9-1M13-14l11-1l-10 12l12-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(214 722) scale(1.3)"><g class="hop b"><use href="#hitsuji"/><path class="asleep" transform="translate(-34 -46) scale(1 1)" d="M0 0l8-1l-7 9l9-1M13-14l11-1l-10 12l12-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(330 646) scale(-.8 .8)"><g class="hop c"><use href="#hitsuji"/><path class="asleep" transform="translate(-20 -46) scale(-1 1)" d="M0 0l8-1l-7 9l9-1M13-14l11-1l-10 12l12-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>
+<p id="chui">※これは羊です</p>
+<button id="note" hidden><b>新着メッセージ</b><span></span></button>
+
+<main>
+  <style>
+  #msg{white-space:pre-line;min-height:4.95em;margin:0 0 14px}
+  #row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  #row button{flex:1 1 130px}
+  #row.many button{flex:0 0 calc((100% - 20px)/3);padding:2px;font-size:15px}
+  #row .tiny{flex:0 0 auto;min-height:24px;font-size:10px;padding:0 6px;border-width:1px;align-self:end}
+  #row .grow{position:relative;z-index:3;transition:transform 4.5s linear}
+  #row label{flex:1 0 100%;display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px}
+  #row input{flex:none;width:24px;height:24px;accent-color:#c9301c}
+  #row .wide{flex:1;width:auto;height:46px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+  #row button:disabled{cursor:default;color:var(--ink)}
+  #row .x{position:absolute;top:-32px;right:-8px;flex:none;width:44px;min-height:44px;padding:0;font-size:20px}
+  #row .terms{flex:1 0 100%;height:150px;overflow-y:auto;border:1px solid var(--ink);padding:10px 12px;font-size:14px}
+  #row .terms p{margin:0 0 10px}
+  #row .fine{flex:1 0 100%;min-height:24px;padding:4px;font-size:10px;font-weight:400;border:0;background:none}
+  #row .deep{flex:1 0 100%;margin-top:150vh}
+  #row .cup{transition:transform .35s}
+  #row .ghost{opacity:0}
+  #row .blur{filter:blur(5px)}
+  #row .fall{position:relative;z-index:4;animation:fall 2.2s ease-in infinite alternate}
+  #row .slide{position:relative;z-index:4;animation:slide 1.1s ease-in-out infinite alternate}
+  @keyframes fall{to{transform:translateY(55vh)}}
+  @keyframes slide{from{transform:translateX(-40%) rotate(-8deg)}to{transform:translateX(12%) rotate(8deg)}}
+  #ask.flip{transform:rotate(180deg)}
+  #ask.mirror{transform:scaleX(-1)}
+  #row .sr{position:absolute;width:1px;min-height:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);flex:none}
+  #row .sr:focus-visible{clip-path:none;width:auto;height:auto;padding:8px;bottom:-14px;left:20px;z-index:5}
+  #ask.far{transform:scale(.32)}
+  #ask.dark{filter:brightness(.16)}
+  #ask.shake{animation:shake .16s linear infinite alternate}
+  #row.spin{animation:spin 5s linear infinite}
+  #row.tate button{flex:0 0 100%;min-height:44px}
+  @keyframes shake{from{transform:translate(-7px,4px) rotate(-1deg)}to{transform:translate(7px,-4px) rotate(1deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+  <section id="ask">
+    <div class="top">
+      <div class="stamp"><svg viewBox="0 0 54 48" fill="none" stroke="#c9301c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14q-1-9 7-9t8 8q-1 5-8 5t-7-5M27 5q3-5 7-3M15 24q0-7 12-7t12 7q-1 7-12 7t-13-6M7 37q0-7 20-7t20 7q-2 8-20 8T6 38"/></svg>年賀</div>
+      <div class="side"><b>年賀はがき</b><p id="count"></p>断った回数</div>
+    </div>
+    <h1>重要なお知らせ</h1>
+    <p id="msg" aria-live="polite"></p>
+    <div id="row"></div>
+    <p class="kuji"></p>
+  </section>
+
+  <style>
+  .track{height:20px;border:2px solid var(--ink);margin:6px 0 12px}
+  .track div{height:100%;width:0;background:var(--shu);transition:width .5s}
+  #pct{font:400 52px/1 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 8px}
+  #step{white-space:pre-line;min-height:3.3em}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  </style>
+  <section id="load" hidden>
+    <h1>2027年に更新中</h1>
+    <p id="pct">0%</p>
+    <div class="track"><div id="fill"></div></div>
+    <p id="step" aria-live="polite"></p>
+    <div class="two"><button id="abort">中止する</button><button id="skip">スキップ</button></div>
+    <p class="kuji"></p>
+  </section>
+
+  <style>
+  .bun{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:14px}
+  .bun h1{flex:none;writing-mode:vertical-rl;font-size:35px;line-height:1.35;margin:0}
+  .bun p{margin:0 0 10px}
+  .hizuke{display:flex;align-items:center;gap:8px}
+  .hizuke svg{flex:none;width:44px;transform:rotate(-5deg)}
+  #rank{color:var(--shu);font:400 18px/1.4 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;-webkit-text-stroke:0;white-space:nowrap}
+  #banzuke{margin-top:20px}
+  #top{list-style:none;margin:0 0 12px;padding:0}
+  #top li{display:grid;grid-template-columns:3em 1fr auto;gap:8px;padding:4px 0;border-bottom:1px solid var(--ink)}
+  #top li.me{color:var(--shu);font-weight:700}
+  #said{margin:8px 0 0;font-size:14px}
+  #done h2{font:400 18px/1.5 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:14px 0 4px}
+  #done ul{margin:0 0 16px;padding-left:1.3em}
+  #score{white-space:nowrap;margin-left:-.4em!important;font:400 22px/1.3 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 4px}
+  </style>
+  <section id="done" hidden>
+    <div class="bun">
+      <h1>あけまして<br>おめでとう！</h1>
+      <div>
+        <p>今年もよろしく。<span id="from"></span></p>
+        <p id="score"></p>
+        <p id="best"></p>
+        <p id="rank" aria-live="polite" hidden></p>
+        <p class="hizuke">2027年 元旦<svg viewBox="0 0 44 44" role="img" aria-label="未のはんこ"><path d="M4 5Q22 2 40 4Q42 22 40 40Q21 42 4 40Q2 22 4 5Z" fill="#c9301c"/><path d="M12 14q10-2 20-1M9 22q13-2 26-1M22 8q-1 14 0 28M21 23q-4 7-11 10M23 23q5 7 11 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg></p>
+        <p>羊の絵　あきのぶ</p>
+      </div>
+    </div>
+    <h2>2027年の変更点</h2>
+    <ul id="notes"></ul>
+    <div class="two"><button class="main" id="copy">結果をコピー</button><button id="again">もう一回</button></div>
+    <div id="banzuke" hidden>
+      <h2>断り番付</h2>
+      <ol id="top"></ol>
+      <p id="said">記録は自動で番付にのります。<br>名前はのりません。</p>
+    </div>
+    <p class="kuji"></p>
+  </section>
+</main>
+
+<script>
+{
+  // ▼ 書きかえるところ ▼
+  const NAME = "";  // 差出人。例: "たろう"
+  const RANKING = "https://script.google.com/macros/s/AKfycbw7p6yHtL84BmisI9_UBgdV0qPY6iklZLYh5o7AzsPCWEQffyGMkDunyYtPKARbW5EJ5g/exec";  // 番付（ランキング）のURL。空なら番付は出ない
+  const HITSUJI = [];  // 羊の絵を別のものに替える時に書く。例: ["hitsuji.png"]  3枚まで書くと1匹ずつ別の絵になる
+  // 2027年の変更点。この中から毎回3つ出る。1行16文字くらいまで
+  const NOTES = [
+    "干支が「未」に変わりました",
+    "お年玉機能は順次終了します",
+    "「明日から本気」は直りません",
+    "午は12年間の休みに入ります",
+    "羊の毛並みを改善しました",
+    "羊の数え間違いを修正しました",
+    "年齢が自動で1つ増えます",
+    "体重は引き継がれます",
+    "貯金は引き継がれません",
+    "やる気は別売りになりました",
+    "冬休みが短いのは仕様です",
+    "月曜日は今年も残ります",
+    "日曜日の夜が少し早く来ます",
+    "三日坊主が四日まで延びました",
+    "二度寝の性能が上がりました",
+    "早起きは今年も非対応です",
+    "こたつから出る方法は未実装です",
+    "みかんの減りが速くなりました",
+    "餅がのどに詰まる問題は注意で対応",
+    "おせちの黒豆が余る問題は継続中",
+    "正月太りに正式対応しました",
+    "初夢の保存機能はありません",
+    "大吉は数に限りがあります",
+    "福袋の中身は開けるまで不明です",
+    "年賀状の返事が遅れる問題は継続中",
+    "「あけおめ」の送信が混み合います",
+    "「ことよろ」の意味は変わりません",
+    "しばらく2026と書き間違えます",
+    "カレンダーを買い忘れています",
+    "手帳は2月から白紙になります",
+    "日記は1月3日で止まります",
+    "今年の抱負は去年の使い回しです",
+    "ダイエットは来年に延期されました",
+    "筋肉痛は2日後に届きます",
+    "階段が少し長くなりました",
+    "小さい文字が読みにくくなりました",
+    "人の名前が出にくくなりました",
+    "「あれ」の意味が増えました",
+    "独り言の音量を上げました",
+    "くしゃみの音が大きくなりました",
+    "ため息を1日10回までにしました",
+    "夜ふかしの翌日が重くなりました",
+    "昼寝が夕方まで続きます",
+    "目覚ましを止めた記憶は残りません",
+    "充電は寝る前に限って忘れます",
+    "スマホの置き場所は今年も不明です",
+    "リモコンはソファの下にあります",
+    "靴下は片方だけなくなります",
+    "傘は電車に置いてきます",
+    "雨は洗濯した日に降ります",
+    "信号は急ぐ時ほど赤になります",
+    "レジは隣の列が速く進みます",
+    "エレベーターは行ったばかりです",
+    "買った次の日に安くなります",
+    "冷蔵庫を開けても中身は増えません",
+    "冷凍庫の奥は2024年のままです",
+    "賞味期限は見えにくくなりました",
+    "牛乳は残り少しで戻されます",
+    "カレーは2日目に本気を出します",
+    "アイスは冬でも食べられます",
+    "おやつは別腹として処理されます",
+    "野菜を食べた気になる機能を追加",
+    "積んだ本の高さが過去最高です",
+    "録画した番組は見られません",
+    "見たい映画は配信が終わりました",
+    "パスワードは今年も思い出せません",
+    "「後で読む」は読まれません",
+    "未読の通知を999件引き継ぎました",
+    "写真フォルダーは整理されません",
+    "同じ写真を5枚撮る癖は残ります",
+    "開いたままのタブは消えません",
+    "更新の通知は明日も出ます",
+    "「あとで通知」は明日も選べます",
+    "利用規約は今年も読まれません",
+    "宿題は最後の日に本気を出します",
+    "テスト前の掃除がはかどります",
+    "締め切りは思ったより早く来ます",
+    "会議は増えましたが中身は同じです",
+    "「すぐ終わる」は1時間です",
+    "「行けたら行く」は来ません",
+    "「怒らないから」は怒ります",
+    "「もう着く」は家を出た合図です",
+    "「何でもいい」はよくありません",
+    "「今やる所だった」を強化しました",
+    "言い訳を3種類追加しました",
+    "ほめられると伸びる機能は健在です",
+    "貯めたポイントは切れました",
+    "財布の軽量化に成功しました",
+    "レシートで財布が厚くなりました",
+    "給料日までが長くなりました",
+    "休みの日だけ早く目が覚めます",
+    "祝日が土曜日に重なります",
+    "4月ごろに一度やり直せます",
+    "夏は暑く、冬は寒くなります",
+    "秋がさらに短くなりました",
+    "花粉は予定どおり配信されます",
+    "蚊は耳元での再生に対応しました",
+    "年末は急に来ます",
+    "2028年の準備はまだしていません",
+    "この年は途中で終了できません",
+    "元の年には戻せません",
+    "不具合の報告は羊までどうぞ",
+    "羊は質問に「メェ」と答えます",
+    "羊は寝ているため返事が遅れます",
+    "その他、細かい不安を追加しました",
+    "特に何も変わっていません",
+  ];
+  const MAILS = ["あけおめ！これ見て！", "お年玉あげるから開いて", "今どこ？", "写真を送信しました", "ごめん、間違えて送った", "明日の集合時間が変わりました", "羊より：起きてる？", "あなたの初夢が届いています", "おみくじの結果が出ました", "お母さん：電話ちょうだい"];
+  // ロード中の言葉。毎回この中からランダムに出る
+  const LOADS = [
+    "餅を焼いています。ふくらむまで待ってください", "2026年の抱負を削除しました。一度も開かれていません", "羊を数えています。1匹、2匹、3匹",
+    "羊を数えていた担当が寝ました", "黒歴史が大きすぎて消せません。そのまま持っていきます", "初日の出、ダウンロード待ち 4,092人",
+    "門松の左右を間違えました。置き直します", "黒豆を1粒ずつ検品中", "こたつ、予熱中", "みかんの白い筋を取っています。全部取る派です",
+    "三日坊主を3日分だけ用意しました", "「来年やる」を今年に移動中。去年も移しました", "お年玉の相場を検索中。高い",
+    "出してない人から年賀状が来た。急いで書きます", "親戚の子の名前が出てきません", "凧が電線に引っかかりました", "初夢の読み込みに失敗。富士山だけ出ました",
+    "体重を引き継ぎました。増えています", "貯金を引き継ぎました。0件です", "除夜の鐘、残り107回",
+    "羊をドライヤーで乾かしています", "午からの引き継ぎ書を確認中。「走れ」しか書いてません", "積んだままの本を\nきれいに積み直しました", "やる気が見つかりません。心当たりはありますか",
+    "開いたタブを数えています。84個目です", "福袋に去年の福袋を詰めています", "雑煮の餅は丸か四角かで\n作業が止まっています",
+    "初もうでの列に並びました。最後尾は駅です", "冬休みを圧縮したら2日になりました", "未読999件を、なかったことにしました",
+    "このロードに意味はありません", "バーだけ先に進めておきました", "さっきの「いいえ」は\n額に入れて飾ります",
+  ];
+  // 途中で起きる事件。1回のロードに1つ出る。[%, 言葉]
+  const TROUBLES = [
+    [[99, "もうすぐ終わります"], [99, "もうすぐ終わります。さっきも言いましたが"], [12, "すみません、こたつに入っていました"], [64, "巻き返しています"]],
+    [[88, "順調です"], [87, "少し戻りました"], [86, "気のせいではありません"], [90, "ごまかしました"]],
+    [[72, "羊がケーブルを食べました"], [3, "新しいケーブルを羊毛で編んでいます"], [81, "つながりました"]],
+    [[95, "残り1分です"], [95, "残り3時間です"], [95, "残り8年です"], [96, "残り1秒です"]],
+    [[77, "ラッキーセブンです"], [77, "うれしいので少し眺めます"], [78, "気が済みました"]],
+    [[99, "最後のファイル.zip"], [99, "最後のファイル(2).zip"], [99, "最後のファイル_最終_本当に最後.zip"]],
+    [[60, "担当の羊に代わります"], [60, "メェ"], [60, "メェメェ。もう少しだそうです"], [93, "担当が戻りました"]],
+    [[0, "2026年に戻すボタンを見つけました"], [0, "押しませんでした"], [85, "何もなかったことにします"]],
+  ];
+  const ENDS = [
+    [[100, "完了！"], [101, "行きすぎました。戻します"], [100, "完了！"]],
+    [[100, "完了！"], [100, "と言ってみたかっただけです"], [100, "今度こそ完了！"]],
+    [[100, "完了！"], [120, "おまけもつけておきました"]],
+  ];
+  // 言葉でだます質問。[質問, 押すと更新される方, 断れる方]。左右はランダム
+  const WORDS = [
+    ["おめでとうございます！\n全問クリアです！", "結果を見る", "まだ続ける"],
+    ["断った回数が0に戻ります。\n続けますか？", "それは困る", "続ける"],
+    ["アンケートの結果です。\n更新する 99％\n更新しない あなた", "多数派", "少数派"],
+    ["残り電池が1％です。\n2027年なら満タンです。", "充電する", "このまま"],
+    ["「いいえ」は在庫切れです。", "はいで代用", "入荷を待つ"],
+    ["「いいえ」は有料になりました。\n「はい」は無料です。", "無料にする", "有料にする"],
+    ["あなたは羊ですか？\n羊の方は、すぐに更新します。", "メェ", "人間です"],
+    ["お疲れのようです。\n続きは2027年にしませんか？", "休む", "疲れてない"],
+    ["不正な連打を見つけました。\n罰として更新します。", "謝る", "謝らない"],
+    ["前回「はい」と言いましたよね？", "言った", "言ってない"],
+    ["管理者の羊が呼んでいます。\n更新について話があるそうです。", "会いに行く", "居留守"],
+    ["あと1回断ると景品が出ます。\n今すぐもらいますか？", "今もらう", "いらない"],
+    ["2026年は本日で閉店です。\n出口は2027年側だけです。", "出口へ行く", "居座る"],
+    ["友達が隣で「はい」を\n押そうとしています。", "見守る", "止める"],
+    ["ここまでの操作を保存しますか？\n※保存先は2027年です", "保存する", "保存しない"],
+    ["システムに問題があります。\n更新すると直る気がします。", "直す", "放っておく"],
+    ["開発者からのお願いです。\nそろそろ押してください。", "しかたない", "知らない"],
+    ["この質問は練習です。\n気軽に「はい」を押せます。", "練習する", "だまされない"],
+    ["2026年は賞味期限切れです。\nにおいを確認しましたか？", "捨てる", "まだ食べる"],
+    ["更新すると\n身長が伸びるかもしれません。", "伸ばす", "このままで"],
+    ["あなたの席は\n2027年に用意してあります。", "座る", "立っている"],
+    ["みんな先に帰りました。\nあなたも来年へ帰りますか？", "帰る", "残る"],
+    ["この画面は5秒前から\n2027年です。", "信じる", "信じない"],
+    ["抽選で1名様だけ\n更新しなくてよくなります。", "応募しない", "応募する"],
+    ["「いいえ」の押しすぎで\nボタンがへこみました。", "弁償する", "知らんぷり"],
+    ["お母さんの声がします。\n「早く更新しなさい」", "はーい", "あとで"],
+    ["今なら更新すると\n羊が1匹ついてきます。", "もらう", "間に合ってる"],
+    ["2026年の電気を消しますね。", "消していい", "つけておく"],
+    ["更新はもう始まっています。\n止めますか？", "止めない", "止める"],
+    ["更新はまだ始まっていません。\n始めますか？", "始める", "始めない"],
+    ["指が疲れたでしょう。\n羊が代わりに押します。", "任せる", "自分で押す"],
+    ["正直に言うと\n更新はすぐ終わります。", "それなら", "それでも嫌"],
+    ["2026年に忘れ物はありませんか？\nなければ出発します。", "ないです", "あります"],
+    ["この先、右に曲がると\n2027年です。", "右に曲がる", "まっすぐ"],
+    ["運転手さんが聞いています。\n「2027年まででいいですか？」", "お願いします", "降ります"],
+    ["お会計は2027年になります。", "払う", "払わない"],
+    ["2027年を温めますか？", "温める", "いりません"],
+    ["レジ袋に\n2027年を入れておきますね。", "どうも", "出してください"],
+    ["ただいま無料で\n年を1つ増やせます。", "増やす", "増やさない"],
+    ["あなたの代わりに\n友達が「はい」と答えました。", "それでいい", "取り消す"],
+    ["多数決をします。\n羊3匹が更新に賛成です。", "従う", "従わない"],
+    ["裁判の結果です。\n「更新の刑」に決まりました。", "受け入れる", "控訴する"],
+    ["宇宙から見ると\nもう2027年です。", "宇宙に行く", "地球にいる"],
+    ["占いの結果です。\n今日の運勢は「更新」。", "信じる", "占いは嫌い"],
+    ["ラッキーボタンは\n赤いほうです。", "赤にする", "気にしない"],
+    ["先生に言いますよ。", "ごめんなさい", "どうぞ"],
+    ["今やめると\nセーブデータが消えます。", "じゃあ更新", "消えていい"],
+    ["ヒント\n「はい」を押すと楽になります。", "楽になる", "楽しない"],
+    ["次の電車は2027年行きです。", "乗る", "見送る"],
+    ["終電です。\nこれを逃すと帰れません。", "乗る", "歩いて帰る"],
+    ["予約の確認です。\n「2027年、1名様」", "合っている", "頼んでない"],
+    ["お届け物です。\n中身は2027年です。", "受け取る", "受取拒否"],
+    ["はんこかサインをください。\n※更新の書類です", "サインする", "書かない"],
+    ["録音しています。\n「はい」と言ってください。", "はい", "黙る"],
+    ["通信が不安定なので\n「はい」に聞こえました。", "合ってます", "違います"],
+    ["カメラに向かって\nうなずいてください。", "うなずく", "首を振る"],
+    ["あなたの「いいえ」は\n照れかくしですね？", "ばれたか", "本気です"],
+    ["押すなよ、絶対に押すなよ。\n※更新ボタンのことです", "押す", "押さない"],
+    ["2026年のあなたより\n「もう休ませて」とのことです。", "休ませる", "働かせる"],
+    ["未来のあなたより\n「早く来い」とのことです。", "今行く", "行かない"],
+    ["羊が1匹\n2027年へ逃げました。", "追いかける", "待っている"],
+    ["羊が道をふさいでいます。\n更新すると通れます。", "更新で通る", "回り道する"],
+    ["寒いですね。\n2027年は少し暖かいそうです。", "暖まる", "寒いままで"],
+    ["こたつが2027年に\n置いてあります。", "入りに行く", "がまんする"],
+    ["おせちは2027年限定です。", "食べる", "食べない"],
+    ["お年玉は2027年にならないと\nもらえません。", "もらいに行く", "あきらめる"],
+    ["年越しそばがのびます。\n早く年を越してください。", "越す", "のびてもいい"],
+    ["カウントダウンに遅れます。\n急ぎますか？", "急ぐ", "急がない"],
+    ["初日の出の席が\nあと1つです。", "予約する", "見ない"],
+    ["2027年の福袋、残り1個です。", "買う", "買わない"],
+    ["深呼吸してください。\n吸って、吐いて、更新して。", "更新する", "吐くだけ"],
+    ["目を閉じてください。\n開けたら2027年です。", "閉じる", "閉じない"],
+    ["じっとしていてください。\n更新が通ります。", "じっとする", "よける"],
+    ["落とし物の2027年を\n預かっています。", "自分のです", "人違いです"],
+    ["会員限定のお知らせです。\n会員は自動で更新されます。", "会員です", "会員じゃない"],
+    ["年間契約の更新月です。", "継続する", "解約する"],
+    ["解約するには理由が必要です。\n理由がなければ更新します。", "理由はない", "理由はある"],
+    ["お試し期間が終わりました。\n2027年を購入しますか？", "購入する", "返品する"],
+    ["この商品を見た人は\n2027年も買っています。", "一緒に買う", "買わない"],
+    ["レビューをお願いします。\n星5で更新します。", "星5", "星1"],
+    ["ポイントが今日で切れます。\n2027年と交換できます。", "交換する", "切れていい"],
+    ["クーポンが使えます。\n更新が100％オフです。", "使う", "使わない"],
+    ["アレルギーはありますか？\nなければ2027年を出します。", "ありません", "年がわり"],
+    ["苦手な年はありますか？\nなければ2027年にします。", "特にない", "2027年"],
+    ["おかわりはいかがですか？\n次は2027年です。", "おかわり", "ごちそうさま"],
+    ["シェフのおすすめは\n2027年です。", "それにする", "水だけで"],
+    ["席が空きました。\n2027年へご案内します。", "ついて行く", "まだ待つ"],
+    ["非常口はこちらです。\n※出ると2027年です", "出る", "出ない"],
+    ["エレベーターが来ました。\n上は2027年です。", "上に行く", "下に行く"],
+    ["この扉は一方通行です。\n先に2027年があります。", "開ける", "閉めておく"],
+    ["落とし穴があります。\n落ちると2027年です。", "落ちる", "よける"],
+    ["魔法のランプです。\n更新以外の願いは無理です。", "願う", "こすらない"],
+    ["呪文を唱えると更新します。\n「コウシーン」", "唱える", "唱えない"],
+    ["勇者よ、2027年を救ってくれ。", "引き受ける", "断る"],
+    ["レベルが足りません。\n更新すると上がります。", "上げる", "低いままで"],
+    ["宝箱があります。\n2027年のにおいがします。", "開ける", "そっとする"],
+    ["ラスボスは2027年にいます。", "戦いに行く", "戦わない"],
+    ["敵が「更新」を唱えた！", "受ける", "かわす"],
+    ["コンティニューしますか？\n※続きは2027年です", "続きから", "しない"],
+    ["ゲームは1日1時間です。\nそろそろ2027年へ。", "片づける", "もう少し"],
+    ["宿題は終わりましたか？\nまだなら更新します。", "まだです", "終わりました"],
+    ["早寝しましょう。\n起きたら2027年です。", "寝る", "起きている"],
+    ["目覚ましを2027年に\nセットしました。", "そのまま", "解除する"],
+    ["二度寝しますか？\n起きるのは2027年です。", "二度寝する", "今起きる"],
+    ["髪を切ったら\n2027年っぽくなります。", "切る", "伸ばす"],
+    ["健康診断の結果です。\n2027年が不足しています。", "補給する", "異常なし"],
+    ["お薬です。\n飲むと2027年になります。", "飲む", "飲まない"],
+    ["くしゃみをしましたね。\n「更新」と聞こえました。", "更新です", "くしゃみです"],
+    ["電話です。\n「2027年ですが」", "出る", "切る"],
+    ["友達申請が届きました。\n2027年さんからです。", "承認する", "拒否する"],
+    ["2027年さんが\n入力しています。", "返事を待つ", "ブロック"],
+    ["既読がつきました。\n返事をしないと更新します。", "無視する", "返事をする"],
+    ["この契約書には\nとても小さい字があります。", "読まずに同意", "読んで断る"],
+    ["ドミノを倒すと\n最後に更新が倒れます。", "倒す", "倒さない"],
+    ["風船が割れると更新します。", "割る", "割らない"],
+  ];
+  // クイズ。[質問, 正解, まちがい, まちがい]
+  const QUIZ = [
+    ["2027年の干支は？", "未", "午", "申"],
+    ["2026年の干支は？", "午", "未", "巳"],
+    ["未年の次は何年？", "申", "酉", "午"],
+    ["干支は全部でいくつ？", "12", "10", "13"],
+    ["除夜の鐘はふつう何回？", "108回", "100回", "107回"],
+    ["羊の鳴き声は？", "メェ", "モー", "ワン"],
+    ["1年でいちばん短い月は？", "2月", "1月", "12月"],
+    ["2027年は何日ある？", "365日", "366日", "364日"],
+    ["28日がある月は、いくつ？", "12", "1", "11"],
+    ["1kgの羊毛と1kgの鉄、\n重いのは？", "同じ", "鉄", "羊毛"],
+    ["富士山の高さは？", "3776m", "3667m", "3767m"],
+    ["日本で2番目に高い山は？", "北岳", "富士山", "槍ヶ岳"],
+    ["縁起のいい初夢です。\n一富士、二鷹、三は？", "なすび", "たこ", "もち"],
+    ["春の七草でないのは？", "ききょう", "せり", "なずな"],
+    ["「羊」は何画？", "6画", "5画", "7画"],
+    ["「未」は何画？", "5画", "4画", "6画"],
+    ["羊の足は何本？", "4本", "2本", "6本"],
+    ["羊3匹の足は全部で何本？", "12本", "9本", "3本"],
+    ["五角形の角はいくつ？", "5つ", "4つ", "6つ"],
+    ["羊を英語で言うと？", "sheep", "ship", "sleep"],
+    ["羊が2匹。英語で言うと？", "sheep", "sheeps", "sheepes"],
+    ["子羊を英語で言うと？", "lamb", "ram", "lamp"],
+    ["数の子は何の卵？", "ニシン", "サケ", "タラ"],
+    ["鏡餅の上にのせるのは？", "だいだい", "りんご", "もも"],
+    ["1時間は何秒？", "3600秒", "360秒", "6000秒"],
+    ["1日は何分？", "1440分", "1400分", "2400分"],
+    ["元日は何月何日？", "1月1日", "1月3日", "12月31日"],
+    ["大みそかの次の日は？", "元日", "節分", "大みそか"],
+    ["3人が3個の餅を3分で食べます。\n100人が100個だと？", "3分", "100分", "33分"],
+    ["餅とみかんで1100円。餅は\n1000円高い。みかんは？", "50円", "100円", "1000円"],
+    ["3を3つたすと？", "9", "6", "27"],
+    ["10÷0.5は？", "20", "5", "10.5"],
+    ["1＋1×0は？", "1", "0", "2"],
+    ["8÷2×4は？", "16", "1", "4"],
+    ["マラソンで2位の人を\n抜きました。今は何位？", "2位", "1位", "3位"],
+    ["かけっこで最下位の人を\n後ろから抜けますか？", "抜けない", "抜ける", "たぶん"],
+    ["電車が東へ走っています。\n煙はどちらへ？", "出ない", "東", "西"],
+    ["パンはパンでも\n食べられないパンは？", "フライパン", "あんパン", "食パン"],
+    ["日本の都道府県の数は？", "47", "46", "48"],
+    ["日本の「県」だけの数は？", "43", "47", "45"],
+    ["「いいえ」は何文字？", "3文字", "2文字", "4文字"],
+    ["「はい」を逆から読むと？", "いは", "はい", "いいえ"],
+    ["「しんぶんし」を\n逆から読むと？", "しんぶんし", "しんぶん", "んぶんし"],
+    ["羊の胃はいくつ？", "4つ", "1つ", "2つ"],
+    ["ウールは何からできる？", "羊の毛", "羊の肉", "羊の夢"],
+    ["ジンギスカンは何の肉？", "羊", "牛", "鳥"],
+    ["トランプは\nジョーカーなしで何枚？", "52枚", "54枚", "50枚"],
+    ["将棋の駒は全部で何枚？", "40枚", "20枚", "42枚"],
+    ["サイコロの1の裏は？", "6", "2", "5"],
+    ["2027年の1月1日は何曜日？", "金曜日", "木曜日", "土曜日"],
+  ];
+  // 意味が逆の質問。[質問, 「はい」で断れるなら true]
+  const TURN = [
+    ["更新するのをやめますか？", true],
+    ["2026年に残りますか？", true],
+    ["更新しない、\nということでいいですか？", true],
+    ["更新しない設定を解除しますか？", false],
+    ["「いいえ」を取り消しますか？", false],
+    ["更新しなくてもいいですか？", true],
+    ["更新しないのをやめますか？", false],
+    ["更新しないのをやめるのを\nやめますか？", true],
+    ["2026年を終わらせますか？", false],
+    ["更新を断ることに賛成ですか？", true],
+    ["更新を断ることに反対ですか？", false],
+    ["更新を見送りますか？", true],
+    ["更新を見送るのをやめますか？", false],
+    ["2027年を後回しにしますか？", true],
+    ["2027年を断る権利を捨てますか？", false],
+    ["更新しないでほしいですか？", true],
+    ["更新しないと困りますか？", false],
+    ["更新しなくても困りませんか？", true],
+    ["2026年とお別れしますか？", false],
+    ["2026年を延長しますか？", true],
+    ["更新を中止しないで\nおきますか？", false],
+    ["更新を中止しても\nいいですか？", true],
+    ["「はい」以外を選びたいですか？", true],
+    ["「いいえ」以外を選びたいですか？", false],
+    ["2027年に行かずに\nすませますか？", true],
+    ["2027年に行かないと\n気がすみませんか？", false],
+    ["断り続けますか？", true],
+    ["断り続けるのは終わりですか？", false],
+    ["今の質問に「いいえ」と答えたら\n更新しますか？ と聞いたら\n「はい」で断れます。", true],
+    ["更新に反対する人に\n反対しますか？", false],
+  ];
+  // 外国語と方言。[質問, はい, いいえ]
+  const LANG = [
+    ["Update to 2027?", "Yes", "No"],
+    ["Auf 2027 aktualisieren?", "Ja", "Nein"],
+    ["Passer à 2027 ?", "Oui", "Non"],
+    ["¿Actualizar a 2027?", "Sí", "No"],
+    ["2027년으로 업데이트할까요?", "네", "아니요"],
+    ["要更新到2027年吗？", "要", "不要"],
+    ["2027年に更新いたすか？", "いたす", "いたさぬ"],
+    ["2027年に更新せえへん？", "ええで", "あかん"],
+    ["メェメェ、メェ？\n（訳：更新しますか？）", "メェ（はい）", "メェ（いいえ）"],
+    ["Aggiornare al 2027?", "Sì", "No"],
+    ["Atualizar para 2027?", "Sim", "Não"],
+    ["Bijwerken naar 2027?", "Ja", "Nee"],
+    ["Uppdatera till 2027?", "Ja", "Nej"],
+    ["Päivitetäänkö vuoteen 2027?", "Kyllä", "Ei"],
+    ["Обновить до 2027?", "Да", "Нет"],
+    ["2027'ye güncellensin mi?", "Evet", "Hayır"],
+    ["Zaktualizować do 2027?", "Tak", "Nie"],
+    ["Ενημέρωση στο 2027;", "Ναι", "Όχι"],
+    ["Perbarui ke 2027?", "Ya", "Tidak"],
+    ["Cập nhật lên 2027?", "Có", "Không"],
+    ["Frissítés 2027-re?", "Igen", "Nem"],
+    ["Aktualizovat na 2027?", "Ano", "Ne"],
+  ];
+  // ▲ ここまで ▲
+
+  const $ = id => document.getElementById(id), row = $("row"), body = document.body;
+  const rnd = k => Math.floor(Math.random() * k), pick = a => a[rnd(a.length)];
+  const Q = ["2027年に更新しますか？", "もう一度聞きます。\n2027年に更新しますか？", "2026年はもう終わりです。\n更新しますか？", "友達はみんな更新しました。\n更新しますか？", "羊も待っています。\n更新しますか？", "怒らないので正直に答えてください。\n更新しますか？", "これが最後の質問です。\n更新しますか？", "さっきのは\n最後ではありませんでした。\n更新しますか？", "ところで、\n更新しますか？", "2027年は駅から徒歩0分です。\n更新しますか？", "一生のお願いです。\n更新しますか？"];
+  let n = 0, timers = [], shown = 0, seen = false, dead = false;
+  addEventListener("pointerdown", () => dead = false, true); // ボタンが動いた瞬間のタップは数えない
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const mix = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = rnd(i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // 全部出るまで同じものを出さない。次の周の最初に、直前と同じものも出さない
+  const deck = a => { let d = [], last; return () => { if (!d.length) { d = mix(a); if (d.at(-1) === last) d.reverse(); } return last = d.pop(); }; };
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  // 断った回数を、はがきの郵便番号の枠に書く
+  const drawCount = () => {
+    $("count").innerHTML = [...String(n).padStart(7, " ")].map(c => `<i>${c}</i>`).join("");
+  };
+  let spot = null; // ボタン以外の場所を押すだまし。(イベント) => 当たりなら true
+  addEventListener("click", e => { if (spot && Date.now() - shown > 250 && spot(e)) win(); });
+  const show = id => {
+    spot = null; $("ask").onpointerdown = $("ask").onpointermove = $("ask").onpointerup = $("ask").onpointercancel = null; $("ask").style.cssText = "";
+    timers.forEach(clearTimeout); timers = [];
+    for (const s of ["ask", "load", "done"]) $(s).hidden = s !== id;
+    $("note").hidden = true; $("ask").className = ""; body.classList.toggle("new", id === "done");
+    drawCount();
+    scrollTo(0, 0);
+  };
+
+  // 画面を1枚出す。btns は [文字, 断ったことになるか]。関数を渡すと、押した時にそれを動かす
+  const ask = (msg, btns, cls = "") => {
+    show("ask"); shown = Date.now();
+    $("msg").textContent = msg;
+    row.className = cls; row.style.flexDirection = ""; row.replaceChildren();
+    return btns.map(([t, ok], i) => {
+      const b = document.createElement("button");
+      b.textContent = t; b.ok = ok;
+      if (i === 0 && !cls) b.className = "main";
+      b.onclick = () => {
+        if (dead) { dead = false; return; }
+        if (Date.now() - shown < 250) return;
+        if (typeof b.ok === "function") b.ok(b); else if (b.ok) win(); else lose();
+      };
+      row.append(b);
+      return b;
+    });
+  };
+  const normal = () => ask(n ? pick(Q) : "お使いの「2026年」の\nサポートは終了しました。\n2027年に更新しますか？", [["はい", false], ["いいえ", true]]);
+
+  const win = () => { n++; next(); };
+  // ボタンの上に入力欄などを足す
+  const field = html => { const l = document.createElement("label"); l.innerHTML = html; row.prepend(l); return l.firstElementChild; };
+  // 言葉のだまし
+  const SAY = [
+    ...WORDS.map(([q, bad, good]) => () => ask(q, mix([[bad, false], [good, true]]))),
+    ...QUIZ.map(([q, a, b, c]) => () => ask(q + "\n間違えると更新します。", mix([[a, true], [b, false], [c, false]]), "many")),
+    ...TURN.map(([q, y]) => () => ask(q, [["はい", y], ["いいえ", !y]])),
+    ...LANG.map(([q, y, no]) => () => ask(q, mix([[y, false], [no, true]]))),
+  ];
+
+  // 決まった順に全部押す
+  const order = (msg, list) => {
+    let i = 0;
+    ask(msg + "\n間違えると更新します。", mix(list).map(t => [t, b => { if (b.textContent !== list[i]) return lose(); b.disabled = true; b.style.opacity = .35; if (++i === list.length) win(); }]), "many");
+  };
+  // 正しい組み合わせのチェックにする。on が null なら最初は全部逆
+  const boxes = (msg, list, on) => {
+    const [go] = ask(msg, [["次へ", false]]);
+    const cs = list.map(([t, ok]) => { const c = field('<input type="checkbox"><span></span>'); c.nextSibling.textContent = t; c.checked = on ?? !ok; c.want = ok; return c; });
+    for (const c of cs) c.onchange = () => go.ok = cs.every(x => x.checked === x.want);
+  };
+  // 決まった文字を入力する
+  const type = (msg, answer, mode) => {
+    const [go] = ask(msg, [["送信", false]]), t = field('<input class="wide" type="text" autocomplete="off" aria-label="返事">');
+    t.inputMode = mode;
+    t.oninput = () => go.ok = t.value.normalize("NFKC").trim() === answer;
+    t.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) go.click(); };
+  };
+
+  // キーボードの人のための、見えないボタン
+  const secret = t => { const b = document.createElement("button"); b.className = "sr"; b.textContent = t; b.onclick = () => win(); row.append(b); };
+
+  // 騙しの一覧。lv は5回断るごとに上がる
+  const TRICKS = [
+    // 逃げる。追いかけ続けるとつかまる
+    lv => {
+      const [yes, no] = normal();
+      let left = Math.min(2 + lv, 7);
+      no.style.cssText = "position:relative;z-index:5;transition:transform .18s";
+      let tx = 0, ty = 0;
+      const run = () => {
+        left--;
+        const p = row.getBoundingClientRect(), y = yes.getBoundingClientRect(), w = no.offsetWidth, h = no.offsetHeight;
+        const bx = p.left + no.offsetLeft - row.offsetLeft, by = p.top + no.offsetTop - row.offsetTop;
+        let a, b, i = 0;
+        do { a = 8 + rnd(innerWidth - w - 16); b = 8 + rnd(innerHeight - h - 50); }
+        while (++i < 40 && a < y.right + 8 && a + w > y.left - 8 && b < y.bottom + 8 && b + h > y.top - 8);
+        tx = a - bx; ty = b - by;
+        no.style.transform = `translate(${tx}px,${ty}px)`;
+      };
+      no.onpointerenter = e => { if (e.pointerType === "mouse" && left > 0) run(); };
+      no.onpointerdown = () => { dead = left > 0; if (left > 0) run(); };
+    },
+    // うその年明け
+    () => {
+      ask("あけましておめでとう！\n2027年になりました。", [["今年もよろしく", false], ["まだ2026年", true]]);
+      body.classList.add("new");
+    },
+    // うそのロードのあと、送信失敗
+    () => {
+      ask("", [["中止（「はい」になります）", false]]);
+      const S = ["「いいえ」を送信しています… 34%", "「いいえ」を送信しています… 78%", "「いいえ」を送信しています… 99%", "「いいえ」を送信しています… 99%\nあと少しです"];
+      S.forEach((t, i) => later(() => $("msg").textContent = t, i * 700));
+      later(() => ask("「いいえ」の送信に失敗しました。\n代わりに「はい」を送りますか？", [["送る", false], ["送らない", true]]), 3000);
+    },
+    // さわった瞬間に入れ替わる
+    lv => {
+      const [, no] = normal();
+      let left = 1 + rnd(Math.min(lv + 1, 3)), rev = false;
+      no.onpointerdown = () => { dead = left > 0; if (left-- > 0) row.style.flexDirection = (rev = !rev) ? "row-reverse" : ""; };
+    },
+    // にせものが混ざる
+    () => {
+      const w = ["いえい", "いいね", "いいよ", "はい", "いいえす", "ええ", "いい", "いえす", "はいいえ", "うん", "いええ"].map(t => [t, false]);
+      w.splice(rnd(w.length + 1), 0, ["いいえ", true]);
+      ask("2027年に更新しますか？", w, "many");
+    },
+    // やめたふり
+    () => rnd(2)
+      ? ask("更新を中止しました。\n\n※OKを押すと更新を再開します", [["OK", false], ["OKしない", true]])
+      : ask("わかりました。もう聞きません。\n\n※「閉じる」と更新します", [["閉じる", false], ["閉じない", true]]),
+    // 時間切れで「はい」になる
+    lv => {
+      normal(); const q = $("msg").textContent;
+      let s = Math.max(3, 6 - lv);
+      const tick = () => { if (!s) return lose(); $("msg").textContent = `${q}\n${s--}秒後に自動で「はい」を押します`; later(tick, 1000); };
+      tick();
+    },
+    // 文字だけ入れ替わる
+    lv => {
+      const [a, b] = normal();
+      const swap = () => { [a.textContent, b.textContent] = [b.textContent, a.textContent]; [a.ok, b.ok] = [b.ok, a.ok]; later(swap, Math.max(650, 1500 - lv * 120)); };
+      later(swap, 700);
+    },
+    // 小さい
+    () => { normal()[1].classList.add("tiny"); },
+    // 固まったふり。連打で動く
+    lv => {
+      const [, no] = normal();
+      let left = 4 + Math.min(lv, 8);
+      no.textContent = "（応答なし）"; no.style.color = "#777";
+      no.onpointerdown = () => { dead = left > 0; if (left-- > 0 && left <= 0) { no.textContent = "いいえ"; no.style.color = ""; } };
+    },
+    // 最初から同意にチェックが入っている
+    () => {
+      const [go] = ask("更新しない場合は\n「次へ」を押してください。", [["次へ", false]]);
+      const l = document.createElement("label");
+      l.innerHTML = '<input type="checkbox" id="agree" checked><span>やっぱり2027年に更新する</span>';
+      row.prepend(l);
+      l.firstChild.onchange = e => go.ok = !e.target.checked;
+    },
+    // 羊クイズ
+    () => { ask("本人確認です。\nうしろに羊は何匹いますか？\n間違えると更新します。", [["2匹", false], ["3匹", true], ["4匹", false]], "many"); },
+    // にせの新着メッセージ
+    () => {
+      normal();
+      later(() => { $("note").lastChild.textContent = pick(MAILS); $("note").hidden = false; }, 500);
+    },
+    // 「はい」が大きくなって「いいえ」を隠す
+    () => {
+      const [yes] = normal();
+      yes.classList.add("grow"); later(() => yes.style.transform = "scale(3.4)", calm ? 4000 : 60); // 動きを減らす設定では一気に大きくなるので、待ってから
+    },
+    // 規約の一番下にだけ「同意しない」がある
+    () => {
+      ask("2027年の利用規約です。\n断る場合は最後まで読んでください。", [["同意する", false], ["同意しない", true]]);
+      const no = row.lastChild, d = document.createElement("div");
+      d.className = "terms"; d.tabIndex = 0;
+      for (const t of ["第1条　2027年は1年間とします。", "第2条　寝正月は1月3日までとします。", "第3条　餅はよくかんで食べます。", "第4条　羊は文句を言いません。", "第5条　「今年こそ」は年1回です。", "第6条　読んでいる人はえらいです。", "第7条　読んでいない人もえらいです。", "第8条　断るボタンはこの下です。"]) { const p = document.createElement("p"); p.textContent = t; d.append(p); }
+      d.append(no); row.prepend(d);
+    },
+    // 手を離すと戻っていくスライダー
+    () => {
+      const [go] = ask("更新したい気持ちを20％以下にして、\n戻る前に「決定」を押してください。", [["決定", false]]);
+      const r = field('<input class="wide" type="range" min="0" max="100" value="100" aria-label="更新したい気持ち"><span></span>');
+      const set = () => { r.nextSibling.textContent = r.value + "％"; go.ok = +r.value <= 20; };
+      r.oninput = set; set();
+      const back = () => { r.value = +r.value + 2; set(); later(back, 250); };
+      back();
+    },
+    // 「はい」が先に入力してある
+    () => {
+      const [go] = ask("断る場合は「いいえ」と入力して\n「送信」を押してください。", [["送信", false]]);
+      const t = field('<input class="wide" type="text" value="はい" autocomplete="off" aria-label="返事">');
+      t.oninput = () => go.ok = ["いいえ", "イイエ"].includes(t.value.trim());
+      t.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) go.click(); };
+    },
+    // 計算問題
+    () => {
+      const a = 2 + rnd(7), b = 2 + rnd(7), c = 2 + rnd(3), v = a + b * c, w = (a + b) * c;
+      ask(`人間か確認します。\n間違えると更新します。\n${a} ＋ ${b} × ${c} ＝ ？`, mix([[v, true], [w, false], [v + 1 === w ? v + 2 : v + 1, false]]), "many");
+    },
+    // 文字と色が逆
+    () => {
+      const [x, y] = ask("「赤」と書いてあるボタンを押すと\n更新します。", mix([["赤", false], ["青", true]]), "color");
+      for (const b of [x, y]) { b.style.background = b.ok ? "#c9301c" : "#2450c4"; b.style.borderColor = "transparent"; b.style.color = "#fff"; }
+    },
+    // しつこい確認。最後だけ意味が逆
+    () => {
+      const last = () => ask("わかりました。\nでは、更新しますね？", [["はい", false], ["いいえ", true]]);
+      const two = () => ask("絶対に後悔しませんか？", [["はい", last], ["いいえ", false]]);
+      ask("本当に更新しませんか？", [["はい", two], ["いいえ", false]]);
+    },
+    // 長押ししないと断れない
+    () => {
+      const [, no] = ask("「いいえ」は3秒間の長押しに\n変わりました。", [["はい", false], ["いいえ", () => {}]]);
+      let from = 0;
+      const tick = () => {
+        if (!from) return;
+        const t = Date.now() - from;
+        if (t >= 3000) return win();
+        no.textContent = `あと${Math.ceil((3000 - t) / 1000)}秒`; later(tick, 100);
+      };
+      const down = () => { if (!from) { from = Date.now(); tick(); } }, up = () => { from = 0; no.textContent = "いいえ"; };
+      no.onpointerdown = down; no.onpointerup = no.onpointerleave = no.onpointercancel = no.onkeyup = no.onblur = up;
+      no.onkeydown = e => { if (e.key === " " || e.key === "Enter") down(); };
+      no.oncontextmenu = e => e.preventDefault();
+    },
+    // 右上の×は「はい」
+    () => {
+      normal();
+      const x = document.createElement("button");
+      x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "閉じて更新する"); x.onclick = () => lose();
+      row.append(x);
+    },
+    // 理由を聞かれる
+    () => { ask("更新しない理由を選んでください。\n理由がない方は更新します。", mix([["面倒", true], ["眠い", true], ["羊が好き", true], ["特にない", false], ["なんとなく", true], ["ない", false]]), "many"); },
+    // 「いいえ」の場所を覚える。ふせたあとに入れ替わる
+    lv => {
+      const bs = ask("「いいえ」の場所を覚えてください。", mix([["いいえ", true], ["はい", false], ["はい", false]]), "many");
+      const at = [0, 1, 2], w = bs[1].offsetLeft - bs[0].offsetLeft;
+      for (const b of bs) { b.disabled = true; b.classList.add("cup"); }
+      let left = calm ? 0 : Math.min(3 + lv, 8); // 動きを減らす設定では入れ替えない
+      const step = () => {
+        if (!left--) { $("msg").textContent = "「いいえ」はどれですか？"; for (const b of bs) b.disabled = false; return; }
+        const i = rnd(3), j = (i + 1 + rnd(2)) % 3; [at[i], at[j]] = [at[j], at[i]];
+        bs.forEach((b, k) => b.style.transform = `translateX(${(at[k] - k) * w}px)`);
+        later(step, 480);
+      };
+      later(() => { for (const b of bs) b.textContent = "？"; later(step, 400); }, 1500);
+    },
+    // 断った回数を聞かれる
+    () => { ask("ここまで何回断りましたか？\n間違えると更新します。", mix([[n + "回", true], [n + 1 + "回", false], [n - 1 + "回", false]]), "many"); },
+    // 画面がさかさま
+    () => { normal(); $("ask").className = "flip"; },
+    // 画面が鏡うつし
+    () => { normal(); $("ask").className = "mirror"; },
+    // ボタンがぼやける
+    () => { ask("画面がぼやけています。\n更新するとはっきり見えます。\n更新しますか？", mix([["はい", false], ["いいえ", true]]), "even").forEach(b => b.classList.add("blur")); },
+    // 「いいえ」が見えない
+    () => { const bs = ask("更新しますか？\n※「いいえ」は恥ずかしくて\n　隠れています", mix([["はい", false], ["いいえ", true]]), "even"); bs.find(b => b.ok).classList.add("ghost"); },
+    // 「いいえ」が落ちていく
+    () => { normal()[1].classList.add("fall"); },
+    // 「いいえ」が「はい」の前を行ったり来たりする
+    () => { normal()[1].classList.add("slide"); },
+    // 断るたびに「はい」が増える
+    lv => {
+      let left = Math.min(3 + lv, 6);
+      const more = () => {
+        if (!left--) return win();
+        $("msg").textContent = "「はい」を増やしました。\n更新しますか？";
+        for (let i = 0; i < 2; i++) { const c = document.createElement("button"); c.textContent = "はい"; c.onclick = yes.onclick; row.append(c); }
+        row.className = "many"; yes.className = "";
+        row.insertBefore(no, row.children[rnd(row.children.length)]);
+      };
+      const [yes, no] = normal(); no.ok = more;
+    },
+    // 最後まで待つと意味が変わる
+    () => {
+      const flip = rnd(2), [a, b] = ask("更新しますか？\nボタンの文字は\n最後まで読んでください。", [["はい、…", !!flip], ["いいえ、…", !flip]]);
+      for (const x of [a, b]) x.disabled = true;
+      later(() => { a.textContent = flip ? "はい、やめます" : "はい、します"; b.textContent = flip ? "いいえ、します" : "いいえ、やめます"; a.disabled = b.disabled = false; }, 1400);
+    },
+    // 何も押さないのが正解
+    () => {
+      ask("", [["はい", false], ["いいえ", false]]);
+      let s = 5;
+      const tick = () => { if (!s) return win(); $("msg").textContent = `あと${s--}秒、何も押さないでください。\n「いいえ」を押しても更新します。`; later(tick, 1000); };
+      tick();
+    },
+    // 合図の前に押すと負け
+    () => {
+      const [b] = ask("「今！」になったら押してください。\n早く押すと更新します。", [["まだ", false]], "go");
+      let t = 900;
+      for (const w of mix(["まだまだ", "居間", "いま？", "今じゃない", "いも"]).slice(0, 2 + rnd(3))) { later(() => b.textContent = w, t); t += 700 + rnd(600); }
+      later(() => { b.textContent = "今！"; b.ok = true; }, t);
+    },
+    // ちょうどの回数だけ押す
+    () => {
+      const k = 3 + rnd(5); let c = 0;
+      const [go, no] = ask(`「いいえ」をちょうど${k}回押してから\n「決定」を押してください。`, [["決定", false], ["いいえ", () => { c++; go.ok = c === k; no.textContent = c > k ? "押しすぎ" : "いいえ"; if (c > k) { c = 0; later(() => no.textContent = "いいえ（最初から）", 500); } }]]);
+    },
+    // 一文字ずつ順番に押す
+    () => {
+      let done = "";
+      const tap = b => {
+        if (!"いいえ".startsWith(done + b.textContent)) return lose();
+        done += b.textContent; b.disabled = true; b.style.opacity = .35;
+        if (done === "いいえ") win();
+      };
+      ask("「いいえ」の順番に押してください。\n間違えると更新します。", mix(["い", "い", "え", "は", "え", "ん"]).map(t => [t, tap]), "many");
+    },
+    // 質問のほうが入れ替わる
+    lv => {
+      const [a, b] = ask("更新しますか？", [["はい", false], ["いいえ", true]]);
+      const turn = () => { [a.ok, b.ok] = [b.ok, a.ok]; $("msg").textContent = a.ok ? "更新をやめますか？" : "更新しますか？"; later(turn, Math.max(1100, 2000 - lv * 120)); };
+      later(turn, 900);
+    },
+    // 左右の文字が逆
+    () => { ask("左側のボタンを押すと更新します。\n※書いてある文字は無視してください", [["右", false], ["左", true]], "even"); },
+    // 小さい注意書きが本物
+    () => {
+      ask("どちらを押しても更新します。", [["はい", false], ["いいえ", false], ["※更新しない方はこちら", true]]);
+      row.lastChild.className = "fine";
+    },
+    // 「いいえ」がずっと下にある
+    () => { ask("更新しますか？\n※「いいえ」はずっと下にあります", [["はい", false], ["いいえ", true]]); row.lastChild.className = "deep"; },
+    // 選択らんが「はい」だらけ
+    () => {
+      const [go] = ask("返事を選んで\n「決定」を押してください。", [["決定", false]]);
+      const w = mix(["はい（おすすめ）", "はい（人気）", "はい（羊が推薦）", "いいえす", "はい（いいえ味）", "いいえ", "いいえではない"]);
+      const s = field('<select class="wide" aria-label="返事"></select>');
+      for (const t of ["はい", ...w]) s.add(new Option(t, t));
+      s.onchange = () => go.ok = s.value === "いいえ";
+    },
+    // チェックを外しても、1回だけ勝手に戻る
+    () => {
+      const [go] = ask("全部のチェックを外してから\n「次へ」を押してください。", [["次へ", false]]);
+      const cs = ["念のため更新する", "やっぱり更新する", "更新する"].map(t => { const c = field('<input type="checkbox" checked><span></span>'); c.nextSibling.textContent = t; return c; });
+      let once = true;
+      const see = () => go.ok = cs.every(c => !c.checked);
+      for (const c of cs) c.onchange = () => { see(); if (go.ok && once) { once = false; go.ok = false; later(() => { pick(cs).checked = true; see(); }, 350); } };
+    },
+    // 綱引き。連打で勝つ
+    () => {
+      const [, no] = ask("", [["はい", false], ["いいえ", () => { v += 7; draw(); }]]);
+      let v = 50;
+      const draw = () => { if (v >= 100) return win(); const k = Math.max(0, Math.ceil(v / 10)); $("msg").textContent = `綱引きです。「いいえ」を連打！\nいいえ ${"■".repeat(k)}${"□".repeat(10 - k)} はい`; };
+      const pull = () => { v -= 2; if (v <= 0) return lose(); draw(); later(pull, 200); };
+      draw(); later(pull, 1200);
+    },
+    // 「いいえ」が迷子になる
+    () => {
+      const found = () => ask("「いいえ」が見つかりました。\n羊の下にいました。\n更新しますか？", mix([["はい", false], ["いいえ", true]]));
+      ask("エラー\n「いいえ」が見つかりません。", [["はいを使う", false], ["探す", () => { ask("探しています…", [["あきらめる", false]]); later(found, 1800); }]]);
+    },
+    // 文字がいちばん大きい「いいえ」だけ本物
+    () => { ask("文字がいちばん大きいボタンだけ\n本物の「いいえ」です。", mix([["いいえ", false], ["いいえ", false], ["いいえ", true]]), "many").forEach((b, i) => b.style.fontSize = b.ok ? "19px" : 14 + i + "px"); },
+    // 場所で決まる
+    () => { const k = rnd(3); ask(`${["左", "まんなか", "右"][k]}の「いいえ」だけ本物です。`, [0, 1, 2].map(i => ["いいえ", i === k]), "many"); },
+    // 1つだけちがう文字
+    () => { const [a, b] = pick([["いいえ", "いいぇ"], ["未", "末"], ["羊", "洋"], ["2027", "2O27"], ["ぬ", "め"], ["シ", "ツ"], ["ソ", "ン"], ["おせち", "おせさ"]]); ask("1つだけ違うボタンが本物です。\n間違えると更新します。", mix([[b, true], ...Array(8).fill([a, false])]), "many"); },
+    // 小さい順
+    () => order("小さい順に全部押してください。", mix([...Array(20).keys()]).slice(0, 6).sort((a, b) => a - b).map(String)),
+    // 大きい順
+    () => order("大きい順に全部押してください。", mix([...Array(60).keys()]).slice(0, 6).sort((a, b) => b - a).map(String)),
+    // しりとり
+    () => order("「ひつじ」に続けて\nしりとりの順に押してください。", pick([["じしゃく", "くま", "まり", "りす", "すいか", "からす"], ["じかん割", "りんご", "ごま", "まくら", "らくだ", "だるま"]])),
+    // 干支の順
+    () => { const e = [..."子丑寅卯辰巳午未申酉戌亥"], k = rnd(7); order(`干支の順に押してください。\n「${e[k]}」から始めます。`, e.slice(k, k + 6)); },
+    // 神経衰弱
+    () => {
+      let open = null, left = 3, miss = 7;
+      const bs = ask("同じ文字をめくって3組そろえてください。", mix(["餅", "餅", "羊", "羊", "凧", "凧"]).map(t => [t, b => {
+        if (b === open || b.done || lock) return;
+        b.textContent = b.face;
+        if (!open) { open = b; return; }
+        const a = open; open = null;
+        if (a.face === b.face) { a.done = b.done = true; a.disabled = b.disabled = true; if (!--left) win(); return; }
+        if (!--miss) return lose();
+        lock = true; $("msg").textContent = `同じ文字をめくってください。\nあと${miss}回間違えると更新します。`;
+        later(() => { a.textContent = b.textContent = "？"; lock = false; }, 700);
+      }]), "many");
+      let lock = false;
+      $("msg").textContent = "同じ文字をめくって\n3組そろえてください。";
+      for (const b of bs) { b.face = b.textContent; b.textContent = "？"; }
+    },
+    // 光っている時だけ断れる
+    lv => {
+      const [, no] = ask("「いいえ」は黄色く光っている時だけ\n効きます。", [["はい", false], ["いいえ", false]]);
+      const blink = () => { no.ok = !no.ok; no.style.background = no.ok ? "#f2c230" : ""; later(blink, no.ok ? Math.max(700, 1100 - lv * 60) : 900); };
+      later(blink, 900);
+    },
+    // まんなかで止める
+    lv => {
+      const [b] = ask("", [["止める", false]]);
+      let i = 0, d = 1;
+      const run = () => { $("msg").textContent = "■がまんなかの2マスにある時に\n止めてください。\n" + [...Array(10).keys()].map(k => k === i ? "■" : k === 4 || k === 5 ? "◇" : "・").join(""); b.ok = i === 4 || i === 5; i += d; if (i === 9 || !i) d = -d; later(run, Math.max(150, 260 - lv * 15)); };
+      run();
+    },
+    // じゃんけん。勝つとは限らない
+    () => {
+      const H = ["グー", "チョキ", "パー"], k = rnd(3), r = rnd(3); // r: 0あいこ 1負け 2勝ち
+      ask(`羊は「${H[k]}」を出します。\n${["あいこにする", "負ける", "勝つ"][r]}と断れます。`, H.map((t, i) => [t, i === (k + r) % 3]), "many");
+    },
+    // ちょうどの数にする
+    () => {
+      const goal = 10 + rnd(6); let v = 0;
+      const draw = () => $("msg").textContent = `ちょうど${goal}にしてください。\n超えると更新します。\n今は${v}です。`;
+      ask("", [2, 3, 5].map(k => ["＋" + k, () => { v += k; if (v > goal) return lose(); if (v === goal) return win(); draw(); }]), "many"); draw();
+    },
+    // ボタンの文字が消えている
+    () => { const k = rnd(2); ask(`文字のインクが切れました。\n「いいえ」は${k ? "右" : "左"}です。`, [["　", !k], ["　", !!k]], "even"); },
+    // 逆から書いてある
+    () => { ask("ボタンの文字が\n逆から書いてあります。\n更新しますか？", mix([["いは", false], ["えいい", true], ["いは", false]]), "many"); },
+    // 1文字ずつずれている
+    () => { ask("五十音で1つ後ろにずれています。\n「あ」は「い」と書いてあります。\n更新しますか？", mix([["ひう", false], ["ううお", true]]), "even"); },
+    // 文字を数える
+    () => { const w = mix(["いいえ", "はい", "いいね", "いえい", "ええ", "いか"]).slice(0, 4).join(""), c = [...w].filter(x => x === "い").length; ask(`「い」はいくつありますか？\n${w}\n間違えると更新します。`, mix([[c + "個", true], [c + 1 + "個", false], [c - 1 + "個", false]]), "many"); },
+    // いちばん小さい数
+    () => { const a = 1 + rnd(8); ask("いちばん小さい数を押してください。\n間違えると更新します。", mix([["0." + a, false], ["0.0" + (a + 1), true], [String(a), false]]), "many"); },
+    // ぴったりの目盛り
+    () => {
+      const goal = 11 + rnd(78), [go] = ask(`つまみをちょうど${goal}に合わせて\n「決定」を押してください。`, [["決定", false]]);
+      const r = field('<input class="wide" type="range" min="0" max="100" value="100" aria-label="目盛り"><span>100</span>');
+      r.oninput = () => { r.nextSibling.textContent = r.value; go.ok = +r.value === goal; };
+    },
+    // 今年を選ぶ
+    () => {
+      const [go] = ask("残りたい年を選んでください。\n2026年以外は更新します。", [["決定", false]]), s = field('<select class="wide" aria-label="年"></select>');
+      for (const y of [2027, ...mix([2062, 2025, 2029, 2028, 2206, 2026, 2620])]) s.add(new Option(y + "年", y));
+      s.onchange = () => go.ok = s.value === "2026";
+    },
+    // 羊だけにチェック
+    () => boxes("羊だけにチェックを入れて\n「次へ」を押してください。", mix([["ひつじ", true], ["やぎ", false], ["未", true], ["ひじき", false]]), false),
+    // 食べ物のチェックだけ外す
+    () => boxes("食べられない物のチェックだけ\n外してください。", mix([["おせち", true], ["門松", false], ["雑煮", true], ["凧", false]]), true),
+    // 「しない」のチェックが逆
+    () => boxes("内容を確かめて\n「次へ」を押してください。", [["更新しないのをやめる", false], ["更新しない", true]], null),
+    // 書き取り
+    () => type("「ひつじ」と3回続けて\n入力してください。", "ひつじひつじひつじ", "text"),
+    // 断った回数を入力
+    () => type("断った回数を数字で\n入力してください。", String(n), "numeric"),
+    // だんだん縮む
+    () => { const no = normal()[1]; no.style.transition = "transform 5s linear"; later(() => no.style.transform = "scale(.3)", 60); },
+    // だんだん消える
+    () => { const bs = ask("もうすぐボタンが見えなくなります。\n更新しますか？", mix([["はい", false], ["いいえ", true]]), "even"); for (const b of bs) b.style.transition = "opacity 1.6s"; later(() => { for (const b of bs) b.style.opacity = 0; }, 300); },
+    // 並びが変わり続ける
+    lv => {
+      const bs = ask("本物の「いいえ」は1つだけです。", mix([["いいえ", true], ["いえい", false], ["いいよ", false], ["はい", false], ["いいね", false], ["ええ", false]]), "many");
+      const go = () => { row.replaceChildren(...mix(bs)); later(go, Math.max(900, 1500 - lv * 80)); };
+      later(go, 900);
+    },
+    // ボタンが回る
+    () => { normal(); row.className = "spin"; },
+    // 画面がゆれる
+    () => { normal(); $("ask").className = "shake"; },
+    // 画面がとても小さい
+    () => { normal(); $("ask").className = "far"; },
+    // 停電
+    () => { ask("停電しました。\n更新すると明るくなります。", mix([["はい", false], ["いいえ", true]]), "even"); $("ask").className = "dark"; },
+    // いつもの場所が逆
+    () => { ask(pick(Q), [["いいえ", true], ["はい", false]], "even"); row.lastChild.className = "main"; },
+    // 「はい」の変装
+    () => { const k = rnd(2); ask(`${k ? "左" : "右"}のボタンは\n「はい」が変装しています。`, [["いいえ", !k], ["いいえ", !!k]], "even"); },
+    // うそつきの羊
+    () => { const k = rnd(2), liar = rnd(2), r = liar ? 1 - k : k; ask(`${liar ? "うそしか言わない" : "正直な"}羊が言いました。\n「${r ? "右" : "左"}を押すと断れるよ」`, [["左", !k], ["右", !!k]], "even"); },
+    // 「いいえ」が遅れて来る
+    () => { const [, no] = ask("「いいえ」は今、向かっています。\nしばらくお待ちください。", [["もう「はい」で", false], ["いいえ", true]]); no.hidden = true; later(() => no.hidden = false, 3500); },
+    // 出たり消えたり
+    lv => { const no = normal()[1]; const go = () => { no.style.visibility = no.style.visibility ? "" : "hidden"; later(go, no.style.visibility ? 900 : Math.max(650, 1000 - lv * 50)); }; later(go, 600); },
+    // もぐらたたき
+    lv => {
+      let hit = 0;
+      const bs = ask("「いいえ」を3回たたいてください。\n「はい」をたたくと更新します。", Array(9).fill(["　", b => {
+        if (b.textContent === "はい") return lose();
+        if (b.textContent === "いいえ") { b.textContent = "　"; if (++hit === 3) win(); }
+      }]), "many");
+      const pop = () => { for (const b of bs) b.textContent = "　"; const [a, b] = mix(bs); a.textContent = "いいえ"; b.textContent = "はい"; later(pop, Math.max(850, 1300 - lv * 70)); };
+      later(pop, 600);
+    },
+    // 逆の質問が3問続く
+    () => {
+      const qs = mix(TURN).slice(0, 3);
+      const go = i => { const [q, y] = qs[i], ok = i === 2 ? true : () => go(i + 1); ask(q, [["はい", y ? ok : false], ["いいえ", y ? false : ok]]); };
+      go(0);
+    },
+    // 「いいえ」が弱い
+    () => {
+      const w = ["いいえ", "いやです", "絶対いや", "断固いや"];
+      const go = i => ask(i ? "まだ弱いです。\nもっと強く断ってください。" : "2027年に更新しますか？", mix([[["はい", "はいはい", "絶対はい", "断固はい"][i], false], [w[i], i === 3 ? true : () => go(i + 1)]]));
+      go(0);
+    },
+    // 下から何番目
+    () => { const k = 2 + rnd(3); ask(`下から${k}番目だけ本物です。`, [0, 1, 2, 3, 4].map(i => ["いいえ", i === 5 - k]), "tate"); },
+    // 文字化け
+    () => { ask("文字化けしました。\n長いほうが「いいえ」です。", mix([["繝上う", false], ["繧､繧､繧ｨ", true]]), "even"); },
+    // 広告を3つ閉じる
+    () => {
+      const ad = mix(["羊の毛、今なら刈り放題！", "あなたの運勢、2027年で判明！", "餅が3倍のびる方法とは？", "寝正月の達人になる講座！", "午が選ぶ、引退後の過ごし方！"]);
+      const go = i => ask("広告\n" + ad[i], mix([["くわしく", false], ["閉じる", i === 2 ? true : () => go(i + 1)]]));
+      go(0);
+    },
+    // 押す順番がある
+    () => {
+      const [yes, no] = ask("「いいえ」を押したあとに\n「はい」も押すと断れます。\n逆だと更新します。", [["はい", false], ["いいえ", () => { yes.ok = true; no.disabled = true; }]]);
+    },
+    // うしろの羊を押す
+    () => {
+      ask("ボタンはどちらも「はい」です。\nうしろの羊を押すと断れます。", [["はい", false], ["いいえ", false]]); secret("羊を押す");
+      spot = e => !$("ask").contains(e.target) && [...document.querySelectorAll(".hop")].some(g => { const r = g.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
+    },
+    // はがきの一部を押す
+    () => {
+      const [t, q] = pick([["切手", ".stamp"], ["断った回数の枠", "#count"], ["お年玉くじの番号", ".kuji"]]);
+      ask(`ボタンはどちらも「はい」です。\n${t}を押すと\n断れます。`, [["はい", false], ["いいえ", false]]); secret(t + "を押す");
+      spot = e => $("ask").querySelector(q).contains(e.target);
+    },
+    // はがきを横に払う
+    () => {
+      ask("このはがきを横に払いのけると\n断れます。", [["受け取る", false]]); secret("払いのける");
+      const c = $("ask"); let x = null;
+      c.style.touchAction = "pan-y";
+      c.onpointerdown = e => { if (e.target.closest("button")) return; x = e.clientX; c.setPointerCapture(e.pointerId); };
+      c.onpointermove = e => { if (x !== null) c.style.transform = `translateX(${e.clientX - x}px) rotate(${(e.clientX - x) / 25}deg)`; };
+      c.onpointerup = c.onpointercancel = e => { if (x === null) return; const d = Math.abs(e.clientX - x); x = null; c.style.transform = ""; if (d > 90) win(); };
+    },
+    // 断った回数が消えたふり
+    () => { ask("断った回数が0に戻りました。\n更新すると元に戻せます。", mix([["元に戻す", false], ["気にしない", true]])); for (const i of $("count").children) i.textContent = ""; $("count").lastChild.textContent = "0"; },
+    // だるまさんがころんだ
+    lv => {
+      let hit = 0, sleep = true;
+      ask("", [["はい", false], ["いいえ", () => { if (!sleep) return lose(); if (++hit === 5) return win(); draw(); }]]);
+      const draw = () => $("msg").textContent = `羊が寝ている間に「いいえ」を5回。\n${sleep ? "ぐうぐう。寝ています" : "じーっ。見ています！"}\nあと${5 - hit}回`;
+      const turn = () => { sleep = !sleep; draw(); later(turn, sleep ? 1100 + rnd(900) : Math.max(700, 1100 - lv * 40)); };
+      draw(); later(turn, 1500);
+    },
+  ];
+  $("note").onclick = () => lose();
+  const move = deck(TRICKS), say = deck(SAY); // 動くだましと言葉のだましを半々で出す
+  const next = () => {
+    if (!n) return normal();
+    (rnd(2) ? move : say)()(Math.floor(n / 6));
+  };
+
+  // 引っかかったあとのロード画面
+  let skips = 0;
+  const brk = t => t.replace(/。(?=.)/g, "。\n"); // 文の切れ目で改行
+  const bar = (p, t) => { $("pct").textContent = p + "%"; $("fill").style.width = Math.max(0, Math.min(p, 100)) + "%"; $("step").textContent = brk(t); };
+  const play = (steps, i = 0) => {
+    if (i === steps.length) return finish();
+    bar(...steps[i]);
+    later(() => play(steps, i + 1), steps[i][0] >= 100 ? 1000 : 1500);
+  };
+  const text = deck(LOADS), trouble = deck(TROUBLES), end = deck(ENDS);
+  const load = k => [...Array.from({ length: k }, (_, i) => [Math.round(70 * (i + 1) / k) - rnd(6), text()]), ...trouble(), ...end()];
+  const lose = () => {
+    show("load"); skips = 0;
+    $("abort").textContent = "中止する";
+    play(seen ? [[20, "また来たんですか。急ぎますね"], [45, text()], [80, text()], [100, "完了！"]] : load(5));
+    seen = true;
+  };
+  $("abort").onclick = () => { $("abort").textContent = "中止を中止しました"; };
+  $("skip").onclick = () => {
+    timers.forEach(clearTimeout); timers = [];
+    if (skips++) return finish();
+    bar(1, "スキップの準備のため\n最初からやり直します");
+    later(() => play(load(2)), 1800);
+  };
+
+  const note = deck(NOTES);
+  const finish = () => {
+    show("done");
+    const three = new Set(); while (three.size < 3) three.add(note());
+    $("notes").replaceChildren(...[...three].map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
+    let best = n;
+    try { best = Math.max(n, +localStorage.getItem("iie") || 0); localStorage.setItem("iie", best); } catch {}
+    $("score").textContent = `「いいえ」${n}回`;
+    $("best").textContent = `最高記録は${best}回`;
+    $("copy").textContent = "結果をコピー";
+    lookup();
+  };
+
+  // 断り番付（ランキング）。つながらない時は番付だけ隠す
+  let turnNo = 0, memId = "";
+  const keep = (k, v) => { try { if (v !== undefined) localStorage.setItem(k, v); return localStorage.getItem(k) || ""; } catch { return ""; } };
+  const myId = () => keep("iie-id") || memId || (memId = Array.from({ length: 24 }, () => rnd(36).toString(36)).join(""), keep("iie-id", memId), memId);
+  const talkTo = async (url, opt) => {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
+    try { const r = await (await fetch(url, { ...opt, signal: stop.signal })).json(); if (!r.ok) throw Error("refused"); return r; }
+    finally { clearTimeout(t); }
+  };
+  const drawTop = r => {
+    $("top").replaceChildren(...r.top.map(p => {
+      const li = document.createElement("li");
+      li.className = p.me ? "me" : "";
+      for (const t of [p.rank + "位", p.me ? "あなた" : "", p.n + "回"]) { const e = document.createElement("span"); e.textContent = t; li.append(e); }
+      return li;
+    }));
+    $("banzuke").hidden = false;
+  };
+  // 終わったら自動でのせる。1回も断っていない時は見るだけ
+  const lookup = async () => {
+    const me = ++turnNo;
+    $("banzuke").hidden = $("rank").hidden = true;
+    if (!RANKING) return;
+    $("rank").hidden = false; $("rank").textContent = "番付を確認中";
+    try {
+      // Content-Type を付けない（文字として送る）と、スプレッドシート側がそのまま受け取れる
+      const r = await talkTo(RANKING, n ? { method: "POST", body: JSON.stringify({ id: myId(), n }) } : {});
+      if (me !== turnNo) return;
+      drawTop(r); $("banzuke").hidden = !r.total;
+      $("rank").textContent = `${r.total}人中 ${r.rank}位`; $("rank").hidden = !n;
+    } catch { if (me === turnNo) $("rank").hidden = true; }
+  };
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(`「いいえ」を${n}回押したけど2027年になった。あけおめ！`); $("copy").textContent = "コピーした"; }
+    catch { $("copy").textContent = "失敗しました"; }
+  };
+  $("again").onclick = () => { turnNo++; n = 0; next(); };
+  $("from").textContent = NAME && ` ${NAME}より`;
+  // お年玉くじ。1番違いで必ずはずれる
+  const kuji = 100000 + rnd(899998), cards = document.querySelectorAll(".kuji");
+  for (const c of cards) c.innerHTML = `<span>お年玉くじ</span><span>B2027組 ${kuji}</span>`;
+  cards[2].insertAdjacentHTML("beforeend", `<span>1等の番号</span><span>B2027組 ${kuji + 1}</span><span>おしい！1番違いです。</span>`);
+  // 自分の羊に差しかえる。絵が読めない時は元の羊のまま
+  if (HITSUJI.length) document.querySelectorAll(".hop").forEach((g, i) => {
+    const src = HITSUJI[i % HITSUJI.length], im = new Image();
+    im.onload = () => {
+      const e = document.createElementNS("http://www.w3.org/2000/svg", "image");
+      for (const [k, v] of Object.entries({ href: src, x: -60, y: -52, width: 120, height: 100, preserveAspectRatio: "xMidYMax meet" })) e.setAttribute(k, v);
+      g.replaceChildren(e);
+    };
+    im.src = src;
+  });
+  next();
+}
+</script>
+</body>
+</html>
