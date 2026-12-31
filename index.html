@@ -140,6 +140,16 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   #done h2{font:400 18px/1.5 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:14px 0 4px}
   #done ul{margin:0 0 16px;padding-left:1.3em}
   #score{white-space:nowrap;margin-left:-.4em!important;font:400 22px/1.3 "Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 4px}
+  @media (max-height:639px){
+    main:has(#done:not([hidden])){padding-top:8px;padding-bottom:8px}
+    #done{padding:12px 20px 14px;line-height:1.5}
+    #done .bun p{margin-bottom:5px}
+    #done .bun h1{font-size:31px}
+    #done h2{margin:6px 0 2px}
+    #done ul{margin-bottom:10px}
+    #done button{min-height:44px}
+    #done .kuji{margin:12px 0 0;padding-top:6px}
+  }
   </style>
   <section id="done" hidden>
     <div class="bun">
@@ -1102,6 +1112,13 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     later(() => play(load(2)), 1800);
   };
 
+  // 最後の画面を1画面に収める。詰めても入らない小さい画面では、全体を少し縮める
+  const fit = () => {
+    const c = $("done"); if (c.hidden) return;
+    c.style.zoom = 1;
+    for (let z = 1; z > .6 && c.getBoundingClientRect().height > innerHeight - 16; z -= .02) c.style.zoom = z;
+  };
+  addEventListener("resize", fit);
   const note = deck(NOTES);
   const finish = () => {
     show("done");
@@ -1112,7 +1129,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     $("score").textContent = `「いいえ」${n}回`;
     $("best").textContent = `最高記録は${best}回`;
     $("copy").textContent = "結果をコピー";
-    lookup();
+    lookup(); fit(); document.fonts?.ready.then(fit);
   };
 
   // 断り番付（ランキング）。つながらない時は番付だけ隠す
