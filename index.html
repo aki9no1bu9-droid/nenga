@@ -25,12 +25,12 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 <body>
 <style>
 #scene{position:fixed;inset:0;width:100%;height:100%}
-.dawn{opacity:0;transition:opacity 1.6s}
-.sun{transform:translateY(330px);transition:transform 2s cubic-bezier(.2,.8,.3,1)}
-.stars{transition:opacity 1.2s}
+.dawn{opacity:0;transition:opacity .8s}path.dawn{opacity:var(--k,0)}#sky{transition:fill .8s linear}
+.sun{transform:translateY(calc(290px - var(--k,0)*290px));transition:transform .8s linear}
+.stars{opacity:calc(1 - var(--k,0)*2.2);transition:opacity 1.2s}
 .awake{opacity:var(--open,0)}.asleep{opacity:var(--shut,1)}
 .new{--open:1;--shut:0}
-.new .dawn{opacity:1}.new .sun{transform:none}.new .stars{opacity:0}
+.new .dawn{opacity:1}.new .sun{transform:none;transition:transform 2s cubic-bezier(.2,.8,.3,1)}.new .stars{opacity:0}
 .new .hop{animation:hop .7s ease-in-out infinite alternate}
 .new .b{animation-delay:.25s}.new .c{animation-delay:.45s}
 @keyframes hop{to{transform:translateY(-16px)}}
@@ -50,7 +50,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
 @keyframes drop{from{transform:translateY(-120px)}}
 </style>
 <svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <rect width="400" height="800" fill="#17384a"/>
+  <rect id="sky" width="400" height="800" fill="#17384a"/>
   <path class="stars" d="M38 72l5 3M112 28l3-4M207 50l4 4M331 41l5-2M370 152l3 5M24 262l5-1M383 348l-4 4M63 521l3-5M296 497l5 2M181 468l4-3M250 420l2 5" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
   <rect class="dawn" width="400" height="800" fill="#f2c230"/>
   <path class="sun" d="M97 566C92 506 138 456 199 455C262 453 306 502 305 560C305 621 257 664 201 665C143 667 101 624 97 566Z" fill="#c9301c"/>
@@ -94,6 +94,39 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   #ask.mirror{transform:scaleX(-1)}
   #row .sr{position:absolute;width:1px;min-height:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);flex:none}
   #row .sr:focus-visible{clip-path:none;width:auto;height:auto;padding:8px;bottom:-14px;left:20px;z-index:5}
+  #row.arena{display:block;position:relative;overflow:hidden}
+  #row.arena>button:not(.sr){position:absolute;width:88px;min-height:46px;transform:translate(-50%,-50%);touch-action:manipulation}
+  #row.arena>button.lid{touch-action:none;cursor:grab;background:var(--paper)}
+  #row.arena>button.lid.main{background:var(--shu);width:110px;min-height:56px}
+  #row.arena>span{position:absolute;transform:translate(-50%,-50%);font-family:"Yusei Magic",sans-serif}
+  #row .balloon{border-radius:50%;min-height:62px;border-color:var(--shu);color:var(--shu)}
+  #row .roam{position:fixed;z-index:6;width:110px}
+  #row .post{position:absolute;right:4%;top:8%;width:42%;height:84%;background:var(--shu);color:#fff;border-top:12px solid var(--ink);text-align:center;padding-top:40px;font-family:"Yusei Magic",sans-serif}
+  #row .hand{position:absolute;left:calc(50% - 3px);top:14%;width:6px;height:36%;background:var(--shu);transform-origin:50% 100%}
+  #row .torch{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle 62px at var(--x) var(--y),transparent 60%,#0a0f12 100%)}
+  #row.five button{flex:0 0 calc((100% - 40px)/5);padding:2px}
+  #row.four button{flex:0 0 calc((100% - 30px)/4);padding:2px;font-size:22px}
+  #row.many .full{flex:0 0 100%}
+  #row.many button svg{display:block;width:100%;height:42px}
+  #row .amida{flex:0 0 100%;height:140px;margin:-10px 0 -6px}
+  #row .amida path{fill:none;stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+  #row .goals{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-family:"Yusei Magic",sans-serif}
+  #row .maze{flex:0 0 100%;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink)}
+  #row .maze span{height:38px;display:grid;place-items:center;border:1px solid #c9d0d2;font-size:14px}
+  #row .maze .hole{background:var(--shu);color:#fff}
+  #row .maze svg{width:100%;height:34px}
+  #row .cutup{flex:0 0 100%;position:relative;height:60px;overflow:hidden}
+  #row .cutup b{position:absolute;left:50%;margin-left:-60px;width:120px;font:400 40px/60px "Yusei Magic",sans-serif;text-align:center;clip-path:inset(0 0 50% 0)}
+  #row .cutup b+b{clip-path:inset(50% 0 0 0)}
+  #row .kami{flex:0 0 100%;width:100%;border:2px solid var(--ink);touch-action:none;cursor:crosshair}
+  #row .kami path{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+  #ask.half{transform:scale(.55)}
+  #ask.dim{filter:brightness(.3)}
+  #ask.fog{filter:blur(1.7px)}
+  #ask.sway{animation:sway 2.4s ease-in-out infinite alternate}
+  #ask.float{animation:float 5s ease-in-out infinite}
+  @keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+  @keyframes float{0%,100%{transform:none}25%{transform:translate(10px,60px)}50%{transform:translate(-8px,140px)}75%{transform:translate(8px,50px)}}
   #ask.far{transform:scale(.32)}
   #ask.dark{filter:brightness(.16)}
   #ask.shake{animation:shake .16s linear infinite alternate}
@@ -329,228 +362,123 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     ["おめでとうございます！\n全問クリアです！", "結果を見る", "まだ続ける"],
     ["断った回数が0に戻ります。\n続けますか？", "それは困る", "続ける"],
     ["アンケートの結果です。\n更新する 99％\n更新しない あなた", "多数派", "少数派"],
-    ["残り電池が1％です。\n2027年なら満タンです。", "充電する", "このまま"],
     ["「いいえ」は在庫切れです。", "はいで代用", "入荷を待つ"],
     ["「いいえ」は有料になりました。\n「はい」は無料です。", "無料にする", "有料にする"],
     ["あなたは羊ですか？\n羊の方は、すぐに更新します。", "メェ", "人間です"],
-    ["お疲れのようです。\n続きは2027年にしませんか？", "休む", "疲れてない"],
     ["不正な連打を見つけました。\n罰として更新します。", "謝る", "謝らない"],
-    ["前回「はい」と言いましたよね？", "言った", "言ってない"],
     ["管理者の羊が呼んでいます。\n更新について話があるそうです。", "会いに行く", "居留守"],
     ["あと1回断ると景品が出ます。\n今すぐもらいますか？", "今もらう", "いらない"],
-    ["2026年は本日で閉店です。\n出口は2027年側だけです。", "出口へ行く", "居座る"],
     ["友達が隣で「はい」を\n押そうとしています。", "見守る", "止める"],
-    ["ここまでの操作を保存しますか？\n※保存先は2027年です", "保存する", "保存しない"],
-    ["システムに問題があります。\n更新すると直る気がします。", "直す", "放っておく"],
     ["開発者からのお願いです。\nそろそろ押してください。", "しかたない", "知らない"],
     ["この質問は練習です。\n気軽に「はい」を押せます。", "練習する", "だまされない"],
     ["2026年は賞味期限切れです。\nにおいを確認しましたか？", "捨てる", "まだ食べる"],
-    ["更新すると\n身長が伸びるかもしれません。", "伸ばす", "このままで"],
-    ["あなたの席は\n2027年に用意してあります。", "座る", "立っている"],
-    ["みんな先に帰りました。\nあなたも来年へ帰りますか？", "帰る", "残る"],
     ["この画面は5秒前から\n2027年です。", "信じる", "信じない"],
     ["抽選で1名様だけ\n更新しなくてよくなります。", "応募しない", "応募する"],
-    ["「いいえ」の押しすぎで\nボタンがへこみました。", "弁償する", "知らんぷり"],
-    ["お母さんの声がします。\n「早く更新しなさい」", "はーい", "あとで"],
     ["今なら更新すると\n羊が1匹ついてきます。", "もらう", "間に合ってる"],
     ["2026年の電気を消しますね。", "消していい", "つけておく"],
-    ["更新はもう始まっています。\n止めますか？", "止めない", "止める"],
-    ["更新はまだ始まっていません。\n始めますか？", "始める", "始めない"],
     ["指が疲れたでしょう。\n羊が代わりに押します。", "任せる", "自分で押す"],
-    ["正直に言うと\n更新はすぐ終わります。", "それなら", "それでも嫌"],
-    ["2026年に忘れ物はありませんか？\nなければ出発します。", "ないです", "あります"],
     ["この先、右に曲がると\n2027年です。", "右に曲がる", "まっすぐ"],
     ["運転手さんが聞いています。\n「2027年まででいいですか？」", "お願いします", "降ります"],
-    ["お会計は2027年になります。", "払う", "払わない"],
-    ["2027年を温めますか？", "温める", "いりません"],
     ["レジ袋に\n2027年を入れておきますね。", "どうも", "出してください"],
-    ["ただいま無料で\n年を1つ増やせます。", "増やす", "増やさない"],
     ["あなたの代わりに\n友達が「はい」と答えました。", "それでいい", "取り消す"],
     ["多数決をします。\n羊3匹が更新に賛成です。", "従う", "従わない"],
     ["裁判の結果です。\n「更新の刑」に決まりました。", "受け入れる", "控訴する"],
-    ["宇宙から見ると\nもう2027年です。", "宇宙に行く", "地球にいる"],
-    ["占いの結果です。\n今日の運勢は「更新」。", "信じる", "占いは嫌い"],
     ["ラッキーボタンは\n赤いほうです。", "赤にする", "気にしない"],
     ["先生に言いますよ。", "ごめんなさい", "どうぞ"],
-    ["今やめると\nセーブデータが消えます。", "じゃあ更新", "消えていい"],
-    ["ヒント\n「はい」を押すと楽になります。", "楽になる", "楽しない"],
     ["次の電車は2027年行きです。", "乗る", "見送る"],
     ["終電です。\nこれを逃すと帰れません。", "乗る", "歩いて帰る"],
-    ["予約の確認です。\n「2027年、1名様」", "合っている", "頼んでない"],
-    ["お届け物です。\n中身は2027年です。", "受け取る", "受取拒否"],
-    ["はんこかサインをください。\n※更新の書類です", "サインする", "書かない"],
     ["録音しています。\n「はい」と言ってください。", "はい", "黙る"],
-    ["通信が不安定なので\n「はい」に聞こえました。", "合ってます", "違います"],
-    ["カメラに向かって\nうなずいてください。", "うなずく", "首を振る"],
     ["あなたの「いいえ」は\n照れかくしですね？", "ばれたか", "本気です"],
     ["押すなよ、絶対に押すなよ。\n※更新ボタンのことです", "押す", "押さない"],
     ["2026年のあなたより\n「もう休ませて」とのことです。", "休ませる", "働かせる"],
-    ["未来のあなたより\n「早く来い」とのことです。", "今行く", "行かない"],
     ["羊が1匹\n2027年へ逃げました。", "追いかける", "待っている"],
-    ["羊が道をふさいでいます。\n更新すると通れます。", "更新で通る", "回り道する"],
-    ["寒いですね。\n2027年は少し暖かいそうです。", "暖まる", "寒いままで"],
     ["こたつが2027年に\n置いてあります。", "入りに行く", "がまんする"],
-    ["おせちは2027年限定です。", "食べる", "食べない"],
-    ["お年玉は2027年にならないと\nもらえません。", "もらいに行く", "あきらめる"],
     ["年越しそばがのびます。\n早く年を越してください。", "越す", "のびてもいい"],
-    ["カウントダウンに遅れます。\n急ぎますか？", "急ぐ", "急がない"],
-    ["初日の出の席が\nあと1つです。", "予約する", "見ない"],
-    ["2027年の福袋、残り1個です。", "買う", "買わない"],
     ["深呼吸してください。\n吸って、吐いて、更新して。", "更新する", "吐くだけ"],
     ["目を閉じてください。\n開けたら2027年です。", "閉じる", "閉じない"],
     ["じっとしていてください。\n更新が通ります。", "じっとする", "よける"],
-    ["落とし物の2027年を\n預かっています。", "自分のです", "人違いです"],
-    ["会員限定のお知らせです。\n会員は自動で更新されます。", "会員です", "会員じゃない"],
-    ["年間契約の更新月です。", "継続する", "解約する"],
     ["解約するには理由が必要です。\n理由がなければ更新します。", "理由はない", "理由はある"],
-    ["お試し期間が終わりました。\n2027年を購入しますか？", "購入する", "返品する"],
-    ["この商品を見た人は\n2027年も買っています。", "一緒に買う", "買わない"],
     ["レビューをお願いします。\n星5で更新します。", "星5", "星1"],
-    ["ポイントが今日で切れます。\n2027年と交換できます。", "交換する", "切れていい"],
-    ["クーポンが使えます。\n更新が100％オフです。", "使う", "使わない"],
     ["アレルギーはありますか？\nなければ2027年を出します。", "ありません", "年がわり"],
-    ["苦手な年はありますか？\nなければ2027年にします。", "特にない", "2027年"],
-    ["おかわりはいかがですか？\n次は2027年です。", "おかわり", "ごちそうさま"],
     ["シェフのおすすめは\n2027年です。", "それにする", "水だけで"],
-    ["席が空きました。\n2027年へご案内します。", "ついて行く", "まだ待つ"],
     ["非常口はこちらです。\n※出ると2027年です", "出る", "出ない"],
     ["エレベーターが来ました。\n上は2027年です。", "上に行く", "下に行く"],
-    ["この扉は一方通行です。\n先に2027年があります。", "開ける", "閉めておく"],
-    ["落とし穴があります。\n落ちると2027年です。", "落ちる", "よける"],
     ["魔法のランプです。\n更新以外の願いは無理です。", "願う", "こすらない"],
     ["呪文を唱えると更新します。\n「コウシーン」", "唱える", "唱えない"],
     ["勇者よ、2027年を救ってくれ。", "引き受ける", "断る"],
-    ["レベルが足りません。\n更新すると上がります。", "上げる", "低いままで"],
-    ["宝箱があります。\n2027年のにおいがします。", "開ける", "そっとする"],
     ["ラスボスは2027年にいます。", "戦いに行く", "戦わない"],
     ["敵が「更新」を唱えた！", "受ける", "かわす"],
     ["コンティニューしますか？\n※続きは2027年です", "続きから", "しない"],
     ["ゲームは1日1時間です。\nそろそろ2027年へ。", "片づける", "もう少し"],
     ["宿題は終わりましたか？\nまだなら更新します。", "まだです", "終わりました"],
-    ["早寝しましょう。\n起きたら2027年です。", "寝る", "起きている"],
-    ["目覚ましを2027年に\nセットしました。", "そのまま", "解除する"],
     ["二度寝しますか？\n起きるのは2027年です。", "二度寝する", "今起きる"],
-    ["髪を切ったら\n2027年っぽくなります。", "切る", "伸ばす"],
     ["健康診断の結果です。\n2027年が不足しています。", "補給する", "異常なし"],
-    ["お薬です。\n飲むと2027年になります。", "飲む", "飲まない"],
     ["くしゃみをしましたね。\n「更新」と聞こえました。", "更新です", "くしゃみです"],
     ["電話です。\n「2027年ですが」", "出る", "切る"],
-    ["友達申請が届きました。\n2027年さんからです。", "承認する", "拒否する"],
     ["2027年さんが\n入力しています。", "返事を待つ", "ブロック"],
     ["既読がつきました。\n返事をしないと更新します。", "無視する", "返事をする"],
     ["この契約書には\nとても小さい字があります。", "読まずに同意", "読んで断る"],
-    ["ドミノを倒すと\n最後に更新が倒れます。", "倒す", "倒さない"],
-    ["風船が割れると更新します。", "割る", "割らない"],
   ];
   // クイズ。[質問, 正解, まちがい, まちがい]
   const QUIZ = [
     ["2027年の干支は？", "未", "午", "申"],
     ["2026年の干支は？", "午", "未", "巳"],
     ["未年の次は何年？", "申", "酉", "午"],
-    ["干支は全部でいくつ？", "12", "10", "13"],
     ["除夜の鐘はふつう何回？", "108回", "100回", "107回"],
     ["羊の鳴き声は？", "メェ", "モー", "ワン"],
-    ["1年でいちばん短い月は？", "2月", "1月", "12月"],
-    ["2027年は何日ある？", "365日", "366日", "364日"],
     ["28日がある月は、いくつ？", "12", "1", "11"],
     ["1kgの羊毛と1kgの鉄、\n重いのは？", "同じ", "鉄", "羊毛"],
-    ["富士山の高さは？", "3776m", "3667m", "3767m"],
     ["日本で2番目に高い山は？", "北岳", "富士山", "槍ヶ岳"],
     ["縁起のいい初夢です。\n一富士、二鷹、三は？", "なすび", "たこ", "もち"],
     ["春の七草でないのは？", "ききょう", "せり", "なずな"],
-    ["「羊」は何画？", "6画", "5画", "7画"],
     ["「未」は何画？", "5画", "4画", "6画"],
-    ["羊の足は何本？", "4本", "2本", "6本"],
     ["羊3匹の足は全部で何本？", "12本", "9本", "3本"],
-    ["五角形の角はいくつ？", "5つ", "4つ", "6つ"],
     ["羊を英語で言うと？", "sheep", "ship", "sleep"],
     ["羊が2匹。英語で言うと？", "sheep", "sheeps", "sheepes"],
-    ["子羊を英語で言うと？", "lamb", "ram", "lamp"],
-    ["数の子は何の卵？", "ニシン", "サケ", "タラ"],
     ["鏡餅の上にのせるのは？", "だいだい", "りんご", "もも"],
-    ["1時間は何秒？", "3600秒", "360秒", "6000秒"],
-    ["1日は何分？", "1440分", "1400分", "2400分"],
     ["元日は何月何日？", "1月1日", "1月3日", "12月31日"],
     ["大みそかの次の日は？", "元日", "節分", "大みそか"],
     ["3人が3個の餅を3分で食べます。\n100人が100個だと？", "3分", "100分", "33分"],
     ["餅とみかんで1100円。餅は\n1000円高い。みかんは？", "50円", "100円", "1000円"],
-    ["3を3つたすと？", "9", "6", "27"],
-    ["10÷0.5は？", "20", "5", "10.5"],
     ["1＋1×0は？", "1", "0", "2"],
-    ["8÷2×4は？", "16", "1", "4"],
     ["マラソンで2位の人を\n抜きました。今は何位？", "2位", "1位", "3位"],
     ["かけっこで最下位の人を\n後ろから抜けますか？", "抜けない", "抜ける", "たぶん"],
     ["電車が東へ走っています。\n煙はどちらへ？", "出ない", "東", "西"],
     ["パンはパンでも\n食べられないパンは？", "フライパン", "あんパン", "食パン"],
-    ["日本の都道府県の数は？", "47", "46", "48"],
     ["日本の「県」だけの数は？", "43", "47", "45"],
-    ["「いいえ」は何文字？", "3文字", "2文字", "4文字"],
     ["「はい」を逆から読むと？", "いは", "はい", "いいえ"],
     ["「しんぶんし」を\n逆から読むと？", "しんぶんし", "しんぶん", "んぶんし"],
     ["羊の胃はいくつ？", "4つ", "1つ", "2つ"],
-    ["ウールは何からできる？", "羊の毛", "羊の肉", "羊の夢"],
     ["ジンギスカンは何の肉？", "羊", "牛", "鳥"],
-    ["トランプは\nジョーカーなしで何枚？", "52枚", "54枚", "50枚"],
-    ["将棋の駒は全部で何枚？", "40枚", "20枚", "42枚"],
-    ["サイコロの1の裏は？", "6", "2", "5"],
     ["2027年の1月1日は何曜日？", "金曜日", "木曜日", "土曜日"],
   ];
   // 意味が逆の質問。[質問, 「はい」で断れるなら true]
   const TURN = [
     ["更新するのをやめますか？", true],
-    ["2026年に残りますか？", true],
     ["更新しない、\nということでいいですか？", true],
-    ["更新しない設定を解除しますか？", false],
     ["「いいえ」を取り消しますか？", false],
-    ["更新しなくてもいいですか？", true],
     ["更新しないのをやめますか？", false],
-    ["更新しないのをやめるのを\nやめますか？", true],
     ["2026年を終わらせますか？", false],
-    ["更新を断ることに賛成ですか？", true],
     ["更新を断ることに反対ですか？", false],
-    ["更新を見送りますか？", true],
     ["更新を見送るのをやめますか？", false],
-    ["2027年を後回しにしますか？", true],
     ["2027年を断る権利を捨てますか？", false],
-    ["更新しないでほしいですか？", true],
     ["更新しないと困りますか？", false],
-    ["更新しなくても困りませんか？", true],
     ["2026年とお別れしますか？", false],
-    ["2026年を延長しますか？", true],
     ["更新を中止しないで\nおきますか？", false],
-    ["更新を中止しても\nいいですか？", true],
     ["「はい」以外を選びたいですか？", true],
-    ["「いいえ」以外を選びたいですか？", false],
     ["2027年に行かずに\nすませますか？", true],
-    ["2027年に行かないと\n気がすみませんか？", false],
     ["断り続けますか？", true],
-    ["断り続けるのは終わりですか？", false],
     ["今の質問に「いいえ」と答えたら\n更新しますか？ と聞いたら\n「はい」で断れます。", true],
-    ["更新に反対する人に\n反対しますか？", false],
   ];
   // 外国語と方言。[質問, はい, いいえ]
   const LANG = [
-    ["Update to 2027?", "Yes", "No"],
     ["Auf 2027 aktualisieren?", "Ja", "Nein"],
-    ["Passer à 2027 ?", "Oui", "Non"],
-    ["¿Actualizar a 2027?", "Sí", "No"],
     ["2027년으로 업데이트할까요?", "네", "아니요"],
-    ["要更新到2027年吗？", "要", "不要"],
     ["2027年に更新いたすか？", "いたす", "いたさぬ"],
     ["2027年に更新せえへん？", "ええで", "あかん"],
     ["メェメェ、メェ？\n（訳：更新しますか？）", "メェ（はい）", "メェ（いいえ）"],
-    ["Aggiornare al 2027?", "Sì", "No"],
-    ["Atualizar para 2027?", "Sim", "Não"],
-    ["Bijwerken naar 2027?", "Ja", "Nee"],
-    ["Uppdatera till 2027?", "Ja", "Nej"],
-    ["Päivitetäänkö vuoteen 2027?", "Kyllä", "Ei"],
-    ["Обновить до 2027?", "Да", "Нет"],
-    ["2027'ye güncellensin mi?", "Evet", "Hayır"],
-    ["Zaktualizować do 2027?", "Tak", "Nie"],
     ["Ενημέρωση στο 2027;", "Ναι", "Όχι"],
-    ["Perbarui ke 2027?", "Ya", "Tidak"],
     ["Cập nhật lên 2027?", "Có", "Không"],
-    ["Frissítés 2027-re?", "Igen", "Nem"],
     ["Aktualizovat na 2027?", "Ano", "Ne"],
   ];
   // ▲ ここまで ▲
@@ -565,6 +493,25 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   // 全部出るまで同じものを出さない。次の周の最初に、直前と同じものも出さない
   const deck = a => { let d = [], last; return () => { if (!d.length) { d = mix(a); if (d.at(-1) === last) d.reverse(); } return last = d.pop(); }; };
   const later = (f, ms) => timers.push(setTimeout(f, ms));
+  // 1問ごとの制限時間。日が昇りきると更新する。断ると夜に戻る
+  let LIMIT = 15; // 秒
+  // 手間のかかる問題は時間を長くする
+  const SLOW = /^$|規約|20％以下|入力して|干支|しりとり|3組|順に|チェック|つまみ|残りたい年|内容を確かめ|向かっています|流れてくる|降ってきます|逃げました|懐中電灯|こすると|束を|並べて|ダイヤル|光る順番|動かします|ちょうど|ポスト|あみだ|合わせて|全部選んで|打って|飛ばして|餅つき|書き初め|広告|寝ている間|引き出し/;
+  const dawn = twisted => { used = 0; LIMIT = (SLOW.test($("msg").textContent) ? 30 : 15) * Math.max(2 / 3, 1 - n / 90) + (twisted ? 3 : 0); sky(); };
+  const SKY = [[0, 23, 56, 74], [.3, 52, 62, 108], [.55, 150, 84, 122], [.78, 232, 128, 92], [1, 242, 194, 48]]; // [どこまで進んだか, 赤, 緑, 青]
+  let used = 0, tick = performance.now();
+  const sky = () => {
+    const k = Math.min(1, used / LIMIT), i = Math.max(1, SKY.findIndex(c => c[0] >= k)), [a, b] = [SKY[i - 1], SKY[i]], p = (k - a[0]) / (b[0] - a[0]);
+    $("sky").style.fill = `rgb(${[1, 2, 3].map(j => Math.round(a[j] + (b[j] - a[j]) * p)).join()})`;
+    $("scene").style.setProperty("--k", k.toFixed(3));
+  };
+  setInterval(() => {
+    const now = performance.now(), d = Math.min(1, (now - tick) / 1000); tick = now;
+    if (!n || $("ask").hidden || document.hidden) return; // 最初の画面、ロード中、別のタブを見ている間は止める
+    used += d; sky();
+    if (used >= LIMIT) lose(true);
+  }, 250);
+
   // 断った回数を、はがきの郵便番号の枠に書く
   const drawCount = () => {
     $("count").innerHTML = [...String(n).padStart(7, " ")].map(c => `<i>${c}</i>`).join("");
@@ -581,7 +528,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   };
 
   // 画面を1枚出す。btns は [文字, 断ったことになるか]。関数を渡すと、押した時にそれを動かす
-  const ask = (msg, btns, cls = "") => {
+  const ask = (msg, btns, cls = "") => { row.style.height = "";
     show("ask"); shown = Date.now();
     $("msg").textContent = msg;
     row.className = cls; row.style.flexDirection = ""; row.replaceChildren();
@@ -633,10 +580,26 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   // キーボードの人のための、見えないボタン
   const secret = t => { const b = document.createElement("button"); b.className = "sr"; b.textContent = t; b.onclick = () => win(); row.append(b); };
 
+  // 動く場所を作る。put は中心の位置を%で決める
+  let single = false; // true なら組み合わせに使わない
+  const arena = (msg, btns, h) => { const bs = ask(msg, btns, "arena"); row.style.height = h + "px"; return bs; };
+  const put = (b, x, y) => { b.style.left = x + "%"; b.style.top = y + "%"; };
+  // ずっと動かす。動きを減らす設定の時は、最初の位置で止めておく
+  const glide = f => { const s = performance.now(), go = () => { f((performance.now() - s) / 1000); if (!calm) later(go, 16); }; go(); };
+  // 指で引きずる間はスクロールとみなさせない(直後のタップが捨てられるため)
+  $("ask").addEventListener("touchmove", e => { if (e.cancelable && (e.target.closest(".lid,.kami") || row.querySelector(".torch") || $("ask").style.touchAction)) e.preventDefault(); }, { passive: false });
+  // 引きずれるようにする。引きずったあとの「押した」は数えない
+  const drag = (b, end) => {
+    let x0, y0, dx = 0, dy = 0, bx = 0, by = 0, on = false;
+    b.onpointerdown = e => { on = true; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; b.setPointerCapture(e.pointerId); };
+    b.onpointermove = e => { if (!on) return; dx = e.clientX - x0; dy = e.clientY - y0; b.style.translate = `${bx + dx}px ${by + dy}px`; };
+    b.onpointerup = b.onpointercancel = () => { if (!on) return; on = false; if (Math.hypot(dx, dy) < 8) return; dead = true; if (end) end(dx, dy); else { bx += dx; by += dy; } };
+  };
+
   // 騙しの一覧。lv は5回断るごとに上がる
   const TRICKS = [
     // 逃げる。追いかけ続けるとつかまる
-    lv => {
+    lv => { single = true;
       const [yes, no] = normal();
       let left = Math.min(2 + lv, 7);
       no.style.cssText = "position:relative;z-index:5;transition:transform .18s";
@@ -655,7 +618,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       no.onpointerdown = () => { dead = left > 0; if (left > 0) run(); };
     },
     // うその年明け
-    () => {
+    () => { single = true;
       ask("あけましておめでとう！\n2027年になりました。", [["今年もよろしく", false], ["まだ2026年", true]]);
       body.classList.add("new");
     },
@@ -715,7 +678,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 羊クイズ
     () => { ask("本人確認です。\nうしろに羊は何匹いますか？\n間違えると更新します。", [["2匹", false], ["3匹", true], ["4匹", false]], "many"); },
     // にせの新着メッセージ
-    () => {
+    () => { single = true;
       normal();
       later(() => { $("note").lastChild.textContent = pick(MAILS); $("note").hidden = false; }, 500);
     },
@@ -754,7 +717,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       ask(`人間か確認します。\n間違えると更新します。\n${a} ＋ ${b} × ${c} ＝ ？`, mix([[v, true], [w, false], [v + 1 === w ? v + 2 : v + 1, false]]), "many");
     },
     // 文字と色が逆
-    () => {
+    () => { single = true;
       const [x, y] = ask("「赤」と書いてあるボタンを押すと\n更新します。", mix([["赤", false], ["青", true]]), "color");
       for (const b of [x, y]) { b.style.background = b.ok ? "#c9301c" : "#2450c4"; b.style.borderColor = "transparent"; b.style.color = "#fff"; }
     },
@@ -805,15 +768,15 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 断った回数を聞かれる
     () => { ask("ここまで何回断りましたか？\n間違えると更新します。", mix([[n + "回", true], [n + 1 + "回", false], [n - 1 + "回", false]]), "many"); },
     // 画面がさかさま
-    () => { normal(); $("ask").className = "flip"; },
+    () => { single = true; normal(); $("ask").className = "flip"; },
     // 画面が鏡うつし
-    () => { normal(); $("ask").className = "mirror"; },
+    () => { single = true; normal(); $("ask").className = "mirror"; },
     // ボタンがぼやける
-    () => { ask("画面がぼやけています。\n更新するとはっきり見えます。\n更新しますか？", mix([["はい", false], ["いいえ", true]]), "even").forEach(b => b.classList.add("blur")); },
+    () => { single = true; ask("画面がぼやけています。\n更新するとはっきり見えます。\n更新しますか？", mix([["はい", false], ["いいえ", true]]), "even").forEach(b => b.classList.add("blur")); },
     // 「いいえ」が見えない
-    () => { const bs = ask("更新しますか？\n※「いいえ」は恥ずかしくて\n　隠れています", mix([["はい", false], ["いいえ", true]]), "even"); bs.find(b => b.ok).classList.add("ghost"); },
+    () => { single = true; const bs = ask("更新しますか？\n※「いいえ」は恥ずかしくて\n　隠れています", mix([["はい", false], ["いいえ", true]]), "even"); bs.find(b => b.ok).classList.add("ghost"); },
     // 「いいえ」が落ちていく
-    () => { normal()[1].classList.add("fall"); },
+    () => { single = true; normal()[1].classList.add("fall"); },
     // 「いいえ」が「はい」の前を行ったり来たりする
     () => { normal()[1].classList.add("slide"); },
     // 断るたびに「はい」が増える
@@ -832,7 +795,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     () => {
       const flip = rnd(2), [a, b] = ask("更新しますか？\nボタンの文字は\n最後まで読んでください。", [["はい、…", !!flip], ["いいえ、…", !flip]]);
       for (const x of [a, b]) x.disabled = true;
-      later(() => { a.textContent = flip ? "はい、やめます" : "はい、します"; b.textContent = flip ? "いいえ、します" : "いいえ、やめます"; a.disabled = b.disabled = false; }, 1400);
+      later(() => { a.textContent = flip ? "はい、やめます" : "はい、します"; b.textContent = flip ? "いいえ、します" : "いいえ、中止"; a.disabled = b.disabled = false; }, 1400);
     },
     // 何も押さないのが正解
     () => {
@@ -870,14 +833,14 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       later(turn, 900);
     },
     // 左右の文字が逆
-    () => { ask("左側のボタンを押すと更新します。\n※書いてある文字は無視してください", [["右", false], ["左", true]], "even"); },
+    () => { single = true; ask("左側のボタンを押すと更新します。\n※書いてある文字は無視してください", [["右", false], ["左", true]], "even"); },
     // 小さい注意書きが本物
     () => {
       ask("どちらを押しても更新します。", [["はい", false], ["いいえ", false], ["※更新しない方はこちら", true]]);
       row.lastChild.className = "fine";
     },
     // 「いいえ」がずっと下にある
-    () => { ask("更新しますか？\n※「いいえ」はずっと下にあります", [["はい", false], ["いいえ", true]]); row.lastChild.className = "deep"; },
+    () => { single = true; ask("更新しますか？\n※「いいえ」はずっと下にあります", [["はい", false], ["いいえ", true]]); row.lastChild.className = "deep"; },
     // 選択らんが「はい」だらけ
     () => {
       const [go] = ask("返事を選んで\n「決定」を押してください。", [["決定", false]]);
@@ -910,7 +873,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // 文字がいちばん大きい「いいえ」だけ本物
     () => { ask("文字がいちばん大きいボタンだけ\n本物の「いいえ」です。", mix([["いいえ", false], ["いいえ", false], ["いいえ", true]]), "many").forEach((b, i) => b.style.fontSize = b.ok ? "19px" : 14 + i + "px"); },
     // 場所で決まる
-    () => { const k = rnd(3); ask(`${["左", "まんなか", "右"][k]}の「いいえ」だけ本物です。`, [0, 1, 2].map(i => ["いいえ", i === k]), "many"); },
+    () => { single = true; const k = rnd(3); ask(`${["左", "まんなか", "右"][k]}の「いいえ」だけ本物です。`, [0, 1, 2].map(i => ["いいえ", i === k]), "many"); },
     // 1つだけちがう文字
     () => { const [a, b] = pick([["いいえ", "いいぇ"], ["未", "末"], ["羊", "洋"], ["2027", "2O27"], ["ぬ", "め"], ["シ", "ツ"], ["ソ", "ン"], ["おせち", "おせさ"]]); ask("1つだけ違うボタンが本物です。\n間違えると更新します。", mix([[b, true], ...Array(8).fill([a, false])]), "many"); },
     // 小さい順
@@ -963,7 +926,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       ask("", [2, 3, 5].map(k => ["＋" + k, () => { v += k; if (v > goal) return lose(); if (v === goal) return win(); draw(); }]), "many"); draw();
     },
     // ボタンの文字が消えている
-    () => { const k = rnd(2); ask(`文字のインクが切れました。\n「いいえ」は${k ? "右" : "左"}です。`, [["　", !k], ["　", !!k]], "even"); },
+    () => { single = true; const k = rnd(2); ask(`文字のインクが切れました。\n「いいえ」は${k ? "右" : "左"}です。`, [["　", !k], ["　", !!k]], "even"); },
     // 逆から書いてある
     () => { ask("ボタンの文字が\n逆から書いてあります。\n更新しますか？", mix([["いは", false], ["えいい", true], ["いは", false]]), "many"); },
     // 1文字ずつずれている
@@ -997,7 +960,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     // だんだん縮む
     () => { const no = normal()[1]; no.style.transition = "transform 5s linear"; later(() => no.style.transform = "scale(.3)", 60); },
     // だんだん消える
-    () => { const bs = ask("もうすぐボタンが見えなくなります。\n更新しますか？", mix([["はい", false], ["いいえ", true]]), "even"); for (const b of bs) b.style.transition = "opacity 1.6s"; later(() => { for (const b of bs) b.style.opacity = 0; }, 300); },
+    () => { single = true; const bs = ask("もうすぐボタンが見えなくなります。\n更新しますか？", mix([["はい", false], ["いいえ", true]]), "even"); for (const b of bs) b.style.transition = "opacity 1.6s"; later(() => { for (const b of bs) b.style.opacity = 0; }, 300); },
     // 並びが変わり続ける
     lv => {
       const bs = ask("本物の「いいえ」は1つだけです。", mix([["いいえ", true], ["いえい", false], ["いいよ", false], ["はい", false], ["いいね", false], ["ええ", false]]), "many");
@@ -1005,19 +968,19 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       later(go, 900);
     },
     // ボタンが回る
-    () => { normal(); row.className = "spin"; },
+    () => { single = true; normal(); row.className = "spin"; },
     // 画面がゆれる
-    () => { normal(); $("ask").className = "shake"; },
+    () => { single = true; normal(); $("ask").className = "shake"; },
     // 画面がとても小さい
-    () => { normal(); $("ask").className = "far"; },
+    () => { single = true; normal(); $("ask").className = "far"; },
     // 停電
-    () => { ask("停電しました。\n更新すると明るくなります。", mix([["はい", false], ["いいえ", true]]), "even"); $("ask").className = "dark"; },
+    () => { single = true; ask("停電しました。\n更新すると明るくなります。", mix([["はい", false], ["いいえ", true]]), "even"); $("ask").className = "dark"; },
     // いつもの場所が逆
     () => { ask(pick(Q), [["いいえ", true], ["はい", false]], "even"); row.lastChild.className = "main"; },
     // 「はい」の変装
-    () => { const k = rnd(2); ask(`${k ? "左" : "右"}のボタンは\n「はい」が変装しています。`, [["いいえ", !k], ["いいえ", !!k]], "even"); },
+    () => { single = true; const k = rnd(2); ask(`${k ? "左" : "右"}のボタンは\n「はい」が変装しています。`, [["いいえ", !k], ["いいえ", !!k]], "even"); },
     // うそつきの羊
-    () => { const k = rnd(2), liar = rnd(2), r = liar ? 1 - k : k; ask(`${liar ? "うそしか言わない" : "正直な"}羊が言いました。\n「${r ? "右" : "左"}を押すと断れるよ」`, [["左", !k], ["右", !!k]], "even"); },
+    () => { single = true; const k = rnd(2), liar = rnd(2), r = liar ? 1 - k : k; ask(`${liar ? "うそしか言わない" : "正直な"}羊が言いました。\n「${r ? "右" : "左"}を押すと断れるよ」`, [["左", !k], ["右", !!k]], "even"); },
     // 「いいえ」が遅れて来る
     () => { const [, no] = ask("「いいえ」は今、向かっています。\nしばらくお待ちください。", [["もう「はい」で", false], ["いいえ", true]]); no.hidden = true; later(() => no.hidden = false, 3500); },
     // 出たり消えたり
@@ -1045,7 +1008,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       go(0);
     },
     // 下から何番目
-    () => { const k = 2 + rnd(3); ask(`下から${k}番目だけ本物です。`, [0, 1, 2, 3, 4].map(i => ["いいえ", i === 5 - k]), "tate"); },
+    () => { single = true; const k = 2 + rnd(3); ask(`下から${k}番目だけ本物です。`, [0, 1, 2, 3, 4].map(i => ["いいえ", i === 5 - k]), "tate"); },
     // 文字化け
     () => { ask("文字化けしました。\n長いほうが「いいえ」です。", mix([["繝上う", false], ["繧､繧､繧ｨ", true]]), "even"); },
     // 広告を3つ閉じる
@@ -1059,18 +1022,18 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       const [yes, no] = ask("「いいえ」を押したあとに\n「はい」も押すと断れます。\n逆だと更新します。", [["はい", false], ["いいえ", () => { yes.ok = true; no.disabled = true; }]]);
     },
     // うしろの羊を押す
-    () => {
+    () => { single = true;
       ask("ボタンはどちらも「はい」です。\nうしろの羊を押すと断れます。", [["はい", false], ["いいえ", false]]); secret("羊を押す");
       spot = e => !$("ask").contains(e.target) && [...document.querySelectorAll(".hop")].some(g => { const r = g.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
     },
     // はがきの一部を押す
-    () => {
+    () => { single = true;
       const [t, q] = pick([["切手", ".stamp"], ["断った回数の枠", "#count"], ["お年玉くじの番号", ".kuji"]]);
       ask(`ボタンはどちらも「はい」です。\n${t}を押すと\n断れます。`, [["はい", false], ["いいえ", false]]); secret(t + "を押す");
       spot = e => $("ask").querySelector(q).contains(e.target);
     },
     // はがきを横に払う
-    () => {
+    () => { single = true;
       ask("このはがきを横に払いのけると\n断れます。", [["受け取る", false]]); secret("払いのける");
       const c = $("ask"); let x = null;
       c.style.touchAction = "pan-y";
@@ -1088,12 +1051,203 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       const turn = () => { sleep = !sleep; draw(); later(turn, sleep ? 1100 + rnd(900) : Math.max(700, 1100 - lv * 40)); };
       draw(); later(turn, 1500);
     },
+    // 振り子
+    () => { const no = normal()[1]; no.style.transformOrigin = "50% -140px"; no.style.zIndex = 4; no.style.position = "relative"; glide(t => no.style.transform = `rotate(${Math.sin(t * 2.4) * 48}deg)`); },
+    // すれちがうエレベーター
+    () => { const [no, yes] = arena("「いいえ」のエレベーターに\n乗ってください。", [["いいえ", true], ["はい", false]], 210); glide(t => { const y = 50 + Math.cos(t * 1.7) * 38; put(no, 50, y); put(yes, 50, 100 - y); }); },
+    // 観覧車
+    lv => { const bs = arena("観覧車に「いいえ」が\n1つだけ乗っています。", mix([["いいえ", true], ["いえい", false], ["はい", false], ["いいよ", false], ["ええ", false], ["いいね", false]]), 250); glide(t => bs.forEach((b, i) => { const a = i * Math.PI / 3 + t * (.6 + lv * .05); put(b, 50 + Math.cos(a) * 35, 50 + Math.sin(a) * 39); })); },
+    // ベルトコンベア
+    lv => {
+      const bs = arena("流れてくる「いいえ」を\n取ってください。", mix([["いいえ", true], ["はい", false], ["いえい", false], ["はい", false], ["いいよ", false], ["ええ", false]]), 130);
+      glide(t => bs.forEach((b, i) => { const x = ((i >> 1) * 48 + t * (18 + lv)) % 144 - 20; put(b, i % 2 ? 100 - x : x, i % 2 ? 76 : 24); }));
+    },
+    // 空から降ってくる
+    lv => {
+      const bs = arena("「いいえ」が降ってきます。\n「はい」に当たらないように。", mix([["いいえ", true], ["はい", false], ["はい", false], ["はい", false], ["はい", false], ["はい", false]]), 240);
+      glide(t => bs.forEach((b, i) => put(b, 17 + i % 3 * 33, (i * 47 + t * (26 + i % 3 * 7 + lv)) % 130 - 12)));
+    },
+    // 風船
+    () => { const [no, yes] = arena("「いいえ」に風船をつけたら\n飛んでいきました。", [["いいえ", true], ["はい", false]], 230); no.classList.add("balloon"); glide(t => { put(no, 50 + Math.sin(t * 2) * 28, 120 - (t * 24 + 55) % 150); put(yes, 50, 88); }); },
+    // 引き出しの中を覚える
+    () => {
+      const bs = ask("引き出しのどれかに\n「いいえ」が入っています。\n「はい」は押さないで。", mix(["いいえ", "はい", "靴下", "みかん", "はい", "空っぽ"]).map(t => [t, b => {
+        if (b.textContent === "はい") return lose(); if (b.textContent === "いいえ") return win(); if (b.textContent !== "？") return;
+        b.textContent = b.face; later(() => b.textContent = "？", 1100);
+      }]), "many");
+      for (const b of bs) { b.face = b.textContent; b.textContent = "？"; }
+    },
+    // 懐中電灯
+    () => {
+      single = true;
+      const w = Array(11).fill(["はい", false]); w.splice(rnd(12), 0, ["いいえ", true]);
+      ask("真っ暗です。懐中電灯を動かして\n「いいえ」を探してください。", w, "many");
+      const d = document.createElement("div"), c = $("ask"); d.className = "torch"; row.append(d);
+      const aim = (x, y) => { const r = c.getBoundingClientRect(); d.style.setProperty("--x", x - r.left + "px"); d.style.setProperty("--y", y - r.top + "px"); };
+      c.onpointermove = c.onpointerdown = e => aim(e.clientX, e.clientY);
+      row.onfocusin = null; for (const b of row.querySelectorAll("button")) b.onfocus = () => { const r = b.getBoundingClientRect(); aim(r.x + r.width / 2, r.y + r.height / 2); };
+      const r = c.getBoundingClientRect(); aim(r.x + r.width / 2, r.y + 200);
+    },
+    // スクラッチ
+    () => {
+      const bs = ask("3回こすると文字が出ます。\n「いいえ」を出して押してください。", mix(["いいえ", "はい", "はい", "はい", "はい", "はい"]).map(t => [t, b => { if (b.left > 0) { b.left--; b.textContent = ["", "░░", "▒▒"][b.left] || b.face; return; } b.face === "いいえ" ? win() : lose(); }]), "many");
+      for (const b of bs) { b.face = b.textContent; b.left = 3; b.textContent = "▓▓"; }
+    },
+    // 「はい」をどかすと下にある
+    () => { single = true; const [no, yes] = arena("「はい」が「いいえ」の上に\n座っています。\n引きずってどかしてください。", [["いいえ", true], ["はい", false]], 150); put(no, 50, 50); put(yes, 50, 50); yes.classList.add("lid", "main"); drag(yes); },
+    // 紙の束をめくる
+    () => {
+      single = true;
+      const bs = arena("「はい」の束を1枚ずつ\n横に引っぱってください。\n一番下が「いいえ」です。", [["いいえ", true], ...Array(5).fill(["はい", false])], 170);
+      bs.forEach((b, i) => { b.classList.add("lid"); put(b, 50 + (i % 3 - 1) * 2, 50 - i * 2); if (i) drag(b, (dx, dy) => { if (Math.hypot(dx, dy) > 70) b.remove(); else b.style.translate = ""; }); });
+    },
+    // 影がない
+    () => { ask("影がないボタンだけ本物です。", mix([["いいえ", true], ["いいえ", false], ["いいえ", false], ["いいえ", false], ["いいえ", false], ["いいえ", false]]), "many").forEach(b => { if (!b.ok) b.style.boxShadow = "4px 4px 0 #8a9699"; }); },
+    // 時計の針
+    lv => {
+      const [b] = arena("針が「いいえ」を指した時に\n止めてください。", [["止める", false]], 220); put(b, 50, 50);
+      const k = rnd(4), at = [[50, 9], [86, 50], [50, 91], [14, 50]], h = document.createElement("div");
+      h.className = "hand"; row.prepend(h);
+      at.forEach((p, i) => { const s = document.createElement("span"); s.textContent = i === k ? "いいえ" : "はい"; s.style.left = p[0] + "%"; s.style.top = p[1] + "%"; row.append(s); });
+      let a = 0; const go = () => { a = (a + 2.6 + lv * .2) % 360; h.style.transform = `rotate(${a}deg)`; const d = Math.abs((a - k * 90 + 540) % 360 - 180); b.ok = d < 32; later(go, 30); }; go();
+    },
+    // ルーレット
+    lv => {
+      const ring = [0, 1, 2, 5, 8, 7, 6, 3], k = rnd(8), bs = ask("「いいえ」が黄色い時に\nまんなかを押してください。", Array(9).fill(["はい", false]), "many");
+      bs.forEach((b, i) => { b.disabled = i !== 4; }); bs[4].textContent = "止める"; bs[ring[k]].textContent = "いいえ";
+      let i = rnd(8); const go = () => { bs[ring[i]].style.background = ""; i = (i + 1) % 8; bs[ring[i]].style.background = "#f2c230"; bs[4].ok = i === k; later(go, Math.max(260, 380 - lv * 15)); }; go();
+    },
+    // 押した文字が右端へ行く
+    () => {
+      const goal = "いいえです"; let w; do w = mix(goal); while (w.join("") === goal);
+      ask("押した文字は右端へ動きます。\n「いいえです」と並べてください。", w.map(t => [t, b => { row.append(b); if (row.textContent === goal) win(); }]), "five");
+    },
+    // 3つのダイヤル
+    () => {
+      const K = [..."はいうえお"], go = ["決定", false];
+      const bs = ask("ダイヤルを「いいえ」に合わせて\n「決定」を押してください。", [..."はうお"].map(t => [t, b => { b.textContent = K[(K.indexOf(b.textContent) + 1) % 5]; bs[3].ok = bs.slice(0, 3).map(x => x.textContent).join("") === "いいえ"; }]).concat([go]), "many");
+      bs[3].className = "full main";
+    },
+    // ちらばった数字
+    () => { order("1から順に押してください。", ["1", "2", "3", "4", "5", "6"]); row.className = "arena"; row.style.height = "220px"; const at = mix([[17, 22], [50, 18], [83, 24], [20, 76], [52, 80], [82, 74]]); [...row.children].forEach((b, i) => { b.style.width = "62px"; glide(t => put(b, at[i][0] + Math.sin(t * 1.3 + i) * 5, at[i][1] + Math.cos(t * 1.1 + i * 2) * 5)); }); },
+    // 光った順をまねる
+    lv => {
+      const names = ["羊", "餅", "凧", "門松"], seq = Array.from({ length: Math.min(3 + (lv >> 1), 6) }, () => rnd(4)); let i = 0;
+      const bs = ask("光る順番を覚えてください。", names.map((t, k) => [t, () => { if (seq[i] !== k) return lose(); if (++i === seq.length) win(); else $("msg").textContent = `同じ順番で押してください。\nあと${seq.length - i}回`; }]), "even");
+      for (const b of bs) b.disabled = true;
+      seq.forEach((k, j) => { later(() => bs[k].style.background = "#f2c230", 700 + j * 750); later(() => bs[k].style.background = "", 1200 + j * 750); });
+      later(() => { for (const b of bs) b.disabled = false; $("msg").textContent = "同じ順番で押してください。"; }, 700 + seq.length * 750);
+    },
+    // 画面を横切っていく
+    () => { single = true; const [yes, no] = normal(); no.classList.add("roam"); $("msg").textContent = "「いいえ」が走って逃げました。\n2027年に更新しますか？"; glide(t => { const w = innerWidth + 120, x = calm ? innerWidth / 2 - 55 : (t * 130 + 60) % w - 110; no.style.left = x + "px"; no.style.top = innerHeight - 130 - Math.abs(Math.sin(t * 6)) * 26 + "px"; }); },
+    // ワープ
+    lv => {
+      single = true; const no = normal()[1]; $("msg").textContent = "「いいえ」がワープしています。\n2027年に更新しますか？"; no.classList.add("roam");
+      const go = () => { const r = $("ask").getBoundingClientRect(), top = Math.min(r.bottom + 8, innerHeight - 130); no.style.left = 8 + rnd(innerWidth - 126) + "px"; no.style.top = top + rnd(Math.max(1, innerHeight - 60 - top)) + "px"; later(go, Math.max(850, 1300 - lv * 50)); }; go();
+    },
+    // 押し合い
+    () => { const [a, b] = normal(); for (const x of [a, b]) { x.style.whiteSpace = "nowrap"; x.style.overflow = "hidden"; x.style.minWidth = 0; } glide(t => { const g = calm ? 1 : 1 - Math.sin(t * 2) * .97; a.style.flex = `${2 - g} 1 0`; b.style.flex = `${g} 1 0`; for (const [x, k] of [[a, 2 - g], [b, g]]) x.style.padding = x.style.borderWidth = k < .2 ? 0 : ""; }); },
+    // 開いたり閉じたりするとびら
+    () => { const no = normal()[1]; glide(t => { const k = calm ? 0 : Math.max(0, Math.min(50, 25 - Math.cos(t * 2.2) * 40)); no.style.clipPath = `inset(0 ${k}%)`; }); },
+    // ポストに入れる
+    () => {
+      single = true;
+      const [no, yes] = arena("年賀状を出しましょう。\n「いいえ」を引きずって\nポストに入れてください。", [["いいえ", () => {}], ["はい", false]], 170); secret("「いいえ」をポストに入れる");
+      const p = document.createElement("div"); p.className = "post"; p.textContent = "ポスト"; row.prepend(p); put(no, 24, 25); put(yes, 24, 75); no.classList.add("lid");
+      drag(no, () => { const a = no.getBoundingClientRect(), b = p.getBoundingClientRect(), x = a.x + a.width / 2, y = a.y + a.height / 2; if (x > b.left && x < b.right && y > b.top && y < b.bottom) win(); else no.style.translate = ""; });
+    },
+    // あみだくじ
+    () => {
+      const rungs = Array.from({ length: 6 }, () => rnd(2)), end = c => rungs.reduce((x, r) => x === r ? r + 1 : x === r + 1 ? r : x, c), k = rnd(3);
+      ask("あみだくじです。\n「いいえ」に着くのはどれですか？", ["あ", "い", "う"].map((t, i) => [t, end(i) === k]), "many");
+      const X = [50, 150, 250]; row.insertAdjacentHTML("beforeend", `<svg class="amida" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path d="${X.map(x => `M${x} 0V150`).join("")}${rungs.map((r, i) => `M${X[r]} ${20 + i * 22}H${X[r + 1]}`).join("")}"/></svg><div class="goals">${X.map((_, i) => `<span>${i === k ? "いいえ" : "はい"}</span>`).join("")}</div>`);
+    },
+    // 羊を動かす
+    () => {
+      const S = 5, hole = new Set(), goal = 24; let at = 0;
+      const open = () => { const seen = new Set([0]), q = [0]; while (q.length) { const p = q.pop(); for (const m of [-S, S, -1, 1]) { const to = step(p, m); if (to !== p && !hole.has(to) && !seen.has(to)) { seen.add(to); q.push(to); } } } return seen.has(goal); };
+      const step = (p, m) => (m === -1 && p % S === 0) || (m === 1 && p % S === S - 1) || p + m < 0 || p + m >= S * S ? p : p + m;
+      do { hole.clear(); while (hole.size < 8) { const h = 1 + rnd(23); hole.add(h); } } while (!open());
+      const move = m => () => { at = step(at, m); if (hole.has(at)) return lose(); if (at === goal) return win(); draw(); };
+      ask("羊を「いいえ」まで動かします。\n「はい」を踏むと更新します。", [["←", move(-1)], ["↑", move(-S)], ["↓", move(S)], ["→", move(1)]], "four");
+      const g = document.createElement("div"); g.className = "maze"; row.prepend(g);
+      const draw = () => { g.innerHTML = Array.from({ length: S * S }, (_, i) => i === at ? '<span><svg viewBox="-62 -36 124 86"><use href="#hitsuji"/></svg></span>' : `<span class="${hole.has(i) ? "hole" : ""}">${hole.has(i) ? "はい" : i === goal ? "いいえ" : ""}</span>`).join(""); };
+      g.holes = hole; draw();
+    },
+    // ちょうど5秒
+    () => {
+      let from = 0; const [b] = ask("「はじめ」を押してから\nちょうど5秒で止めてください。\n0.7秒までのずれは許します。", [["はじめ", () => {
+        if (!from) { from = Date.now(); b.textContent = "止める"; const go = () => { const s = (Date.now() - from) / 1000; $("msg").textContent = s < 2 ? `${s.toFixed(1)}秒\n5秒で止めてください。` : "？？？秒\n5秒で止めてください。"; later(go, 100); }; go(); }
+        else Math.abs(Date.now() - from - 5000) <= 700 ? win() : lose();
+      }]], "even");
+    },
+    // ためて離す
+    () => {
+      const [, no] = ask("", [["はい", false], ["いいえ", () => {}]]); let from = 0, v = 0;
+      const draw = () => { const k = Math.floor(v / 10); $("msg").textContent = "「いいえ」を押し続けて\n★のところで離してください。\n" + [...Array(10).keys()].map(i => i < k ? "■" : i === 6 || i === 7 ? "★" : "□").join(""); };
+      const go = () => { if (!from) return; v = (Date.now() - from) / 28; if (v >= 100) return lose(); draw(); later(go, 40); };
+      const down = () => { if (!from) { from = Date.now(); go(); } }, up = () => { if (!from) return; v = (Date.now() - from) / 28; from = 0; if (v >= 60 && v < 80) return win(); v = 0; draw(); };
+      no.onpointerdown = e => { if (e?.pointerId) no.setPointerCapture(e.pointerId); down(); }; no.onpointerup = no.onpointercancel = no.onkeyup = no.onblur = up; no.oncontextmenu = e => e.preventDefault();
+      no.onkeydown = e => { if (e.key === " " || e.key === "Enter") down(); }; draw();
+    },
+    // 「はい」が寄ってきて重なる
+    () => { const [yes, no] = normal(); yes.style.position = "relative"; yes.style.zIndex = 4; glide(t => yes.style.transform = `translateX(${calm ? 0 : (1 - Math.cos(t * 1.9)) / 2 * (no.offsetLeft - yes.offsetLeft)}px)`); },
+    // 羊に乗っている
+    () => { single = true; const no = normal()[1]; $("msg").textContent = "「いいえ」は羊に乗りました。\n2027年に更新しますか？"; no.classList.add("roam"); glide(t => { const r = document.querySelector(".hop.c use").getBoundingClientRect(); no.style.left = Math.min(r.x + r.width / 2 - 55, innerWidth - 116) + "px"; no.style.top = Math.min(r.y - 34, innerHeight - 60) - Math.abs(Math.sin(t * 4)) * 18 + "px"; }); },
+    // 切れ目を合わせる
+    () => {
+      const goal = 25 + rnd(60), [go] = ask("人間か確認します。\n上と下の文字を合わせて\n「決定」を押してください。", [["決定", false]]);
+      const r = field('<input class="wide" type="range" min="0" max="100" value="0" aria-label="下半分の位置">'), d = document.createElement("div");
+      d.className = "cutup"; d.innerHTML = "<b>いいえ</b><b>いいえ</b>"; row.prepend(d);
+      r.oninput = () => { const x = +r.value - goal; d.lastChild.style.transform = `translateX(${x * 1.4}px)`; go.ok = Math.abs(x) <= 2; }; r.goal = goal; r.oninput();
+    },
+    // 羊の画像認証
+    () => {
+      const k = 3 + rnd(2), other = mix(["やぎ", "わた", "くも", "もち", "まくら", "うどん", "ポメ"]);
+      const bs = ask("私はロボットではありません。\n羊のマスを全部選んで\n「決定」を押してください。", mix([...Array(k).fill("羊"), ...other.slice(0, 9 - k)]).map(t => [t, b => { b.on = !b.on; b.style.background = b.on ? "#f2c230" : ""; b.setAttribute("aria-pressed", b.on); bs[9].ok = bs.slice(0, 9).every(x => !!x.on === x.sheep); }]).concat([["決定", false]]), "many");
+      bs.forEach((b, i) => { if (i === 9) { b.className = "full main"; return; } b.sheep = b.textContent === "羊"; b.setAttribute("aria-pressed", false); if (b.sheep) b.innerHTML = `<svg viewBox="-62 -36 124 86" role="img" aria-label="羊" style="transform:scale(.8) rotate(${pick([0, 180, 25, -25])}deg)"><use href="#hitsuji"/></svg>`; });
+    },
+    // 羽根つき
+    lv => {
+      let hit = 0, y = 0, x = 50; const T = calm ? 3200 : Math.max(1500, 2300 - lv * 60);
+      const [b] = arena("羽根つきです。\n落ちる前に5回打ってください。", [["羽根", () => { if (++hit === 5) return win(); y = 0; x = 16 + rnd(68); $("msg").textContent = `羽根つきです。\nあと${5 - hit}回打ってください。`; }]], 230);
+      let old = Date.now(); const go = () => { const now = Date.now(); y += (now - old) / T; old = now; if (y >= 1) return lose(); put(b, x, 10 + y * 80); later(go, 16); }; put(b, 50, 10); later(() => { old = Date.now(); go(); }, 1200);
+    },
+    // 凧あげ
+    () => {
+      let a = 50, v = 0, left = 60; const [, up] = ask("", [["はい", false], ["糸を引く", () => { v = 4; }]]);
+      const draw = () => { const k = Math.max(0, Math.min(9, Math.floor(a / 10))); $("msg").textContent = `凧をあと${Math.ceil(left / 10)}秒飛ばしてください。\n×に触れると更新します。\n×${[...Array(10).keys()].map(i => i === k ? "◆" : "・").join("")}×`; };
+      const go = () => { v -= .75; a += v; if (a < 0 || a >= 100) return lose(); if (!--left) return win(); draw(); later(go, 100); }; draw(); later(go, 1500); up.height = () => a;
+    },
+    // 餅つき
+    () => {
+      let i = 0; const hit = k => () => { if (i % 2 !== k) return lose(); if (++i === 12) return win(); $("msg").textContent = `「つく」「返す」を交互に。\n間違えると更新します。\nあと${12 - i}回`; if (i === 5 || i === 9) row.append(row.firstChild); };
+      ask("餅つきです。\n「つく」「返す」を交互に12回。\n間違えると更新します。", [["つく", hit(0)], ["返す", hit(1)]], "even");
+    },
+    // 書き初め
+    () => {
+      single = true; ask("書き初めです。\n下の紙に、横に長く「一」と\n書いてください。", [["書かずに更新", false]]); secret("「一」と書く");
+      row.insertAdjacentHTML("afterbegin", '<svg class="kami" viewBox="0 0 280 150" role="img" aria-label="紙"><path/></svg>');
+      const s = row.firstChild, p = s.firstChild; let q = null;
+      const at = e => { const r = s.getBoundingClientRect(); return [(e.clientX - r.x) / r.width * 280, (e.clientY - r.y) / r.height * 150]; };
+      s.onpointerdown = e => { q = [at(e)]; s.setPointerCapture(e.pointerId); };
+      s.onpointermove = e => { if (q) { q.push(at(e)); p.setAttribute("d", "M" + q.map(a => a.map(Math.round).join(" ")).join("L")); } };
+      s.onpointerup = s.onpointercancel = () => { if (!q) return; const X = q.map(a => a[0]), Y = q.map(a => a[1]); q = null; if (Math.max(...X) - Math.min(...X) > 130 && Math.max(...Y) - Math.min(...Y) < 45) later(win, 350); else { $("msg").textContent = "「一」に見えません。\nもっと長く、まっすぐ\n書いてください。"; p.removeAttribute("d"); } };
+    },
   ];
   $("note").onclick = () => lose();
-  const move = deck(TRICKS), say = deck(SAY); // 動くだましと言葉のだましを半々で出す
+  const move = deck(TRICKS), say = deck(SAY); // 動くだまし3回に、言葉のだまし1回くらい
+  // 組み合わせ。今のだましに、画面のいたずらを重ねる
+  const TWISTS = ["flip", "mirror", "shake", "half", "dim", "sway", "float", "fog"];
+  const effect = deck(TWISTS);
+  const twist = (k = effect()) => $("ask").classList.add(k);
   const next = () => {
-    if (!n) return normal();
-    (rnd(2) ? move : say)()(Math.floor(n / 6));
+    if (!n) { normal(); return dawn(); }
+    single = false;
+    (rnd(4) ? move : say)()(Math.floor(n / 6));
+    const mixed = !single && rnd(100) < (n < 5 ? 0 : n < 15 ? 30 : n < 30 ? 50 : 65);
+    if (mixed) twist();
+    dawn(mixed);
   };
 
   // 引っかかったあとのロード画面
@@ -1107,10 +1261,11 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   };
   const text = deck(LOADS), trouble = deck(TROUBLES), end = deck(ENDS);
   const load = k => [...Array.from({ length: k }, (_, i) => [Math.round(70 * (i + 1) / k) - rnd(6), text()]), ...trouble(), ...end()];
-  const lose = () => {
+  const lose = up => {
     show("load"); skips = 0;
     $("abort").textContent = "中止する";
-    play(seen ? [[20, "また来たんですか。急ぎますね"], [45, text()], [80, text()], [100, "完了！"]] : load(5));
+    const s = seen ? [[20, "また来たんですか。急ぎますね"], [45, text()], [80, text()], [100, "完了！"]] : load(5);
+    play(up === true ? [[1, "日の出です。時間切れなので更新します"], ...s] : s);
     seen = true;
   };
   $("abort").onclick = () => { $("abort").textContent = "中止を中止"; };
