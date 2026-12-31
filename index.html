@@ -125,6 +125,16 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   #ask.fog{filter:blur(1.7px)}
   #ask.far{transform:scale(.32)}
   #ask.dark{filter:brightness(.16)}
+  #ask.katamuki{transform:rotate(-14deg) scale(.86)}
+  #ask.tsubure{transform:scaleY(.6)}
+  #ask.nega{filter:invert(1) hue-rotate(180deg)}
+  #row.arena>span{pointer-events:none;white-space:nowrap;line-height:1.2}
+  #row .yuki{position:absolute;inset:0;z-index:4;touch-action:none}
+  #row .michi,#row .sen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #row .michi path{fill:none;stroke:#f2c230;stroke-width:40;stroke-linecap:round;stroke-linejoin:round}
+  #row .sen path{fill:none;stroke:var(--shu);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  #row.panel{display:grid;grid-template-columns:repeat(2,72px);justify-content:center}
+  #row.panel button{height:66px;font-size:26px}
   #row.spin{animation:spin 5s linear infinite}
   #row.tate button{flex:0 0 100%;min-height:44px}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -177,6 +187,10 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     #row .tiny,#row .fine{font-size:10px}
   }
   @media (max-height:639px){
+    main:has(#ask:not([hidden])){padding-top:10px;padding-bottom:10px}
+    #ask{padding-top:14px;padding-bottom:14px}
+    #ask .top{margin-bottom:8px}
+    #ask .kuji{margin-top:14px}
     main:has(#done:not([hidden])){padding-top:8px;padding-bottom:8px}
     #done{padding:12px 20px 14px;line-height:1.5}
     #done .bun p{margin-bottom:5px}
@@ -493,7 +507,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   let LIMIT = 15; // 秒
   // 手間のかかる問題は時間を長くする
   const SLOW = /^$|規約|20％以下|入力して|干支|しりとり|3組|順に|チェック|つまみ|残りたい年|内容を確かめ|向かっています|流れてくる|降ってきます|逃げました|懐中電灯|こすると|束を|並べて|ダイヤル|光る順番|動かします|ちょうど|ポスト|あみだ|合わせて|全部選んで|打って|飛ばして|餅つき|書き初め|広告|寝ている間|引き出し/;
-  const dawn = twisted => { used = 0; LIMIT = (SLOW.test($("msg").textContent) ? 30 : 15) * Math.max(2 / 3, 1 - n / 90) + (twisted ? 3 : 0); sky(); };
+  const dawn = (twisted = 0) => { used = 0; LIMIT = (slow || SLOW.test($("msg").textContent) ? 30 : 15) * Math.max(2 / 3, 1 - n / 90) + twisted * 3; sky(); };
   const SKY = [[0, 23, 56, 74], [.3, 52, 62, 108], [.55, 150, 84, 122], [.78, 232, 128, 92], [1, 242, 194, 48]]; // [どこまで進んだか, 赤, 緑, 青]
   let used = 0, tick = performance.now();
   const sky = () => {
@@ -516,7 +530,8 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   const moved = () => shown = Date.now(); // だましの途中で並びや意味が変わった時に呼ぶ
   let spot = null; // ボタン以外の場所を押すだまし。(イベント) => 当たりなら true
   addEventListener("click", e => { if (spot && !early(e) && spot(e)) win(); });
-  const show = id => {
+  let men = 0; // 画面が変わるたびに増える
+  const show = id => { men++; row.onpointerdown = row.onpointermove = row.onpointerup = row.onpointercancel = null;
     spot = null; $("ask").onpointerdown = $("ask").onpointermove = $("ask").onpointerup = $("ask").onpointercancel = null; $("ask").style.cssText = "";
     timers.forEach(clearTimeout); timers = [];
     for (const s of ["ask", "load", "done"]) $(s).hidden = s !== id;
@@ -526,7 +541,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   };
 
   // 画面を1枚出す。btns は [文字, 断ったことになるか]。関数を渡すと、押した時にそれを動かす
-  const ask = (msg, btns, cls = "") => { row.style.height = "";
+  const ask = (msg, btns, cls = "") => { row.style.height = row.style.touchAction = "";
     show("ask"); shown = Date.now();
     $("msg").textContent = msg;
     row.className = cls; row.style.flexDirection = ""; row.replaceChildren();
@@ -545,7 +560,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   };
   const normal = () => ask(n ? pick(Q) : "お使いの「2026年」の\nサポートは終了しました。\n2027年に更新しますか？", [["はい", false], ["いいえ", true]]);
 
-  const win = () => { n++; next(); };
+  const win = () => { if ($("ask").hidden) return; n++; next(); };
   // ボタンの上に入力欄などを足す
   const field = html => { const l = document.createElement("label"); l.innerHTML = html; row.prepend(l); return l.firstElementChild; };
   // 言葉のだまし
@@ -579,13 +594,14 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
   const secret = t => { const b = document.createElement("button"); b.className = "sr"; b.textContent = t; b.onclick = () => win(); row.append(b); };
 
   // 動く場所を作る。put は中心の位置を%で決める
+  let slow = false; // true なら制限時間を長くする
   let single = false; // true なら組み合わせに使わない
   const arena = (msg, btns, h) => { const bs = ask(msg, btns, "arena"); row.style.height = h + "px"; return bs; };
   const put = (b, x, y) => { b.style.left = x + "%"; b.style.top = y + "%"; };
   // ずっと動かす。動きを減らす設定の時は、最初の位置で止めておく
   const glide = f => { const s = performance.now(), go = () => { f((performance.now() - s) / 1000); if (!calm) later(go, 16); }; go(); };
   // 指で引きずる間はスクロールとみなさせない(直後のタップが捨てられるため)
-  $("ask").addEventListener("touchmove", e => { if (e.cancelable && (e.target.closest(".lid,.kami") || row.querySelector(".torch") || $("ask").style.touchAction)) e.preventDefault(); }, { passive: false });
+  $("ask").addEventListener("touchmove", e => { if (e.cancelable && (e.target.closest(".lid,.kami") || row.querySelector(".torch") || $("ask").style.touchAction || row.style.touchAction)) e.preventDefault(); }, { passive: false });
   // 引きずれるようにする。引きずったあとの「押した」は数えない
   const drag = (b, end) => {
     let x0, y0, dx = 0, dy = 0, bx = 0, by = 0, on = false;
@@ -594,7 +610,22 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     b.onpointerup = b.onpointercancel = () => { if (!on) return; on = false; if (Math.hypot(dx, dy) < 8) return; dead = true; if (end) end(dx, dy); else { bx += dx; by += dy; } };
   };
 
-  // 騙しの一覧。lv は5回断るごとに上がる
+  // 絵や印を置く。x, y は中心の位置(%)
+  const mono = (html, x, y, css = "") => { const s = document.createElement("span"); s.innerHTML = html; s.style.cssText = css; put(s, x, y); row.append(s); return s; };
+  const sheep = w => `<svg viewBox="-62 -36 124 86" width="${w}" aria-hidden="true" style="display:block"><use href="#hitsuji"/></svg>`;
+  const daruma = w => `<svg viewBox="-50 -50 100 100" width="${w}" aria-hidden="true" style="display:block"><path d="M0-46Q44-44 44 4Q42 46 0 46T-44 4Q-44-44 0-46Z" fill="#c9301c" stroke="#1c2427" stroke-width="4"/><path d="M0-28Q30-28 28-6Q24 14 0 14T-28-6Q-30-28 0-28Z" fill="#fff"/><circle cx="-11" cy="-8" r="6"/><circle cx="11" cy="-8" r="6"/><path d="M-9 5Q0 0 9 5" stroke="#1c2427" stroke-width="3" fill="none"/></svg>`;
+  // 遊びのための動き。次の画面に変わったら止まる。動かないと遊べないので、動きを減らす設定でも動かす
+  const loop = f => { const me = men, s = performance.now(); let old = s; const go = () => { const now = performance.now(), d = Math.min(.1, (now - old) / 1000); old = now; f(d, (now - s) / 1000); if (me === men) later(go, 16); }; later(go, 16); };
+  // 動く場所の中で指を追う。f(x%, y%, 押した瞬間か)
+  const yubi = (f, end) => {
+    let on = false; const at = e => { const r = row.getBoundingClientRect(); return [(e.clientX - r.x) / r.width * 100, (e.clientY - r.y) / r.height * 100]; };
+    row.style.touchAction = "none";
+    row.onpointerdown = e => { if (e.target.closest("button")) return; on = true; row.setPointerCapture(e.pointerId); f(...at(e), true); };
+    row.onpointermove = e => { if (on) f(...at(e), false); };
+    row.onpointerup = row.onpointercancel = () => { if (on) { on = false; end?.(); } };
+  };
+
+  // 騙しの一覧。lv は6回断るごとに上がる
   const TRICKS = [
     // 逃げる。追いかけ続けるとつかまる
     lv => { single = true;
@@ -1230,21 +1261,351 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       s.onpointermove = e => { if (q) { q.push(at(e)); p.setAttribute("d", "M" + q.map(a => a.map(Math.round).join(" ")).join("L")); } };
       s.onpointerup = s.onpointercancel = () => { if (!q) return; const X = q.map(a => a[0]), Y = q.map(a => a[1]); q = null; if (Math.max(...X) - Math.min(...X) > 130 && Math.max(...Y) - Math.min(...Y) < 45) later(win, 350); else { $("msg").textContent = "「一」に見えません。\nもっと長く、まっすぐ\n書いてください。"; p.removeAttribute("d"); } };
     },
+    // 羊の徒競走
+    () => { slow = true;
+      const k = rnd(3), bs = arena("羊の徒競走です。\nどの羊が1着になるか\n見ていてください。", [0, 1, 2].map(i => [i + 1 + "番", i === k]), 170);
+      const S = bs.map((b, i) => { b.hidden = true; return mono(sheep(44), 8, 18 + i * 32); }), num = bs.map((b, i) => mono(i + 1, 3, 18 + i * 32));
+      const T = bs.map((b, i) => i === k ? 3 : 3.35 + rnd(5) / 10), p = bs.map(() => 1 + rnd(9) / 10); let done = false;
+      loop((d, t) => {
+        if (done) return;
+        S.forEach((s, i) => put(s, 14 + 78 * Math.min(1, (t / T[i]) ** p[i]), 18 + i * 32 - Math.abs(Math.sin(t * 9 + i)) * 4));
+        if (t > 4.2) { done = true; for (const s of [...S, ...num]) s.remove(); $("msg").textContent = "1着だったのは\n何番の羊ですか？"; bs.forEach((b, i) => { b.hidden = false; b.style.width = "72px"; put(b, 18 + i * 32, 50); }); moved(); }
+      });
+    },
+    // かるた取り
+    lv => { slow = true;
+      const L = mix([..."いろはにほへとちりぬるを"]).slice(0, 9); let i = 0, limit = 0; const Q = mix(L).slice(0, 3);
+      const bs = ask("", L.map(t => [t, false]), "many");
+      const read = () => { for (const b of bs) b.ok = b.textContent === Q[i] ? got : false; $("msg").textContent = `かるた取りです。\n「${Q[i]}」の札を取ってください。\nのろいと羊に取られます。`; limit = performance.now() + Math.max(3200, 5200 - lv * 150); };
+      const got = b => { b.disabled = true; b.style.opacity = .25; if (++i === 3) return win(); moved(); read(); };
+      read(); loop(() => { if (performance.now() > limit) lose(); });
+    },
+    // だるま落とし
+    () => {
+      const L = mix(["はい", "はい", "はい", "いいえ", "いいえ"]); let left = 3;
+      const bs = arena("だるま落としです。\n「はい」の段だけたたいて\n抜いてください。", L.map(t => [t, b => { if (t === "いいえ") return lose(); b.remove(); bs.splice(bs.indexOf(b), 1); if (!--left) return win(); moved(); draw(); }]), 200);
+      const d = mono(daruma(46), 50, 0, "transition:top .15s");
+      const draw = () => { bs.forEach((b, i) => { b.style.cssText = "width:120px;min-height:30px;height:30px;transition:top .15s"; put(b, 50, 91 - i * 15); }); put(d, 50, 94 - bs.length * 15 - 7); };
+      draw();
+    },
+    // 独楽を回す
+    () => { single = slow = true;
+      arena("独楽のまわりを指でぐるぐる\n3周なぞってください。", [["回さない", false]], 200).forEach(b => put(b, 50, 88)); secret("独楽を回す");
+      const k = mono('<svg viewBox="-50 -50 100 100" width="110"><circle r="46" fill="#c9301c" stroke="#1c2427" stroke-width="3"/><circle r="28" fill="#f2c230"/><circle r="12" fill="#fff"/><path d="M0-46V-12" stroke="#1c2427" stroke-width="5"/></svg>', 50, 38, "transform-origin:0 0");
+      let a = null, sum = 0;
+      yubi((x, y, first) => {
+        const w = row.clientWidth, h = row.clientHeight, b = Math.atan2((y - 38) * h, (x - 50) * w);
+        if (!first && a !== null) { let d = b - a; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; sum += d; k.style.rotate = sum * 57.3 + "deg"; $("msg").textContent = `独楽のまわりを指でぐるぐる\n3周なぞってください。\nいま${Math.floor(Math.abs(sum) / 6.283)}周`; if (Math.abs(sum) > 18.85) return win(); }
+        a = b;
+      });
+    },
+    // 福笑い
+    () => { single = slow = true;
+      const P = [["目", 30], ["鼻", 52], ["口", 74]]; let left = 3;
+      const bs = arena("福笑いです。\n目と鼻と口を引きずって\n顔にのせてください。", P.map(([t]) => [t, () => {}]), 200); secret("福笑いを完成させる");
+      const face = mono('<svg viewBox="-50 -50 100 100" width="170"><path d="M-40-6Q-42-46 0-46T40-6Q44 44 0 46T-40-6Z" fill="#fff" stroke="#1c2427" stroke-width="2"/><path d="M-41-10Q-30-44 0-45T41-10Q20-34 0-34T-41-10Z" fill="#1c2427"/></svg>', 66, 50); row.prepend(face);
+      const y0 = mix([18, 50, 82]);
+      bs.forEach((b, i) => { b.classList.add("lid"); b.style.width = "48px"; put(b, 12, y0[i]); b.saki = mono("", 66, P[i][1], "width:44px;height:34px;border:2px dashed #8a9699");
+        drag(b, () => { const p = b.getBoundingClientRect(), q = b.saki.getBoundingClientRect(); b.style.translate = ""; if (Math.hypot(p.x + p.width / 2 - q.x - q.width / 2, p.y + p.height / 2 - q.y - q.height / 2) > 26) return; put(b, 66, P[i][1]); b.style.border = "0"; b.style.background = "none"; b.style.pointerEvents = "none"; b.done = true; b.saki.remove(); if (!--left) later(win, 400); }); });
+    },
+    // はがきの仕分け
+    () => { slow = true;
+      let left = 8, now, rev = false;
+      const go = side => () => { if ((now === "はい") !== (side === (rev ? 1 : 0))) return lose(); if (!--left) return win(); if (left === 4) { rev = true; moved(); } draw(); };
+      const draw = () => { now = pick(["はい", "いいえ"]); $("msg").textContent = `仕分けです。あと${left}枚\n「はい」は${rev ? "右、「いいえ」は左" : "左、「いいえ」は右"}\n【 ${now} 】`; };
+      ask("", [["左へ", go(0)], ["右へ", go(1)]], "even").forEach(b => b.style.flex = "1 1 0"); draw();
+    },
+    // 鏡餅を積む
+    lv => { slow = true;
+      const W = [38, 28, 12], tol = [17, 14, 12]; let i = 0, x = 50, t0 = 0;
+      const [b] = arena("鏡餅を積みます。\nまんなかに来たら\n置いてください。", [["置く", () => { if (Math.abs(x - 50) > tol[i]) return lose(); put(m, x, y()); if (++i === 3) return win(); make(); }]], 200); put(b, 50, 88);
+      mono("", 50, 71, "width:52%;height:8px;background:#c9301c");
+      const y = () => [60, 44, 31][i]; let m;
+      const make = () => { m = mono("", 50, y(), `width:${W[i]}%;height:${[34, 28, 26][i]}px;border:2px solid #1c2427;border-radius:50%;background:${i === 2 ? "#f08a24" : "#fff"}`); t0 = rnd(6); };
+      b.zure = () => Math.abs(x - 50); make(); loop((d, t) => { x = 50 + Math.sin(t * (1.5 + i * .15 + lv * .03) + t0) * 38; put(m, x, y()); });
+    },
+    // すごろく
+    () => { slow = true;
+      const G = 11, hole = new Set(); let at = 0, last = 0;
+      const ok = (p, l, seen = new Set()) => { if (p === G) return true; const k = p + "," + l; if (seen.has(k)) return false; seen.add(k); return [1, 2, 3].some(m => m !== l && p + m <= G && !hole.has(p + m) && ok(p + m, m, seen)); };
+      do { hole.clear(); while (hole.size < 5) hole.add(1 + rnd(10)); } while (!ok(0, 0));
+      const bs = ask("すごろくです。\n「はい」に止まると更新します。\n同じ目は続けて出せません。", [1, 2, 3].map(m => [m + "進む", () => { at += m; last = m; if (hole.has(at)) return lose(); if (at === G) return win(); draw(); if (bs.every(b => b.disabled)) lose(); }]), "many");
+      const g = document.createElement("div"); g.className = "maze"; g.style.gridTemplateColumns = "repeat(6,1fr)"; row.prepend(g); g.hole = hole; g.at = () => [at, last];
+      const draw = () => { g.innerHTML = Array.from({ length: 12 }, (_, i) => `<span class="${hole.has(i) ? "hole" : ""}">${i === at ? sheep(34) : hole.has(i) ? "はい" : i === G ? '<small style="font-size:11px;white-space:nowrap">いいえ</small>' : i || ""}</span>`).join(""); bs.forEach((b, i) => b.disabled = i + 1 === last || at + i + 1 > G); }; draw();
+    },
+    // 羊が「はい」を跳びこえる
+    lv => { slow = true;
+      let up = -1, i = 0; const [b] = arena("羊に「はい」を4つ\n跳びこえさせてください。", [["跳ぶ", () => { if (up < 0) up = 0; }]], 190); put(b, 50, 86);
+      mono("", 50, 66, "width:100%;height:3px;background:#1c2427"); const s = mono(sheep(46), 20, 55); let at = 118;
+      const H = [0, 1, 2, 3].map(() => { const x = at; at += 66 + rnd(22); return { x, e: mono("はい", x, 58, "background:#c9301c;color:#fff;font-size:12px;padding:4px 2px;line-height:1.2") }; });
+      b.tsugi = () => Math.min(...H.map(h => h.x - 20).filter(x => x > 0)); b.tobu = () => up >= 0;
+      loop((d, t) => {
+        if (up >= 0 && (up += d / .8) >= 1) up = -1;
+        const h = up < 0 ? 0 : 4 * up * (1 - up) * 62; s.style.translate = `0 ${-h}px`;
+        if (t < .6) return;
+        for (const o of H) { o.x -= d * (40 + Math.min(lv, 8)); put(o.e, o.x, 58); if (Math.abs(o.x - 20) < 8 && h < 17) return lose(); }
+        if (H[3].x < 8) win();
+      });
+    },
+    // 雪かき
+    () => { single = slow = true;
+      const bs = arena("雪が積もりました。\n指でこすって雪をどけて\n「いいえ」を押してください。", mix([["いいえ", true], ...Array(5).fill(["はい", false])]), 180);
+      bs.forEach((b, i) => { b.style.width = "30%"; put(b, 18 + i % 3 * 32, i < 3 ? 27 : 73); });
+      const c = document.createElement("canvas"), w = c.width = row.clientWidth, h = c.height = 180, g = c.getContext("2d", { willReadFrequently: true }); c.className = "yuki"; row.append(c);
+      g.fillStyle = "#dfe9ee"; g.fillRect(0, 0, w, h); g.fillStyle = "#fff"; for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(rnd(w), rnd(h), 3 + rnd(8), 0, 7); g.fill(); }
+      g.globalCompositeOperation = "destination-out"; g.lineWidth = 46; g.lineCap = "round"; let p = null, far = 0, clear = false;
+      const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.x, e.clientY - r.y]; };
+      row.style.touchAction = "none";
+      c.onpointerdown = e => { p = at(e); far = 0; clear = !g.getImageData(p[0], p[1], 1, 1).data[3]; c.setPointerCapture(e.pointerId); };
+      c.onpointermove = e => { if (!p) return; const q = at(e); far += Math.hypot(q[0] - p[0], q[1] - p[1]); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); p = q; };
+      c.onpointerup = e => { if (!p) return; const q = p; p = null; if (far > 8 || !clear) return; const b = bs.find(b => Math.abs(b.offsetLeft - q[0]) < b.offsetWidth / 2 && Math.abs(b.offsetTop - q[1]) < b.offsetHeight / 2); if (b) b.ok ? win() : lose(); };
+      c.onpointercancel = () => p = null;
+    },
+    // 月で太陽を隠す
+    () => { single = true;
+      const [m, y] = arena("朝が来そうです。\n月を引きずって\n太陽を隠してください。", [["月", () => {}], ["朝にする", false]], 200); secret("月で太陽を隠す"); put(y, 72, 88);
+      const s = mono("", 72, 30, "width:66px;height:66px;border-radius:50%;background:#c9301c"); s.id = "taiyou"; row.prepend(s);
+      m.classList.add("lid"); m.style.cssText = "width:74px;height:74px;border-radius:50%;background:#f2c230;z-index:3"; put(m, 18, 74);
+      drag(m, () => { const a = m.getBoundingClientRect(), b = s.getBoundingClientRect(); if (Math.hypot(a.x - b.x - (b.width - a.width) / 2, a.y - b.y - (b.height - a.height) / 2) < 22) win(); else m.style.translate = ""; });
+      glide(t => put(s, 72 + Math.sin(t) * 7, 30));
+    },
+    // からまった凧の糸
+    () => {
+      const X = [50, 150, 250], A = mix([0, 1, 2]), C = mix([0, 1, 2]), k = rnd(3); // 下のi → 途中A[i] → 上C[A[i]]
+      ask("凧の糸がからまりました。\n「いいえ」につながる糸は\nどれですか？", ["あ", "い", "う"].map((t, i) => [t, C[A[i]] === k]), "many");
+      row.insertAdjacentHTML("afterbegin", `<div class="goals">${X.map((_, i) => `<span>${i === k ? "いいえ" : "はい"}</span>`).join("")}</div><svg class="amida" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path d="${X.map((x, i) => `M${x} 150C${x} 110 ${X[A[i]]} 115 ${X[A[i]]} 75S${X[C[A[i]]]} 40 ${X[C[A[i]]]} 0`).join("")}"/></svg>`);
+    },
+    // 1つだけ逆に回る
+    () => {
+      const bs = arena("1つだけ逆に回っている\n「いいえ」が本物です。", mix([["いいえ", true], ...Array(5).fill(["いいえ", false])]), 200);
+      for (const b of bs) b.style.cssText = "width:62px;padding:2px;white-space:nowrap";
+      loop((d, t) => bs.forEach((b, i) => { const a = t * 2.6 * (b.ok ? -1 : 1) + i; put(b, 19 + i % 3 * 31 + Math.cos(a) * 6, (i < 3 ? 27 : 73) + Math.sin(a) * 10); }));
+    },
+    // おみくじの箱を振る
+    () => { single = slow = true;
+      arena("おみくじの箱を\n上下に6回振ってください。", [["振らない", false]], 200).forEach(b => put(b, 50, 89)); secret("おみくじを振る");
+      const box = mono("おみくじ", 50, 38, "writing-mode:vertical-rl;background:#c9301c;color:#fff;border:2px solid #1c2427;padding:14px 16px;letter-spacing:.1em"); let y0 = 0, dir = 0, c = 0;
+      yubi((x, y, first) => {
+        if (first) { y0 = y; return; } const d = y - y0; box.style.top = Math.max(24, Math.min(58, y)) + "%";
+        if (dir && d * dir > 0) { y0 = y; return; } if (Math.abs(d) < 11) return; // 向きが変わって、少し動いたら1回
+        dir = Math.sign(d); y0 = y; if (++c < 7) { $("msg").textContent = `おみくじの箱を\n上下に6回振ってください。\nあと${7 - c}回`; return; }
+        yubi(() => {}); box.textContent = "吉「いいえ」"; later(win, 600);
+      });
+    },
+    // 柵を跳ぶ羊を数える
+    lv => { slow = true;
+      const k = 4 + rnd(4), bs = arena("柵を跳びこえた羊を\n数えてください。", mix([k - 1, k, k + 1]).map(v => [v + "匹", v === k]), 150);
+      for (const b of bs) b.hidden = true;
+      const f = mono("", 50, 74, "width:8px;height:44px;background:#1c2427"), L = []; let at = .5; for (let i = 0; i < k; i++) { L.push([at, mono(sheep(46), -30, 74)]); at += .45 + rnd(5) / 10; } let done = false;
+      loop((d, t) => {
+        if (done) return;
+        for (const [a, e] of L) { const p = (t - a) / 1.5; put(e, p < 0 || p > 1 ? -40 : -12 + p * 124, 74 - Math.max(0, 1 - Math.abs(p - .5) * 4) * 46); }
+        if (t > at + 1.2) { done = true; f.remove(); for (const [, e] of L) e.remove(); $("msg").textContent = "羊は何匹いましたか？\n間違えると更新します。"; bs.forEach((b, i) => { b.hidden = false; b.style.width = "72px"; put(b, 18 + i * 32, 50); }); moved(); }
+      });
+    },
+    // 除夜の鐘
+    lv => { slow = true;
+      let r = 3, hit = 0, miss = 0; const T = Math.max(1.3, 1.9 - lv * .05);
+      const [b] = arena("", [["つく", () => { if (Math.abs(r - 1) < .32) { if (++hit === 3) return win(); } else if (++miss === 3) return lose(); r = 3; draw(); }]], 200); put(b, 50, 88);
+      mono("鐘", 50, 38, "width:56px;height:56px;border-radius:50%;background:#f2c230;border:2px solid #1c2427;line-height:52px;text-align:center;font-size:24px");
+      const w = mono("", 50, 38, "width:56px;height:56px;border-radius:50%;border:4px solid #c9301c;transform-origin:0 0");
+      const draw = () => $("msg").textContent = `除夜の鐘です。赤い輪が\n鐘に重なった時についてください。\nあと${3 - hit}回（失敗${miss}／3）`;
+      b.zure = () => r - 1; draw(); loop(d => { r -= d / T * 2.4; if (r < .5) r = 3; w.style.scale = r; });
+    },
+    // 行灯を全部つける
+    lv => { slow = true;
+      const bs = ask("行灯を全部黄色にしてください。\n押すと両どなりも変わります。", Array(5).fill(["　", b => { flip(bs.indexOf(b)); if (bs.every(b => b.on)) win(); }]), "five");
+      const paint = b => { b.style.background = b.on ? "#f2c230" : "#5b6a6e"; b.setAttribute("aria-label", b.on ? "ついている" : "消えている"); };
+      const flip = i => { for (const j of [i - 1, i, i + 1]) if (bs[j]) { bs[j].on = !bs[j].on; paint(bs[j]); } };
+      for (const b of bs) { b.on = true; b.style.minHeight = "72px"; paint(b); } do for (const i of mix([0, 1, 2, 3, 4]).slice(0, lv > 3 ? 3 : 2)) flip(i); while (bs.every(b => b.on));
+    },
+    // すべらせるパネル
+    () => { slow = true;
+      const G = "いいえ　", near = (a, b) => a !== b && (a ^ b) !== 3; let s = G;
+      const swap = i => { const z = s.indexOf("　"); if (!near(i, z)) return; const c = [...s]; [c[i], c[z]] = [c[z], c[i]]; s = c.join(""); };
+      do for (let i = 0; i < 9; i++) swap(rnd(4)); while (s === G);
+      const bs = ask("パネルをすべらせて、上の段を\n「いい」、下の段の左を「え」に\nしてください。", Array(4).fill(["", b => { swap(bs.indexOf(b)); draw(); if (s === G) win(); }]), "panel");
+      const draw = () => bs.forEach((b, i) => { b.textContent = s[i]; b.style.background = s[i] === "　" ? "#c9d0d2" : ""; }); draw();
+    },
+    // 1つだけ変わった
+    () => { slow = true;
+      const L = mix(["餅", "凧", "鯛", "羊", "松", "竹", "梅", "鶴", "亀", "独楽", "門松", "海老"]), k = rnd(9);
+      const bs = ask("よく見て覚えてください。\n1つだけ変わります。", L.slice(0, 9).map((t, i) => [t, i === k]), "many"); for (const b of bs) b.disabled = true;
+      later(() => { for (const b of bs) b.style.color = "transparent"; }, 3000);
+      later(() => { bs[k].textContent = L[9]; for (const b of bs) { b.style.color = ""; b.disabled = false; } moved(); $("msg").textContent = "変わったのはどれですか？\n間違えると更新します。"; }, 3600);
+    },
+    // なくなった物を当てる
+    () => { slow = true;
+      const L = mix(["おせち", "餅", "凧", "鯛", "独楽", "門松", "みかん", "羽子板"]), S = L.slice(0, 6), k = S[0];
+      for (const b of ask("おぼんの物を覚えてください。\n1つなくなります。", mix(S).map(t => [t, false]), "many")) b.disabled = true;
+      later(() => { ask("なくなったのはどれですか？\n残り：" + mix(S.slice(1)).join("、"), mix([[k, true], [L[6], false], [L[7], false]]), "many"); }, 3200);
+    },
+    // 羊をなでる
+    lv => { slow = true;
+      let c = 0; const [b, y] = arena("", [["羊", () => { if (++c === 3) return win(); draw(); }], ["はい", false]], 200); put(y, 50, 89);
+      b.innerHTML = sheep(66); b.setAttribute("aria-label", "羊"); b.style.cssText = "width:78px;height:58px;border:0;background:none;padding:0;z-index:2";
+      const draw = () => $("msg").textContent = `羊が興奮しています。\n3回なでて落ち着かせて\nください。あと${3 - c}回`; draw();
+      loop((d, t) => { const v = (1.5 + lv * .05) * (1 - c * .2); put(b, 50 + Math.sin(t * v) * 36, 38 + Math.sin(t * v * 1.7) * 22); });
+    },
+    // 金魚すくい
+    () => { single = slow = true;
+      arena("網を指で動かして「いいえ」を\nすくってください。\n「はい」に触れると破れます。", [], 200); secret("「いいえ」をすくう");
+      const W = row.clientWidth, H = 200, F = mix([18, 40, 62]).map((y, i) => ({ y, no: !i, s: rnd(6), v: .5 + i * .12, e: mono(i ? "はい" : "いいえ", 50, y, `background:${i ? "#c9301c;color:#fff" : "#fff;color:#1c2427"};border:2px solid #1c2427;border-radius:50% 40% 40% 50%;padding:3px 8px;font-size:14px`) }));
+      const net = mono("", 50, 88, "width:40px;height:40px;border:4px solid #2450c4;border-radius:50%;background:#2450c422"); let x = 50, y = 88, held = false;
+      row.sakana = F; row.ami = () => [x, y];
+      yubi((a, b, first) => { if (first) held = Math.hypot((a - x) * W / 100, (b - y) * H / 100) < 44; if (!held) return; x = Math.max(4, Math.min(96, a)); y = Math.max(8, Math.min(92, b)); put(net, x, y); }, () => { held = false; });
+      loop((d, t) => { for (const f of F) { f.x = 50 + Math.sin(t * f.v + f.s) * 36; put(f.e, f.x, f.y); } for (const f of F) if (Math.hypot((f.x - x) * W / 100, (f.y - y) * H / 100) < (f.no ? 28 : 25)) return f.no ? win() : lose(); });
+    },
+    // はみ出さずになぞる
+    () => { single = slow = true;
+      arena("羊を指で「いいえ」まで\n連れていってください。\n道から出ると最初に戻ります。", [], 200); secret("「いいえ」まで連れていく");
+      const W = row.clientWidth, H = 200, P = pick([[[10, 85], [10, 25], [50, 25], [50, 78], [88, 78]], [[10, 20], [60, 20], [60, 55], [18, 55], [18, 88], [88, 88]], [[10, 85], [45, 85], [45, 45], [88, 45], [88, 14]]]).map(([x, y]) => [x * W / 100, y * H / 100]);
+      row.insertAdjacentHTML("afterbegin", `<svg class="michi" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${P.map(p => p.join(" ")).join("L")}"/></svg>`); row.michi = P;
+      const goal = P.at(-1), g = mono("いいえ", goal[0] / W * 100, goal[1] / H * 100, "font-size:13px"), s = mono(sheep(38), 0, 0); let at, held = false;
+      const back = () => { at = P[0]; held = false; put(s, at[0] / W * 100, at[1] / H * 100); }; back();
+      const dist = q => Math.min(...P.slice(1).map((b, i) => { const a = P[i], v = [b[0] - a[0], b[1] - a[1]], k = Math.max(0, Math.min(1, ((q[0] - a[0]) * v[0] + (q[1] - a[1]) * v[1]) / (v[0] ** 2 + v[1] ** 2))); return Math.hypot(q[0] - a[0] - v[0] * k, q[1] - a[1] - v[1] * k); }));
+      yubi((x, y, first) => {
+        const q = [x * W / 100, y * H / 100]; if (first) { held = Math.hypot(q[0] - at[0], q[1] - at[1]) < 32; return; } if (!held) return;
+        for (let i = 1; i <= 8; i++) if (dist([at[0] + (q[0] - at[0]) * i / 8, at[1] + (q[1] - at[1]) * i / 8]) > 20) return back(); // 速く動かしても、近道はできない
+        at = q; put(s, x, y); if (Math.hypot(q[0] - goal[0], q[1] - goal[1]) < 16) win();
+      });
+    },
+    // お年玉くじの暗証番号
+    () => { slow = true;
+      const k = String(kuji).slice(-3); let i = 0;
+      ask("暗証番号を押してください。\n下に書いてあるお年玉くじの\n最後の3桁です。", [..."1234567890"].map(t => [t, () => { if (t !== k[i]) return lose(); if (++i === 3) return win(); $("msg").textContent = `暗証番号を押してください。\nお年玉くじの最後の3桁です。\n${"●".repeat(i)}${"○".repeat(3 - i)}`; }]), "five");
+    },
+    // 点つなぎ
+    () => { single = slow = true;
+      arena("1から5まで、指を離さずに\n線でつないでください。", [], 200); secret("1から5までつなぐ");
+      const W = row.clientWidth, H = 200, P = mix([[16, 20], [50, 16], [84, 22], [18, 80], [52, 84], [82, 76], [50, 50]]).slice(0, 5).map(([x, y]) => [x * W / 100, y * H / 100]);
+      row.insertAdjacentHTML("afterbegin", `<svg class="sen" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path/></svg>`); const line = row.querySelector(".sen path");
+      const D = P.map((p, i) => mono(i + 1, p[0] / W * 100, p[1] / H * 100, "width:36px;height:36px;border:2px solid #1c2427;border-radius:50%;background:#fff;text-align:center;line-height:32px")); row.ten = P; let i = 0, trail = [];
+      const reset = () => { i = 0; trail = []; line.removeAttribute("d"); for (const d of D) d.style.background = "#fff"; };
+      yubi((x, y, first) => {
+        const q = [x * W / 100, y * H / 100], o = first ? q : trail.at(-1); trail.push(q); line.setAttribute("d", "M" + trail.map(p => p.map(Math.round).join(" ")).join("L"));
+        for (let s = 0; s <= 6; s++) if (P[i] && Math.hypot(o[0] + (q[0] - o[0]) * s / 6 - P[i][0], o[1] + (q[1] - o[1]) * s / 6 - P[i][1]) < 20) D[i++].style.background = "#f2c230";
+        if (i === 5) win();
+      }, reset);
+    },
+    // 餅をちぎる
+    () => { single = true;
+      const [m, y] = arena("「いいえ」は餅にくっつきました。\n下へ引っぱって\nちぎってください。", [["いいえ", () => {}], ["食べる", false]], 200); secret("餅をちぎる"); put(y, 80, 88);
+      m.classList.add("lid"); m.style.cssText = "width:96px;height:52px;border-radius:26px;background:#fff;z-index:2;transform:translate(-50%,0)"; put(m, 40, 5); let y0 = null;
+      m.onpointerdown = e => { y0 = e.clientY; m.setPointerCapture(e.pointerId); };
+      m.onpointermove = e => { if (y0 === null) return; const d = Math.max(0, e.clientY - y0) * .85; m.style.height = 52 + d + "px"; m.style.width = Math.max(40, 96 - d * .4) + "px"; if (d > 105) { dead = true; win(); } };
+      m.onpointerup = m.onpointercancel = () => { y0 = null; m.style.height = "52px"; m.style.width = "96px"; };
+    },
+    // 降ってくる文字を順に取る
+    lv => { slow = true;
+      const G = "いいえ"; let i = 0;
+      const bs = arena("降ってくる文字を\n「いいえ」の順に\n取ってください。", mix([..."いいえはんね"]).map(t => [t, b => { if (t !== G[i]) return lose(); b.remove(); bs.splice(bs.indexOf(b), 1); if (++i === 3) return win(); $("msg").textContent = `降ってくる文字を\n「いいえ」の順に\n取ってください。${G.slice(0, i)}`; }]), 200);
+      for (const [j, b] of bs.entries()) { b.style.width = "48px"; b.j = j; }
+      loop((d, t) => { for (const b of bs) put(b, 13 + b.j * 15, (b.j * 53 + t * (24 + b.j % 3 * 5 + lv * .6)) % 125 - 12); });
+    },
+    // 射的
+    lv => { slow = true;
+      let ball = null, left = 4; const T = .35, L = [["いいえ", 0], ["はい", 42], ["はい", 84]], pos = (i, t) => (L[i][1] + t * (24 + lv * .5)) % 126 - 13; let now = 0;
+      const [b] = arena("", [["撃つ", () => { if (ball === null) { ball = 0; left--; draw(); } }]], 200); put(b, 50, 88);
+      const E = L.map(([t], i) => mono(t, -20, 18, `background:${i ? "#c9301c;color:#fff" : "#fff"};border:2px solid #1c2427;padding:5px 8px;font-size:14px`)), c = mono("", 50, 72, "width:14px;height:14px;border-radius:50%;background:#1c2427");
+      const draw = () => $("msg").textContent = `射的です。まっすぐ上へ飛びます。\n「いいえ」を撃ってください。\n残り${left}発`; draw();
+      b.nerai = () => ball === null ? pos(0, now + T) : -99;
+      loop((d, t) => {
+        now = t; E.forEach((e, i) => put(e, pos(i, t), 18)); if (ball === null) return; ball += d / T; put(c, 50, 72 - Math.min(1, ball) * 54); if (ball < 1) return;
+        const k = L.findIndex((_, i) => Math.abs(pos(i, t) - 50) < 12); if (k === 0) return win(); if (k > 0 || !left) return lose(); ball = null; put(c, 50, 72);
+      });
+    },
+    // クレーンゲーム
+    lv => { slow = true;
+      const X = [14, 38, 62, 86], k = rnd(4); let x = 14, down = null;
+      const [b] = arena("クレーンで「いいえ」を\n取ってください。", [["降ろす", () => { if (down === null) down = 0; }]], 200); put(b, 50, 87);
+      X.forEach((a, i) => mono(i === k ? "いいえ" : "はい", a, 66, `background:${i === k ? "#fff" : "#c9301c;color:#fff"};border:2px solid #1c2427;padding:4px 5px;font-size:13px`));
+      const c = mono('<svg viewBox="-20 -60 40 90" width="40"><path d="M0-60V0M-14 26L-16 8L0 0L16 8L14 26" fill="none" stroke="#1c2427" stroke-width="4" stroke-linejoin="round"/></svg>', 14, 16);
+      b.zure = () => down === null ? Math.abs(x - X[k]) : 99;
+      loop((d, t) => {
+        if (down === null) { const p = t * (24 + lv * .6) % 160; x = 10 + (p < 80 ? p : 160 - p); return put(c, x, 16); }
+        down += d / .7; put(c, x, 16 + Math.min(1, down) * 26); if (down < 1) return;
+        const h = X.findIndex(a => Math.abs(a - x) < 9); if (h === k) return win(); if (h >= 0) return lose(); down = null;
+      });
+    },
+    // 日めくりを大みそかで止める
+    lv => {
+      let d = 21 + rnd(4); const [b] = ask("", [["止める", false]]);
+      const go = () => { if (d > 31) return lose(); b.ok = d === 31; $("msg").textContent = `日めくりが勝手にめくれます。\n大みそかで止めてください。\n今日は12月${d}日`; d++; later(go, Math.max(420, 620 - lv * 18)); }; go();
+    },
+    // 餅を焼く
+    lv => { slow = true;
+      let left = 3; const W = Math.max(1400, 2100 - lv * 60);
+      const bs = ask("ふくらんだ餅から押して\n取ってください。\n放っておくと焦げます。", Array(3).fill(["餅", b => { if (!b.ready) return; b.ready = false; b.done = true; b.disabled = true; b.textContent = "取れた"; b.style.background = ""; if (!--left) win(); }]), "many");
+      let at = 900; for (const b of mix(bs)) { b.style.minHeight = "64px"; later(() => { b.ready = true; b.textContent = "ぷくー"; b.style.background = "#f2c230"; }, at); later(() => { if (!b.done) lose(); }, at + W); at += 900 + rnd(900); }
+    },
+    // 動きが逆の羊
+    () => { single = slow = true;
+      arena("羊が指と反対に動きます。\n「いいえ」まで\n連れていってください。", [], 200); secret("「いいえ」まで連れていく");
+      const k = rnd(2) ? 84 : 16, W = row.clientWidth, H = 200; mono("いいえ", k, 14, "border:2px solid #1c2427;padding:4px 6px"); mono("はい", 100 - k, 14, "background:#c9301c;color:#fff;padding:6px 10px");
+      const s = mono(sheep(46), 50, 78); let x = 50, y = 78, p = null; row.saki = k;
+      yubi((a, b, first) => {
+        if (!first && p) { x = Math.max(6, Math.min(94, x - a + p[0])); y = Math.max(8, Math.min(92, y - b + p[1])); put(s, x, y); const near = g => Math.hypot((x - g) * W / 100, (y - 14) * H / 100) < 30; if (near(k)) return win(); if (near(100 - k)) return lose(); }
+        p = [a, b];
+      }, () => { p = null; });
+    },
+    // はね回るボタン
+    lv => {
+      const bs = arena("「いいえ」が元気に\nはね回っています。", mix([["いいえ", true], ...Array(4).fill(["はい", false])]), 200);
+      const V = bs.map((b, i) => { b.style.cssText = "width:62px;padding:2px;white-space:nowrap"; if (b.ok) b.style.zIndex = 2; return { x: 20 + i * 15, y: 20 + rnd(60), a: (22 + rnd(12) + lv) * (rnd(2) ? 1 : -1), b: (30 + rnd(16) + lv) * (rnd(2) ? 1 : -1) }; });
+      loop(d => V.forEach((v, i) => { v.x += v.a * d; v.y += v.b * d; if (v.x < 13 || v.x > 87) { v.a = Math.abs(v.a) * (v.x < 50 ? 1 : -1); } if (v.y < 13 || v.y > 87) { v.b = Math.abs(v.b) * (v.y < 50 ? 1 : -1); } put(bs[i], v.x, v.y); }));
+    },
+    // ちらっと裏返る札
+    lv => {
+      const bs = ask("札がときどき裏返ります。\n「いいえ」の札を\n当ててください。", mix([["いいえ", true], ...Array(5).fill(["はい", false])]), "many");
+      for (const b of bs) { b.face = b.textContent; b.textContent = "？"; } let d = [];
+      const go = () => { if (!d.length) d = mix(bs); const b = d.pop(); b.textContent = b.face; b.style.background = "#f7ecc9"; later(() => { b.textContent = "？"; b.style.background = ""; later(go, 180); }, Math.max(380, 620 - lv * 20)); }; later(go, 700);
+    },
+    // 太鼓
+    lv => { slow = true;
+      let miss = 0, now = 0; const T = 1.7, L = Array.from({ length: 6 }, (_, i) => ({ k: rnd(3), at: 2 + i * Math.max(.85, 1.05 - lv * .02), e: null }));
+      const bs = arena("", ["ドン", "カッ", "ドン"].map((t, k) => [t, () => { const o = L.find(o => o.k === k && !o.done && Math.abs(o.at - now) < .34); if (o) { o.done = true; o.e?.remove(); } else miss++; see(); }]), 200);
+      bs.forEach((b, i) => { b.style.width = "28%"; put(b, 18 + i * 32, 88); mono("", 18 + i * 32, 68, "width:34px;height:34px;border:3px solid #1c2427;border-radius:50%"); });
+      const draw = () => $("msg").textContent = `太鼓です。赤い玉が\n輪に重なった時に下を押します。\n失敗${miss}／4`, see = () => { if (miss >= 4) return lose(); if (L.every(o => o.done)) return win(); draw(); }; draw();
+      row.tama = () => { const o = L.find(o => !o.done); return o ? { b: bs[o.k], ato: o.at - now } : null; };
+      loop((d, t) => { now = t; for (const o of L) { if (o.done) continue; const p = 1 - (o.at - t) / T; if (p < 0) continue; o.e ||= mono("", 0, 0, "width:28px;height:28px;border-radius:50%;background:#c9301c"); put(o.e, 18 + o.k * 32, p * 68); if (t > o.at + .34) { o.done = true; o.e.remove(); miss++; return see(); } } });
+    },
+    // スロット
+    lv => { slow = true;
+      const G = "いいえ", K = [..."いはえん"];
+      const bs = ask("スロットです。1つずつ押して\n「いいえ」でそろえてください。\nちがう文字は、また回ります。", [0, 1, 2].map(i => ["", b => { if (b.stop) return; if (b.textContent === G[i]) { b.stop = true; b.style.background = "#f2c230"; if (bs.every(b => b.stop)) win(); } }]), "many");
+      bs.forEach((b, i) => { b.style.fontSize = "26px"; b.style.minHeight = "72px"; let k = rnd(4); const go = () => { if (b.stop) return; b.textContent = K[k = (k + 1) % 4]; later(go, Math.max(430, 600 - lv * 15) + i * 40); }; go(); });
+    },
+    // 羊の毛刈り
+    () => { single = slow = true;
+      arena("羊の毛刈りです。\nふわふわを全部なぞって\n刈ってください。", [], 200); secret("毛を全部刈る");
+      mono(sheep(170), 50, 50); const W = row.clientWidth, H = 200, F = Array.from({ length: 9 }, (_, i) => { const x = 28 + i % 3 * 22 + rnd(7), y = 28 + (i / 3 | 0) * 21 + rnd(6); return { x, y, e: mono("", x, y, "width:38px;height:34px;border:2px solid #1c2427;border-radius:50% 45% 55% 48%;background:#f7ecc9") }; }); row.ke = F; let p = null;
+      yubi((x, y, first) => { const o = first || !p ? [x, y] : p; p = [x, y]; for (let s = 0; s <= 6; s++) for (const f of [...F]) if (Math.hypot((o[0] + (x - o[0]) * s / 6 - f.x) * W / 100, (o[1] + (y - o[1]) * s / 6 - f.y) * H / 100) < 19) { f.e.remove(); F.splice(F.indexOf(f), 1); } if (!F.length) win(); });
+    },
+    // 羊の玉乗り
+    lv => { slow = true;
+      let a = rnd(2) ? 5 : -5, v = 0, left = 6;
+      const bs = arena("", [["左へ", () => { v -= 24; }], ["右へ", () => { v += 24; }]], 200); bs.forEach((b, i) => put(b, i ? 78 : 22, 88));
+      mono("", 50, 62, "width:48px;height:48px;border-radius:50%;background:#c9301c;border:2px solid #1c2427"); const s = mono(sheep(70), 50, 38); s.style.transformOrigin = "50% 150%"; s.style.transform = "none"; s.style.translate = "-50% -50%";
+      const draw = () => $("msg").textContent = `羊の玉乗りです。傾いたら\n反対を押してもどしてください。\nあと${Math.ceil(left)}秒`; draw(); row.katamuki = () => a + v * .25;
+      loop((d, t) => { if (t < .7) return; v += a * (1.7 + lv * .03) * d + (Math.random() - .5) * 14 * d; a += v * d; s.style.rotate = a + "deg"; if (Math.abs(a) > 48) return lose(); if ((left -= d) <= 0) return win(); draw(); });
+    },
   ];
   $("note").onclick = () => lose();
   const move = deck(TRICKS), say = deck(SAY); // 動くだまし3回に、言葉のだまし1回くらい
   // 組み合わせ。今のだましに、画面のいたずらを重ねる
-  const TWISTS = ["flip", "mirror", "half", "dim", "fog"];
-  const effect = deck(TWISTS);
+  const KATACHI = ["flip", "mirror", "half", "katamuki", "tsubure"], IRO = ["dim", "fog", "nega"];
+  const effect = deck([...KATACHI, ...IRO]);
   const twist = (k = effect()) => $("ask").classList.add(k);
   const next = () => {
     if (kanri) return kanri.next();
     if (!n) { normal(); return dawn(); }
-    single = false;
+    single = slow = false;
     (rnd(4) ? move : say)()(Math.floor(n / 6));
     const mixed = !single && rnd(100) < (n < 5 ? 0 : n < 15 ? 30 : n < 30 ? 50 : 65);
-    if (mixed) twist();
-    dawn(mixed);
+    let two = false;
+    if (mixed) { const k = effect(); twist(k); two = n >= 20 && !rnd(3); if (two) twist(pick(KATACHI.includes(k) ? IRO : KATACHI)); } // 20回からは、2つ重なることがある
+    dawn(mixed + two);
   };
 
   // 引っかかったあとのロード画面
@@ -1372,7 +1733,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
       <div><b>管理者画面</b><span id="kazu"></span></div>
       <div class="tab">${Object.keys(LISTS).map(k => `<button data-tab="${k}">${k}</button>`).join("")}</div>
       <input type="search" placeholder="名前でさがす" aria-label="名前でさがす">
-      <div><label>重ねる <select id="kasane"><option value="">なし</option><option value="flip">逆さま</option><option value="mirror">鏡文字</option><option value="half">小さい</option><option value="dim">暗い</option><option value="fog">ぼやける</option></select></label><label>断った回数 <input id="kaisu" type="number" min="1" max="999" value="12"></label></div>
+      <div><label>重ねる <select id="kasane"><option value="">なし</option><option value="flip">逆さま</option><option value="mirror">鏡文字</option><option value="half">小さい</option><option value="dim">暗い</option><option value="fog">ぼやける</option><option value="katamuki">傾く</option><option value="tsubure">つぶれる</option><option value="nega">白黒が逆</option></select></label><label>断った回数 <input id="kaisu" type="number" min="1" max="999" value="12"></label></div>
       <div><label><input id="tome" type="checkbox"> 時間を止める</label><label><input id="tsugi" type="checkbox"> 断ったら次へ進む</label></div>
       <div><button id="mae">前へ</button><button id="mou">もう一度</button><button id="ato">次へ</button></div>
       <p id="kekka" aria-live="polite">一覧から選ぶと、右で遊べます。</p>
@@ -1392,7 +1753,7 @@ section{position:relative;width:100%;max-width:400px;background:var(--paper);bor
     };
     const tell = t => $("kekka").textContent = t;
     const start = x => {
-      now = x; single = false; n = Math.max(1, Math.min(999, Math.floor(+$("kaisu").value) || 1));
+      now = x; single = slow = false; n = Math.max(1, Math.min(999, Math.floor(+$("kaisu").value) || 1));
       x.go();
       if (x.ask) { const k = $("kasane").value; if (k && !single) twist(k); else if (k) tell("このだましには重ねられません。"); dawn(!!k); }
       draw(); ol.querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest" });
